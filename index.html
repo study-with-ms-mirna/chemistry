@@ -55,8 +55,17 @@ iframe{flex:1;width:100%;border:0;background:var(--bg)}
 .grp .n{margin-left:auto;font-size:11px;letter-spacing:0;background:var(--bg);border-radius:999px;padding:1px 8px}
 .chev{display:inline-block;transition:transform .2s;font-size:12px}
 .closed .chev{transform:rotate(-90deg)}
-.gitems.hide,.cards.hide{display:none}
+.gitems.hide,.cards.hide,.blk.hide{display:none}
 .home .sec{display:flex;align-items:center;gap:10px;background:none;border:none;cursor:pointer;font-family:var(--disp);font-size:20px;font-weight:700;color:var(--ink);margin:22px 0 10px;padding:4px 0}
+
+.gdesc{color:var(--soft);margin:0 0 6px}
+.grp.l2,.grp.l3{text-transform:none;letter-spacing:0;font-size:13px;margin:6px 0 3px}
+.grp.l2{margin-left:8px;width:calc(100% - 8px)}.grp.l3{margin-left:16px;width:calc(100% - 16px);font-size:12px}
+.grp.l2 .gico,.grp.l3 .gico{display:none}
+.gitems .gitems,.gitems .grp.l2+.gitems{margin-left:8px}
+.home .sec.l2,.home .sec.l3{font-size:17px;margin:12px 0 8px;padding:6px 14px}
+.home .sec.l3{font-size:15px;margin-left:18px;width:calc(100% - 18px)}
+.home .blk .blk{margin-left:0}.home .blk .blk .blk{margin-left:18px}
 .home .sec .chev{font-size:16px;color:var(--teal)}
 .home .sec .n{font-size:13px;font-weight:600;color:var(--soft);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:1px 10px}
 /* tabs: white (closed) · light teal (open) · black text · teal accents */
@@ -165,32 +174,32 @@ const ITEMS=[
   {group:'Game Quests', title:'States of Matter Quest', note:'Chapter 12 · 30 questions', file:'states-of-matter-quest.html', icon:ICON.states},
   {group:'Game Quests', title:'Hydrocarbon Quest',      note:'Chapter 21 · 30 questions', file:'hydrocarbon-quest.html',      icon:ICON.hydrocarbon},
   {group:'Game Quests', title:'Functional Group Quest', note:'Chapter 22 · 30 questions', file:'functional-group-quest.html', icon:ICON.functional},
-  {group:'Simulations', title:'Atomic Mass Lab', note:'Chapter 4 · Isotopes & atomic mass', file:'atomic-mass-lab.html', icon:ICON.isotope},
-  {group:'Simulations', title:'Radioactive Decay Lab', note:'Chapter 4 · Alpha, beta, gamma · nuclear equations', file:'radioactive-decay-lab.html', icon:ICON.nucleus},
-  {group:'Simulations', title:'Periodic Table Lab', note:'Chapter 6 · Sorting · history · modern table', file:'periodic-table-lab.html', icon:ICON.periodic},
-  {group:'Simulations', title:'Classification of the Elements Lab', note:'Module 5 · Valence electrons · the s, p, d and f blocks in 3D', file:'classification-of-elements-lab.html', icon:ICON.periodic},
-  {group:'Simulations', title:'Periodic Trends Lab', note:'Module 5 · Atom size · ions · ionization energy · electronegativity', file:'periodic-trends-lab.html', icon:ICON.periodic},
-  {group:'Simulations', title:'Bonding Basics Lab', note:'Chapters 7–8 · Dot diagrams · bonds · ions', file:'bonding-basics-lab.html', icon:ICON.bonding},
-  {group:'Simulations', title:'Metal Lab', note:'Chapter 7 · Metallic bonding', file:'metal-lab.html', icon:ICON.metal},
-  {group:'Simulations', title:'Covalent Bonding Lab', note:'Chapter 8 · Lewis structures · σ and π', file:'covalent-bonding-lab.html', icon:ICON.covalent},
-  {group:'Simulations', title:'Naming Molecules Lab', note:'Chapter 8 · Prefixes · acids · writing formulas', file:'naming-molecules-lab.html', icon:ICON.covalent},
-  {group:'Simulations', title:'Molecular Structures Lab', note:'Chapter 8 · Lewis structures in 6 steps · resonance · exceptions', file:'molecular-structures-lab.html', icon:ICON.lewis},
-  {group:'Simulations', title:'Molecular Shapes Lab', note:'Chapter 8 · Electron repulsion · VSEPR · shapes · hybrid orbitals', file:'molecular-shapes-lab.html', icon:ICON.shapes},
-  {group:'Simulations', title:'Electronegativity and Polarity Lab', note:'Chapter 8 · Tug of war · bond dipoles · polar molecules · ΔEN · like dissolves like', file:'electronegativity-polarity-lab.html', icon:ICON.polar},
-  {group:'Simulations', title:'Reactions and Equations Lab', note:'Grade 9 · Signs of a reaction · word and symbol equations · conservation of mass', file:'reactions-equations-lab.html', icon:ICON.balmole},
-  {group:'Simulations', title:'Balancing & Mole Basics Lab', note:'Chapters 9–10 · Balancing equations · the mole · conversions', file:'balancing-and-mole-lab.html', icon:ICON.balmole},
-  {group:'Simulations', title:'Gas Laws Lab', note:'Chapter 12 · Gas laws · practice problems', file:'gas-laws.html', icon:ICON.gas},
-  {group:'Simulations', title:'Ideal Gas Law Lab', note:'Chapter 12 · Avogadro · PV = nRT · real gases', file:'ideal-gas-law-lab.html', icon:ICON.gas},
-  {group:'Simulations', title:'Collision Lab', note:'Chapter 16 · Collision theory', file:'collision-lab.html', icon:ICON.sim},
-  {group:'Simulations', title:'Activation Energy Lab', note:'Chapter 16 · Activation energy', file:'activation-energy-lab.html', icon:ICON.hill},
-  {group:'Simulations', title:'Reaction Rate Lab', note:'Chapter 16 · Factors affecting rate', file:'reaction-rates-lab.html', icon:ICON.rate},
-  {group:'Simulations', title:'Rate Laws Lab', note:'Chapter 16 · Reaction orders · rate laws', file:'rate-laws-lab.html', icon:ICON.ratelaw},
-  {group:'Simulations', title:'Instantaneous Rates and Mechanisms Lab', note:'Chapter 16 · Instantaneous rates · mechanisms · the slowest step', file:'instantaneous-rates-lab.html', icon:ICON.instrate},
-  {group:'Simulations', title:'Dynamic Balance Lab', note:'Chapter 17 · Equilibrium · the two-beaker demo · Keq expressions', file:'dynamic-balance-lab.html', icon:ICON.rate},
-  {group:'Simulations', title:'Intro to Acids & Bases Lab', note:'Chapter 18 · Properties · H₃O⁺ vs OH⁻ · three models', file:'acids-bases-intro-lab.html', icon:ICON.acidbase},
-  {group:'Simulations', title:'Strength of Acids & Bases Lab', note:'Chapter 18 · Strong vs weak · Ka · Kb', file:'acids-bases-strength-lab.html', icon:ICON.strength},
-  {group:'Simulations', title:'Hydrogen Ions & pH Lab', note:'Chapter 18 · Kw · pH and pOH · antilog · measuring pH', file:'hydrogen-ions-ph-lab.html', icon:ICON.acidbase},
-  {group:'Simulations', title:'Neutralization Lab', note:'Chapter 18 · Antacids · net ionic equations · titration · indicators · salt hydrolysis · buffers', file:'neutralization-lab.html', icon:ICON.titration},
+  {group:'Simulations', sub:'Chemistry Basics', title:'Reactions and Equations Lab', note:'Overview of chemical reactions: signs of a reaction, word and symbol equations, conservation of mass', file:'reactions-equations-lab.html', icon:ICON.balmole},
+  {group:'Simulations', sub:'Chemistry Basics', title:'Bonding Basics Lab', note:'Overview of chemical bonding: dot diagrams, ionic and covalent bonds, ions', file:'bonding-basics-lab.html', icon:ICON.bonding},
+  {group:'Simulations', sub:'Chemistry Basics', title:'Balancing & Mole Basics Lab', note:'Overview of balancing equations, the mole and simple conversions', file:'balancing-and-mole-lab.html', icon:ICON.balmole},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 4 · The Structure of the Atom', title:'Atomic Mass Lab', note:'Isotopes & atomic mass', file:'atomic-mass-lab.html', icon:ICON.isotope},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 4 · The Structure of the Atom', title:'Radioactive Decay Lab', note:'Alpha, beta, gamma · nuclear equations', file:'radioactive-decay-lab.html', icon:ICON.nucleus},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 6 · The Periodic Table and Periodic Law', title:'Periodic Table Lab', note:'Sorting · history · modern table', file:'periodic-table-lab.html', icon:ICON.periodic},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 6 · The Periodic Table and Periodic Law', title:'Classification of the Elements Lab', note:'Valence electrons · the s, p, d and f blocks in 3D', file:'classification-of-elements-lab.html', icon:ICON.periodic},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 6 · The Periodic Table and Periodic Law', title:'Periodic Trends Lab', note:'Atom size · ions · ionization energy · electronegativity', file:'periodic-trends-lab.html', icon:ICON.periodic},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 7 · Ionic Compounds and Metals', title:'Metal Lab', note:'Metallic bonding', file:'metal-lab.html', icon:ICON.metal},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 8 · Covalent Bonding', title:'Covalent Bonding Lab', note:'Lewis structures · σ and π', file:'covalent-bonding-lab.html', icon:ICON.covalent},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 8 · Covalent Bonding', title:'Naming Molecules Lab', note:'Prefixes · acids · writing formulas', file:'naming-molecules-lab.html', icon:ICON.covalent},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 8 · Covalent Bonding', title:'Molecular Structures Lab', note:'Lewis structures in 6 steps · resonance · exceptions', file:'molecular-structures-lab.html', icon:ICON.lewis},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 8 · Covalent Bonding', title:'Molecular Shapes Lab', note:'Electron repulsion · VSEPR · shapes · hybrid orbitals', file:'molecular-shapes-lab.html', icon:ICON.shapes},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 8 · Covalent Bonding', title:'Electronegativity and Polarity Lab', note:'Tug of war · bond dipoles · polar molecules · ΔEN · like dissolves like', file:'electronegativity-polarity-lab.html', icon:ICON.polar},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 13 · Gases', title:'Gas Laws Lab', note:'Gas laws · practice problems', file:'gas-laws.html', icon:ICON.gas},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 13 · Gases', title:'Ideal Gas Law Lab', note:'Avogadro · PV = nRT · real gases', file:'ideal-gas-law-lab.html', icon:ICON.gas},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 15 · Energy and Chemical Change', title:'Collision Lab', note:'Collision theory', file:'collision-lab.html', icon:ICON.sim},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 15 · Energy and Chemical Change', title:'Activation Energy Lab', note:'Activation energy', file:'activation-energy-lab.html', icon:ICON.hill},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 16 · Reaction Rates', title:'Reaction Rate Lab', note:'Factors affecting rate', file:'reaction-rates-lab.html', icon:ICON.rate},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 16 · Reaction Rates', title:'Rate Laws Lab', note:'Reaction orders · rate laws', file:'rate-laws-lab.html', icon:ICON.ratelaw},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 16 · Reaction Rates', title:'Instantaneous Rates and Mechanisms Lab', note:'Instantaneous rates · mechanisms · the slowest step', file:'instantaneous-rates-lab.html', icon:ICON.instrate},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 17 · Chemical Equilibrium', title:'Dynamic Balance Lab', note:'The two-beaker demo · Keq expressions', file:'dynamic-balance-lab.html', icon:ICON.rate},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 18 · Acids and Bases', title:'Intro to Acids & Bases Lab', note:'Properties · H₃O⁺ vs OH⁻ · three models', file:'acids-bases-intro-lab.html', icon:ICON.acidbase},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 18 · Acids and Bases', title:'Strength of Acids & Bases Lab', note:'Strong vs weak · Ka · Kb', file:'acids-bases-strength-lab.html', icon:ICON.strength},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 18 · Acids and Bases', title:'Hydrogen Ions & pH Lab', note:'Kw · pH and pOH · antilog · measuring pH', file:'hydrogen-ions-ph-lab.html', icon:ICON.acidbase},
+  {group:'Simulations', sub:'Chemistry Chapters', chap:'Chapter 18 · Acids and Bases', title:'Neutralization Lab', note:'Antacids · net ionic equations · titration · indicators · salt hydrolysis · buffers', file:'neutralization-lab.html', icon:ICON.titration},
   {group:'Assessments', title:'Atomic Theory', note:'End-of-topic assessment', file:'atomic-theory-assessment.html', icon:ICON.assess},
   {group:'Assessments', title:'Chemical Bonding Quiz', note:'30 questions · practice parts & full test', file:'bonding-quiz.html', icon:ICON.assess},
   {group:'Assessments', title:'Chemical Reactions and Equations Assessment', note:'20 questions · practice parts & full test', file:'reactions-equations-assessment.html', icon:ICON.assess},
@@ -206,13 +215,21 @@ const nav=document.getElementById('nav'), view=document.getElementById('view'), 
 const slug=f=>f.replace(/\.html$/,'');
 const OPEN=(()=>{try{return JSON.parse(localStorage.getItem('mm_open')||'{}');}catch(e){return {};}})();
 function saveOpen(){try{localStorage.setItem('mm_open',JSON.stringify(OPEN));}catch(e){}}
-function isOpen(where,g,cur){const k=where+':'+g;if(where==='nav'&&cur&&cur.group===g)return true;if(k in OPEN)return OPEN[k];return where==='home'?true:(cur?cur.group===g:false);}
+const KEY=(i,l)=>[i.group,i.sub,i.chap].slice(0,l).join('|');
+function isOpen(where,key,cur,lvl){const k=where+':'+key;if(k in OPEN)return OPEN[k];if(where==='home')return lvl<3;return !!cur&&KEY(cur,lvl)===key;}
+const uniq=a=>[...new Set(a)];
+function tree(where,its,cur,lvl,card){ // its share the same parents; split by the next level
+  const f=lvl===1?'sub':'chap';
+  if(lvl>=3||!its.some(i=>i[f]))return card?`<div class="cards">${its.map(i=>`<a href="#${slug(i.file)}"><span class="cico">${i.icon}</span><b>${i.title}</b><small>${i.note}</small></a>`).join('')}</div>`:its.map(i=>`<a href="#${slug(i.file)}" class="${cur===i?'on':''}"><span class="ico">${i.icon}</span><span>${i.title}<small>${i.note}</small></span></a>`).join('');
+  return uniq(its.map(i=>i[f])).map(v=>{const sub=its.filter(i=>i[f]===v),key=KEY(sub[0],lvl+1),op=isOpen(where,key,cur,lvl+1),cls=where==='nav'?'grp':'sec';
+    return `<button class="${cls} l${lvl+1}${op?'':' closed'}" data-w="${where}" data-g="${key}" aria-expanded="${op}"><span class="chev">▼</span>${v}<span class="n">${sub.length}</span></button><div class="${where==='nav'?'gitems':'blk'}${op?'':' hide'}">${where==='home'&&GDESC[v]?`<p class="gdesc">${GDESC[v]}</p>`:''}${tree(where,sub,cur,lvl+1,card)}</div>`;}).join('');
+}
 const GICON={'Revision Notes':ICON.note,'Game Quests':ICON.game,'Simulations':ICON.sim,'Assessments':ICON.assess,'SAAT Worksheets':ICON.sheet};
+const GDESC={'Chemistry Basics':'Start here: overview simulations of the core ideas of chemistry.','Chemistry Chapters':'Open a chapter to see its simulations, in the order of the sections.'};
 const gi=g=>`<span class="gico">${GICON[g]||''}</span>`;
 function drawNav(cur){
-  const groups=[...new Set(ITEMS.map(i=>i.group))];
   nav.innerHTML=`<a href="#" class="${cur?'':'on'}"><span class="ico">${ICON.home}</span><span>Home</span></a>`+
-    groups.map(g=>{const its=ITEMS.filter(i=>i.group===g),op=isOpen('nav',g,cur);return `<button class="grp${op?'':' closed'}" data-w="nav" data-g="${g}" aria-expanded="${op}"><span class="chev">▼</span>${gi(g)}${g}<span class="n">${its.length}</span></button><div class="gitems${op?'':' hide'}">`+its.map(i=>`<a href="#${slug(i.file)}" class="${cur===i?'on':''}"><span class="ico">${i.icon}</span><span>${i.title}<small>${i.note}</small></span></a>`).join('')+'</div>';}).join('');
+    uniq(ITEMS.map(i=>i.group)).map(g=>{const its=ITEMS.filter(i=>i.group===g),op=isOpen('nav',g,cur,1);return `<button class="grp l1${op?'':' closed'}" data-w="nav" data-g="${g}" aria-expanded="${op}"><span class="chev">▼</span>${gi(g)}${g}<span class="n">${its.length}</span></button><div class="gitems${op?'':' hide'}">${tree('nav',its,cur,1,false)}</div>`;}).join('');
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;const k=b.dataset.w+':'+b.dataset.g,op=!(b.getAttribute('aria-expanded')==='true');OPEN[k]=op;saveOpen();
   b.setAttribute('aria-expanded',op);b.classList.toggle('closed',!op);const box=b.nextElementSibling;if(box)box.classList.toggle('hide',!op);});
@@ -223,7 +240,7 @@ function route(){
     view.innerHTML=`<iframe src="${fresh}" title="${it.title}" allow="fullscreen"></iframe>`; }
   else{ title.textContent='Home'; full.hidden=true;
     view.innerHTML=`<div class="home"><div class="hero"><div class="pic">${CHEM}</div><div><h1>Study with <span>Ms. Mirna</span></h1><p>Chemistry revision for SAAT. Revise the notes, play a quest, explore a simulation or take an assessment.</p></div></div>
-      ${[...new Set(ITEMS.map(i=>i.group))].map(g=>{const its=ITEMS.filter(i=>i.group===g),op=isOpen('home',g);return `<button class="sec${op?'':' closed'}" data-w="home" data-g="${g}" aria-expanded="${op}"><span class="chev">▼</span>${gi(g)}${g}<span class="n">${its.length}</span></button><div class="cards${op?'':' hide'}">${its.map(i=>`<a href="#${slug(i.file)}"><span class="cico">${i.icon}</span><b>${i.title}</b><small>${i.note}</small></a>`).join('')}</div>`;}).join('')}</div>`; }
+      ${uniq(ITEMS.map(i=>i.group)).map(g=>{const its=ITEMS.filter(i=>i.group===g),op=isOpen('home',g,null,1);return `<button class="sec l1${op?'':' closed'}" data-w="home" data-g="${g}" aria-expanded="${op}"><span class="chev">▼</span>${gi(g)}${g}<span class="n">${its.length}</span></button><div class="blk${op?'':' hide'}">${tree('home',its,null,1,true)}</div>`;}).join('')}</div>`; }
 }
 addEventListener('hashchange',route);
 const MOBILE=()=>matchMedia('(max-width:760px)').matches;
