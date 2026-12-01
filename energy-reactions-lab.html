@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Energy in Reactions Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf0f8;--grid:#dbe4f1;--ink:#18233a;--muted:#5a6780;--line:#c9d4e6;--shadow:#c3cfe3;--accent:#0f8b8d}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.4}
+.wrap{max-width:1260px;margin:0 auto;padding:18px 20px 90px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+header svg{flex:none}
+h1{font-family:Fredoka,sans-serif;font-weight:600;font-size:32px;margin:0;line-height:1.1}
+.sub{color:var(--muted);font-size:16px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none}
+.tab{font-family:Fredoka,sans-serif;font-weight:500;font-size:15.5px;padding:8px 12px;border-radius:16px;border:2px solid var(--line);background:#fff;box-shadow:0 4px 0 var(--shadow);cursor:pointer;display:flex;align-items:center;gap:8px}
+.tab i{width:12px;height:12px;border-radius:50%;background:var(--c);display:inline-block}
+.tab.on{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 4px 0 rgba(24,35,58,.22)}
+.tab.on i{background:#fff}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.step{font-family:Fredoka,sans-serif;font-size:16px;padding:6px 14px 6px 7px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer;display:flex;align-items:center;gap:8px}
+.step b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--line);font-weight:600;font-size:14px}
+.step.on{border-color:var(--accent);color:var(--accent)}
+.step.on b{background:var(--accent);color:#fff}
+.step.done b{background:#2e9e5b;color:#fff}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+@media (max-width:960px){.main{grid-template-columns:1fr}}
+.card{background:#fff;border:2px solid var(--line);border-radius:22px;box-shadow:0 6px 0 var(--shadow);padding:16px}
+.stage h2{font-family:Fredoka,sans-serif;font-weight:600;font-size:22px;margin:0 0 10px;color:var(--accent)}
+canvas{width:100%;height:auto;display:block;border-radius:14px;background:#f6f8fc}
+.controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:14px}
+.controls:empty{display:none}
+.ctl{display:flex;align-items:center;gap:10px;font-family:Fredoka,sans-serif;font-size:16px}
+.ctl output{min-width:84px;font-weight:600;color:var(--accent)}
+.btn{font-family:Fredoka,sans-serif;font-weight:500;font-size:16px;padding:9px 16px;border-radius:14px;border:2px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer;box-shadow:0 3px 0 var(--shadow)}
+.btn.fill,.btn.sel{background:var(--accent);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+input[type=range]{-webkit-appearance:none;appearance:none;width:260px;max-width:60vw;height:10px;border-radius:999px;background:#dfe6f2;outline:none;margin:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;background:var(--accent);border:4px solid #fff;box-shadow:0 0 0 2px var(--accent),0 2px 3px rgba(0,0,0,.25);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent);border:4px solid #fff;box-shadow:0 0 0 2px var(--accent);cursor:pointer}
+.side{display:flex;flex-direction:column;gap:14px}
+.lbl{font-family:Fredoka,sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.q{font-size:19px;font-weight:700}
+.rule{border:3px dashed #d8434a;border-radius:18px;padding:12px 14px;background:#fff}
+.rule .lbl{color:#d8434a}
+.rule ul{margin:0;padding-left:20px}
+.rule li{margin:4px 0}
+.reads{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rd{background:#f3f6fb;border-radius:14px;padding:8px 10px}
+.rd span{display:block;font-size:13px;color:var(--muted)}
+.rd b{font-family:Fredoka,sans-serif;font-weight:600;font-size:19px}
+.rd.wide{grid-column:1/-1}
+sub{font-size:.65em}
+#panel:empty{display:none}
+#panel{margin-top:12px}
+.small{font-size:14px;color:var(--muted)}
+.task{font-size:18px;background:#f3f6fb;border-radius:14px;padding:10px 14px;margin-bottom:10px}
+.stepbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.stepdots{display:flex;gap:6px}
+.stepdots i{width:11px;height:11px;border-radius:50%;background:var(--line);display:block}
+.stepdots i.on{background:var(--accent)}
+.modebar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.seg button{border:none;background:#fff;padding:8px 16px;font-size:16px;cursor:pointer;color:var(--ink);font-family:Fredoka,sans-serif;font-weight:500}
+.seg button.on{background:var(--accent);color:#fff}
+.st{border:2px solid var(--line);border-radius:16px;padding:10px 14px;background:#fff;margin-top:10px;animation:fadein .4s ease}
+.st.cur{border-color:var(--accent)}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:none;opacity:1}}
+.sh{display:flex;align-items:center;gap:8px;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px}
+.sh .n{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}
+.ln{font-size:18px;margin-top:6px;line-height:1.65}
+.ansb{font-family:Fredoka,sans-serif;font-weight:600;border:2px solid var(--accent);border-radius:8px;padding:0 8px;color:var(--accent);white-space:nowrap}
+.hintbox{display:none;margin-top:10px;background:#fff4e5;border:2px solid #e8962a;border-radius:14px;padding:10px 14px;font-size:16px}
+.hintbox.on{display:block}
+.f{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-family:Fredoka,sans-serif;font-size:19px;margin:9px 0}
+.f input{width:96px;font-family:Fredoka,sans-serif;font-size:19px;font-weight:600;text-align:center;border:2px solid var(--line);border-radius:10px;padding:4px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
+.f input.ke{width:60px;font-size:16px;padding:3px}
+.f input:focus{outline:none;border-color:var(--accent)}
+.f input.ok{border-color:#2e9e5b;background:#e8f6ee}.f input.no{border-color:#d8434a;background:#fdeeee}
+.f input:disabled{opacity:1;-webkit-text-fill-color:var(--ink)}
+.f sup{font-size:.75em;vertical-align:.6em}
+.fb{margin-top:12px;border-radius:14px;padding:10px 14px;font-size:17px;border:2px solid var(--line);background:#f3f6fb}
+.fb.ok{background:#e8f6ee;border-color:#2e9e5b;animation:pop .4s}.fb.no{background:#fdeeee;border-color:#d8434a}
+.fb ul{margin:4px 0 0;padding-left:20px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.opts.one{grid-template-columns:1fr}
+@media (max-width:700px){.opts{grid-template-columns:1fr}}
+.qb{display:flex;align-items:flex-start;gap:10px;text-align:left;font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:17px;line-height:1.4;border:2px solid var(--line);border-radius:14px;background:#fff;padding:9px 12px;cursor:pointer;box-shadow:0 3px 0 var(--shadow);color:var(--ink);min-width:0}
+.qb:hover:not(:disabled){border-color:var(--accent)}
+.qb:disabled{cursor:default}
+.qb .L{flex:none;width:27px;height:27px;border-radius:50%;background:#eef2f8;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:600;font-size:15px}
+.qb>span:last-child{min-width:0;overflow-wrap:anywhere}
+.qb.right{border-color:#2e9e5b;background:#e8f6ee}.qb.right .L{background:#2e9e5b;color:#fff}
+.qb.wrong{border-color:#d8434a;background:#fdeeee}.qb.wrong .L{background:#d8434a;color:#fff}
+.mq{margin-top:12px}
+.mq>b{font-size:18px}
+.note{margin-top:8px;font-size:16.5px}
+.good{color:#2e9e5b;font-weight:700}.bad{color:#d8434a;font-weight:700}
+.dt{width:100%;border-collapse:separate;border-spacing:0;margin:6px 0;font-family:Fredoka,sans-serif;font-size:17px;text-align:center;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.dt th{background:var(--accent);color:#fff;font-weight:600;padding:7px 6px;font-size:15px}
+.dt td{padding:7px 6px;border-top:1px solid #e3e9f2;background:#fff}
+.bigrule{margin-top:12px;border:3px dashed #d8434a;border-radius:18px;padding:10px 14px;font-size:18px;text-align:center}
+.eqrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0;font-family:Fredoka,sans-serif;font-size:21px}
+.eqrow .small{min-width:48px}
+.sp{font-family:Fredoka,sans-serif;font-size:21px;font-weight:500;padding:4px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;box-shadow:0 2px 0 var(--shadow);color:var(--ink)}
+.sp.sel{border-color:#d8434a;background:#fdeeee;text-decoration:line-through;text-decoration-color:#d8434a;-webkit-text-decoration-color:#d8434a;text-decoration-thickness:3px}
+.kdone{border:2px solid #2e9e5b;background:#f3fbf6;border-radius:12px;padding:6px 12px;margin-top:8px;font-size:16px}
+.qz{border:2px solid var(--line);border-radius:18px;padding:14px;background:#fff}
+.qzh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-family:Fredoka,sans-serif;font-size:18px}
+.qzdots{display:flex;gap:6px;flex-wrap:wrap}
+.qzdots i{width:13px;height:13px;border-radius:50%;background:var(--line);display:block}
+.qzdots i.cur{background:var(--accent)}.qzdots i.ok{background:#2e9e5b}.qzdots i.no{background:#d8434a}
+.qzq{font-size:21px;font-weight:700;margin:12px 0 10px;line-height:1.4}
+.qzend{text-align:center}
+.qzend .qzdots{justify-content:center;margin:10px 0}
+.qzend .stepbar{justify-content:center}
+.qzbig{font-family:Fredoka,sans-serif;font-weight:700;font-size:48px;color:var(--accent);line-height:1.1;margin:6px 0}
+.big{font-family:Fredoka,sans-serif;font-weight:600;font-size:28px;line-height:1.15;margin:4px 0 6px}
+.qzrev{text-align:left;margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.qzrev div{border:2px solid var(--line);border-radius:12px;padding:6px 10px;font-size:15px}
+.qzrev div.ok{border-color:#2e9e5b;background:#f3fbf6}.qzrev div.no{border-color:#d8434a;background:#fdf4f4}
+.namerow{display:flex;flex-direction:column;gap:4px;margin:10px 0;max-width:380px}
+.namerow label{font-family:Fredoka,sans-serif;font-weight:600}
+.namerow input,.namerow select{font:inherit;font-size:18px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
+.namerow .no{border-color:#d8434a}
+.exerr{color:#d8434a;font-weight:700;min-height:22px;margin:4px 0}
+.sendst{font-family:Fredoka,sans-serif;font-size:15px;color:var(--muted)}.sendst.ok{color:#2e9e5b;font-weight:600}.sendst.err{color:#d8434a;font-weight:600}
+#tools{position:fixed;right:14px;bottom:14px;z-index:9998;display:flex;gap:8px}
+.tb{height:44px;min-width:44px;border-radius:999px;border:2px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:0 12px;box-shadow:0 4px 0 var(--shadow);font-family:Fredoka,sans-serif;font-size:15px}
+.tb.on{background:#eef3fc;border-color:#2b59c3}
+#conf{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999;background:transparent;border-radius:0}
+.mqz{margin-top:10px}.mqq{font-size:18px;margin:0 0 6px}
+.note{margin-top:8px}.btn.tiny{padding:5px 9px;font-size:14px;min-width:40px}
+.bchip{display:inline-block;color:#fff;border-radius:7px;padding:1px 9px;font-weight:600}
+#cv{touch-action:pan-y}
+#xChip{position:fixed;right:14px;top:14px;z-index:9996;display:none;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;box-shadow:0 4px 0 var(--shadow);font-family:Fredoka,sans-serif;max-width:calc(100vw - 28px);flex-wrap:wrap}
+#xChip span{font-size:13px;color:var(--muted)}#xChip b{font-size:20px;font-weight:600;color:#2b59c3}
+#xChip.warn{border-color:#e8962a}#xChip.warn b{color:#e8962a}
+#xChip.over{border-color:#d8434a}#xChip.over b{color:#d8434a}
+#xChip .btn{padding:4px 10px;font-size:14px}
+.dt{border-collapse:collapse;width:100%;font-size:16px;margin-top:4px}
+.dt th{background:var(--accent);color:#fff;font-family:Fredoka,sans-serif;font-weight:500;padding:6px 8px;text-align:center}
+.dt td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:center}
+.dt tr:nth-child(odd) td{background:#f6f8fc}
+select.pick{font-family:Fredoka,sans-serif;font-size:16px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none;cursor:pointer}
+.calc .cdisp{background:#1d2a3a;color:#e9f3ff;border-radius:12px;padding:8px 12px;text-align:right;font-family:Fredoka,sans-serif;margin-bottom:10px;min-height:64px}
+.calc #cExp{font-size:14px;opacity:.8;word-break:break-all;min-height:18px}
+.calc #cOut{font-size:26px;font-weight:600}
+.ckeys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.ck{font-family:Fredoka,sans-serif;font-size:16px;padding:9px 0;border-radius:10px;border:2px solid var(--line);background:#f3f6fb;color:var(--ink);cursor:pointer}
+.ck.num{background:#fff}
+.ck.fn{background:#e8962a;border-color:#e8962a;color:#fff;font-weight:600}
+.ck.eq{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.ck:active{transform:translateY(2px)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.25}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.lvl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.btn.chip{font-size:14px;padding:6px 11px}
+.btn.hold{font-size:18px;padding:11px 22px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+.btn.hold.down{transform:translateY(3px);box-shadow:0 0 0 var(--shadow);background:#d8434a;border-color:#d8434a}
+.fb.bad{background:#fdeeee;border-color:#d8434a}.fb.hint{background:#fff6e8;border-color:#e8962a}.fb:empty{display:none}
+.bar-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.beq{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:stretch;background:#f6f8fc;border-radius:16px;padding:14px}
+.bsp{background:#fff;border:2px solid var(--line);border-radius:16px;padding:8px 10px;text-align:center;min-width:120px;max-width:100%;flex:0 1 auto;display:flex;flex-direction:column;align-items:center}
+.fm{font-family:Fredoka,sans-serif;font-weight:600;font-size:30px;white-space:nowrap}
+.fm em{font-style:normal;color:var(--accent)}
+.opr{align-self:center;font-family:Fredoka,sans-serif;font-weight:600;font-size:32px;color:var(--muted)}
+.stp{display:inline-flex;align-items:center;gap:8px;margin-bottom:4px}
+.stp button{width:34px;height:34px;border-radius:50%;border:2px solid var(--accent);background:#fff;color:var(--accent);font-family:Fredoka,sans-serif;font-size:20px;line-height:1;cursor:pointer;padding:0}
+.stp b{min-width:24px;font-family:Fredoka,sans-serif;font-size:22px}
+.tray{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-items:center;margin-top:8px;max-width:270px}
+.ss3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+@media (max-width:700px){.ss3{grid-template-columns:1fr}}
+.ss{border:2px solid var(--line);border-radius:14px;padding:8px 10px;font-size:15px;line-height:1.3;background:#fff}
+.ss b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:16px}
+.ss.on{border-color:var(--accent);background:#fff8ee;box-shadow:0 0 0 3px rgba(232,150,42,.15)}
+.ss.done b{color:#2e9e5b}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.ptabs button{font-family:Fredoka,sans-serif;font-size:15px;border:2px solid var(--line);border-radius:12px;padding:5px 11px;background:#fff;cursor:pointer;color:var(--ink)}
+.ptabs button.on{border-color:var(--accent);color:var(--accent)}
+.ptabs button.done{background:#e8f6ee;border-color:#2e9e5b}
+.pt{width:100%;max-width:560px;margin:12px auto 0;border-collapse:collapse;font-size:22px;font-family:Fredoka,sans-serif}
+.pt th{font-weight:600;background:#f3f6fb;border:2px solid var(--line);padding:6px}
+.pt td{border:2px solid var(--line);padding:8px 12px;vertical-align:top;width:50%}
+.at{min-height:44px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.at.y b{color:#2e9e5b}.at.n b{color:#d8434a}
+.mul{color:#d8434a;font-weight:700}
+.inp{font-family:Fredoka,sans-serif;font-size:18px;border:2px solid var(--line);border-radius:10px;padding:5px 10px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none;text-align:center}
+.inp.sm{width:70px;padding:4px 6px}
+.final{text-align:center;font-family:Fredoka,sans-serif;font-weight:600;font-size:28px;margin-top:12px}
+.f select.pick{font-size:18px;max-width:100%}
+select.pick.ok{border-color:#2e9e5b;background:#e8f6ee}select.pick.no{border-color:#d8434a;background:#fdeeee}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg width="58" height="54" viewBox="0 0 58 54" aria-hidden="true">
+      <rect x="4" y="4" width="50" height="46" rx="10" fill="#fff" stroke="#18233a" stroke-width="2.5"/>
+      <path d="M13 16 L13 40 L33 40 L33 16" fill="none" stroke="#18233a" stroke-width="2.2"/>
+      <rect x="15" y="27" width="16" height="12" fill="#2b59c3" fill-opacity=".25"/>
+      <path d="M36 22 q4 -3 8 0 t8 0 M36 30 q4 -3 8 0 t8 0" stroke="#d8434a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M48 19 L52 22 L48 25 M48 27 L52 30 L48 33" stroke="#d8434a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <rect x="20" y="10" width="5" height="26" rx="2.5" fill="#fff" stroke="#18233a" stroke-width="1.6"/><circle cx="22.5" cy="36" r="3.6" fill="#d8434a"/><rect x="21.4" y="20" width="2.2" height="15" fill="#d8434a"/>
+    </svg>
+    <div><h1>Energy in Reactions Lab</h1><div class="sub">Grade 9 · energy absorbed and released · exothermic and endothermic · energy in equations</div></div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <div class="steps" id="steps"></div>
+  <div class="main">
+    <section class="card stage">
+      <h2 id="stitle"></h2>
+      <canvas id="cv" width="800" height="500"></canvas>
+      <div class="controls" id="controls"></div>
+      <div id="panel"></div>
+    </section>
+    <aside class="side">
+      <div class="card"><div class="lbl" id="qlbl">Think</div><div class="q" id="q"></div></div>
+      <div class="card" id="readcard"><div class="lbl">Readings</div><div class="reads" id="reads"></div></div>
+      <div class="rule"><div class="lbl">Our rule</div><ul id="rule"></ul></div>
+    </aside>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),W=800,H=500;
+function fit(){var d=window.devicePixelRatio||1;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);}fit();window.addEventListener('resize',fit);
+function $(id){return document.getElementById(id);}
+function each(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),fn);}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function lerp(a,b,t){return a+(b-a)*t;}
+function ease(x){x=clamp(x,0,1);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var INK='#18233a',MUTED='#5a6780',LINE='#c9d4e6',TEAL='#0f8b8d',CORAL='#e2708a',AMBER='#e8962a',BLUE='#2b59c3',PLUM='#8a4fbf',RED='#d8434a',GREEN='#2e9e5b',ORANGE='#e67e22';
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function txt(s,x,y,o){o=o||{};ctx.font=(o.w||600)+' '+(o.s||15)+'px Fredoka, sans-serif';ctx.fillStyle=o.c||INK;ctx.textAlign=o.a||'center';ctx.textBaseline='middle';ctx.fillText(s,x,y);return ctx.measureText(s).width;}
+function tw(t,size){ctx.font='600 '+size+'px Fredoka, sans-serif';return ctx.measureText(t).width;}
+function fitTxt(t,x,y,size,c,w,max){var m=tw(t,size);max=max||690;if(m>max)size*=max/m;txt(t,x,y,{s:size,c:c,w:w});}
+function seg(x1,y1,x2,y2,c,w,dash){ctx.strokeStyle=c;ctx.lineWidth=w||2;ctx.setLineDash(dash||[]);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);}
+function pill(s,x,y,bg,fg,size){size=size||15;var w=tw(s,size);rr(x-w/2-10,y-size*.85,w+20,size*1.7,size*.85);ctx.fillStyle=bg;ctx.fill();txt(s,x,y,{s:size,c:fg||'#fff'});return w+20;}
+function panel(x,y,w,h){rr(x,y,w,h,14);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle=LINE;ctx.lineWidth=2;ctx.stroke();}
+function dotc(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();}
+function clear(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#f6f8fc';ctx.fillRect(0,0,W,H);}
+function arrow(x1,y1,x2,y2,c,w){seg(x1,y1,x2,y2,c,w||3);var a=Math.atan2(y2-y1,x2-x1),z=11;ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-z*Math.cos(a-.45),y2-z*Math.sin(a-.45));ctx.lineTo(x2-z*Math.cos(a+.45),y2-z*Math.sin(a+.45));ctx.closePath();ctx.fill();}
+function sci(v,dp){if(v===0)return '0';var e=Math.floor(Math.log10(v)+1e-9),m=v/Math.pow(10,e);if(m>=9.995){m/=10;e++;}return m.toFixed(dp==null?2:dp)+' × 10<sup>'+String(e).replace('-','−')+'</sup>';}
+var SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+function sciT(v,dp){var e=Math.floor(Math.log10(v)+1e-9),m=v/Math.pow(10,e);if(m>=9.995){m/=10;e++;}return m.toFixed(dp==null?2:dp)+' × 10'+String(e).split('').map(function(c){return SUP[c];}).join('');}
+var lastReads='';
+function setQ(h,lbl){$('q').innerHTML=h;$('qlbl').textContent=lbl||'Think';}
+function setRule(a){$('rule').innerHTML=a.map(function(s){return '<li>'+s+'</li>';}).join('');}
+function setReads(a){var h=a.map(function(r){return '<div class="rd'+(r[2]?' wide':'')+'"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>';}).join('');if(h!==lastReads){$('reads').innerHTML=h;lastReads=h;}}
+function good(el){SFX.good();burst(el,40);}
+
+/* ---- sound ---- */
+var AC=null,MUTE=false;
+function ac(){if(MUTE)return null;try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(!AC||AC.state==='closed')AC=new C();if(AC.state!=='running'){var p=AC.resume();if(p&&p.catch)p.catch(function(){});}}catch(e){return null;}return AC;}
+function audioWake(){if(MUTE)return;try{if(AC&&AC.state==='interrupted'){AC.close();AC=null;}var a=ac();if(!a)return;var b=a.createBuffer(1,1,22050),src=a.createBufferSource();src.buffer=b;src.connect(a.destination);src.start(0);}catch(e){}}
+['pointerdown','touchend','keydown'].forEach(function(ev){document.addEventListener(ev,audioWake,true);});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&AC&&AC.state!=='running'){try{AC.resume();}catch(e){}}});
+function tone(f,t0,d,type,vol){var a=ac();if(!a)return;var t=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.2,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05);}
+var SFX={good:function(){tone(784,0,.15);tone(1175,.1,.35);},bad:function(){tone(233,0,.22,'triangle',.18);tone(175,.13,.32,'triangle',.15);},
+ fan:function(){[523,659,784,1047].forEach(function(f,i){tone(f,i*.14,.35,'triangle',.18);});tone(1047,.6,.9,'sine',.2);tone(1319,.6,.9,'sine',.12);}};
+
+/* ---- confetti ---- */
+var CF=null,CP=[],cfOn=false,CFC=[TEAL,BLUE,PLUM,AMBER,CORAL,GREEN];
+function cfSize(){if(!CF)return;var d=window.devicePixelRatio||1;CF.width=innerWidth*d;CF.height=innerHeight*d;CF.getContext('2d').setTransform(d,0,0,d,0,0);}
+function cfCanvas(){if(!CF){CF=document.createElement('canvas');CF.id='conf';document.body.appendChild(CF);cfSize();window.addEventListener('resize',cfSize);}}
+function cfAdd(x,y,vx,vy){CP.push({x:x,y:y,vx:vx,vy:vy,a:Math.random()*6.3,va:(Math.random()-.5)*12,w:7+Math.random()*6,h:5+Math.random()*5,c:CFC[Math.floor(Math.random()*CFC.length)],t:0});}
+function burst(el,n){cfCanvas();var r=el&&el.getBoundingClientRect?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0},x=r.left+r.width/2,y=r.top+Math.min(r.height/2,24);
+ for(var i=0;i<(n||45);i++){var a=-Math.PI/2+(Math.random()-.5)*2.4,s=260+Math.random()*360;cfAdd(x,y,Math.cos(a)*s,Math.sin(a)*s);}cfRun();}
+function rain(n){cfCanvas();for(var i=0;i<n;i++)cfAdd(Math.random()*innerWidth,-20-Math.random()*innerHeight*.7,(Math.random()-.5)*120,60+Math.random()*160);cfRun();}
+function cfRun(){if(cfOn)return;cfOn=true;var last=performance.now();(function st(now){var dt=Math.min(.04,Math.max(0,(now-last)/1000)),g=CF.getContext('2d');last=now;g.clearRect(0,0,innerWidth,innerHeight);
+ CP.forEach(function(p){p.t+=dt;p.vy=Math.min(p.vy+520*dt,300);p.vx*=.985;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.va*dt;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.a*1.3))+1);g.restore();});
+ CP=CP.filter(function(p){return p.y<innerHeight+30&&p.t<8;});if(CP.length)requestAnimationFrame(st);else{cfOn=false;g.clearRect(0,0,innerWidth,innerHeight);}})(last);}
+
+/* ---- shared question helpers ---- */
+/* multiple choice: M={q,o,a,w}, picks stored on M.p; one try */
+/* answered questions redraw as 'Right' or 'Review', so the results get one row per answer */
+function mqBind(L,rerender){L.forEach(function(M){if(M.p!=null)M.shown=1;});each('[data-m]',function(b){b.onclick=function(){var M=L[+b.getAttribute('data-m')],j=+b.getAttribute('data-o');M.p=j;if(j===M.a)SFX.good();else SFX.bad();rerender();};});}
+/* typed numbers: m × 10^e (the power box may stay empty) */
+function kVal(m,e){var a=String(m).trim().replace(/−/g,'-').replace(/,/g,'.').replace(/\s/g,''),b=String(e==null?'':e).trim().replace(/[−–]/g,'-');
+ var v=/^-?\d*\.?\d+(e-?\d+)?$/i.test(a)?parseFloat(a):NaN;if(b==='')b='0';var en=/^-?\d+$/.test(b)?parseInt(b,10):NaN;return v*Math.pow(10,en);}
+function near(v,w,t){return isFinite(v)&&(w===0?Math.abs(v)<1e-9:Math.abs(v-w)<=Math.abs(w)*(t||.015));}
+function fieldHtml(f,k,pre){return '<div class="f"><span>'+f.lab+'</span><input id="'+pre+'m'+k+'" inputmode="decimal" autocomplete="off" placeholder="?">'+(f.ex?'<span>× 10</span><sup><input id="'+pre+'e'+k+'" class="ke" inputmode="numeric" autocomplete="off" placeholder="?"></sup>':'')+(f.unit?'<span>'+f.unit+'</span>':'')+'</div>';}
+function fieldCheck(f,k,pre){var m=$(pre+'m'+k),e=$(pre+'e'+k),v=kVal(m.value,e?e.value:''),ok=near(v,f.want,f.tol);[m,e].forEach(function(x){if(x){x.classList.toggle('ok',ok);x.classList.toggle('no',!ok);}});
+ if(ok)return null;if(m.value.trim()==='')return 'Fill in every box.';var hit=(f.alt||[]).filter(function(a){return near(v,a[0],.02);})[0];if(hit)return hit[1];
+ var r=v/f.want;if(isFinite(r)&&r>0){var pw=Math.round(Math.log10(r));if(pw!==0&&near(r/Math.pow(10,pw),1,.02))return 'The number is right, but check the power of 10.';}return f.why||'Check your calculation.';}
+
+/* ---- equation tiles that slide into place ---- */
+function KAnim(T,S,title){this.T=T;this.S=S;this.i=0;this.pi=0;this.u=1;this.title=title;}
+KAnim.prototype.reset=function(){this.i=0;this.pi=0;this.u=1;};
+KAnim.prototype.lay=function(row,y,size){var T=this.T,items=[],pos={},bars={};
+ function w(id){var o=T[id][2]||{};return tw(T[id][0],o.sup?size*.6:size)+(o.tight?2:o.sup?8:16);}
+ row.forEach(function(it){if(typeof it==='string')items.push({id:it,w:w(it)});else{var wt=it.top.reduce(function(a,b){return a+w(b);},0),wb=it.bot.reduce(function(a,b){return a+w(b);},0);items.push({f:it,w:Math.max(wt,wb)+20,wt:wt,wb:wb});}});
+ var x=400-items.reduce(function(a,b){return a+b.w;},0)/2;
+ items.forEach(function(it){if(it.id)pos[it.id]={x:x+it.w/2,y:y};else{var cx=x+it.w/2,xt=cx-it.wt/2,xb=cx-it.wb/2;
+  it.f.top.forEach(function(id){pos[id]={x:xt+w(id)/2,y:y-size*.62};xt+=w(id);});it.f.bot.forEach(function(id){pos[id]={x:xb+w(id)/2,y:y+size*.62};xb+=w(id);});bars[it.f.f]={x:x+6,w:it.w-12,y:y};}x+=it.w;});
+ return {pos:pos,bars:bars};};
+KAnim.prototype.draw=function(dt){var T=this.T;this.u=Math.min(1,this.u+dt*1.1);var u=ease(this.u),cur=this.S[this.i],prev=this.u>=1?cur:(this.S[this.pi]||cur),sA=prev.size||60,sB=cur.size||60,A=this.lay(prev.row,190,sA),B=this.lay(cur.row,190,sB);
+ clear();txt(this.title,400,40,{s:20});panel(40,80,720,220);
+ (cur.hl||[]).forEach(function(id){var p=B.pos[id];if(!p)return;var o=T[id][2]||{},sz=o.sup?sB*.6:sB,w=tw(T[id][0],sz)+18,h=sz*1.1,yy=p.y-(o.sup?sB*.34:0);ctx.globalAlpha=u*.9;rr(p.x-w/2,yy-h/2,w,h,14);ctx.fillStyle='#fff4d6';ctx.fill();ctx.strokeStyle=AMBER;ctx.lineWidth=3;ctx.stroke();ctx.globalAlpha=1;});
+ var ids={};Object.keys(A.pos).concat(Object.keys(B.pos)).forEach(function(k){ids[k]=1;});
+ Object.keys(ids).forEach(function(id){var a=A.pos[id],b=B.pos[id],o=T[id][2]||{},x,yy,al,sz;
+  if(a&&b){x=lerp(a.x,b.x,u);yy=lerp(a.y,b.y,u)-Math.sin(u*Math.PI)*(Math.abs(a.x-b.x)>40?40:0);al=1;sz=lerp(sA,sB,u);}else if(b){x=b.x;yy=b.y-30*(1-u);al=u;sz=sB;}else{x=a.x;yy=a.y+30*u;al=1-u;sz=sA;}
+  if(o.sup){yy-=sz*.34;sz*=.6;}ctx.globalAlpha=al;txt(T[id][0],x,yy,{s:sz,c:T[id][1]});ctx.globalAlpha=1;
+  if((cur.strike||[]).indexOf(id)>=0&&b){var w2=tw(T[id][0],sz);ctx.globalAlpha=u;seg(x-w2/2-4,yy+sz*.25,x+w2/2+4,yy-sz*.25,RED,4);ctx.globalAlpha=1;}});
+ var bk={};Object.keys(A.bars).concat(Object.keys(B.bars)).forEach(function(k){bk[k]=1;});
+ Object.keys(bk).forEach(function(k){var a=A.bars[k],b=B.bars[k],x,w,al;if(a&&b){x=lerp(a.x,b.x,u);w=lerp(a.w,b.w,u);al=1;}else if(b){x=b.x;w=b.w;al=u;}else{x=a.x;w=a.w;al=1-u;}ctx.globalAlpha=al;ctx.fillStyle=INK;ctx.fillRect(x,(b||a).y-2.5,w,5);ctx.globalAlpha=1;});
+ (cur.ann||[]).forEach(function(n){var p=B.pos[n.id];if(!p)return;var al=clamp(u*1.4-.4,0,1),lx=p.x+n.dx,ly=p.y+n.dy,w=tw(n.t,15)+22;ctx.globalAlpha=al;
+  arrow(lx+(n.dx>0?-w/2:n.dx<0?w/2:0)*.8,ly+(n.dy<0?13:-13),p.x+(n.dx>0?8:n.dx<0?-8:0),p.y+(n.dy<0?-sB*.42:sB*.42),n.c||ORANGE,3);
+  rr(lx-w/2,ly-14,w,28,14);ctx.fillStyle=n.c||ORANGE;ctx.fill();txt(n.t,lx,ly,{s:15,c:'#fff'});ctx.globalAlpha=1;});
+ panel(40,320,720,150);txt('Step '+(this.i+1)+' of '+this.S.length,400,346,{s:14,c:MUTED,w:500});fitTxt(cur.note,400,386,22,INK);if(cur.note2)fitTxt(cur.note2,400,430,18,cur.c2||MUTED,500);};
+KAnim.prototype.go=function(d){var j=clamp(this.i+d,0,this.S.length-1);if(j===this.i)return;this.pi=this.i;this.i=j;this.u=0;};
+function animControls(E){$('controls').innerHTML='<button class="btn" id="aB">◀ Back</button><button class="btn fill" id="aN">Next ▶</button><button class="btn" id="aS">Start again</button>';
+ $('aB').onclick=function(){E.go(-1);};$('aN').onclick=function(){E.go(1);};$('aS').onclick=function(){E.reset();};}
+
+/* ---- multiple choice with feedback (each one is its own .qz so results can label it) ---- */
+function mqHtml(M,i){var p=M.p;return '<div class="qz mqz"><div class="qzq mqq">'+M.q+'</div><div class="opts'+(M.one?' one':'')+'">'+M.o.map(function(o,j){var c=p==null?'':(j===M.a?' right':(j===p?' wrong':''));return '<button class="qb'+c+'" data-m="'+i+'" data-o="'+j+'"'+(p==null?'':' disabled')+'><span class="L">'+'ABCD'.charAt(j)+'</span><span>'+o+'</span></button>';}).join('')+'</div>'+
+ (p==null?'':'<div class="note">'+(p===M.a?'<span class="good">'+(M.shown?'✓ Right.':'Correct!')+'</span> ':'<span class="bad">'+(M.shown?'✗ Review:':'Not quite.')+'</span> ')+M.w+'</div>')+'</div>';}
+function seqPanel(L,tail){function r(){$('panel').innerHTML=L.map(function(M,i){return i===0||L[i-1].p!=null?mqHtml(M,i):'';}).join('')+(L[L.length-1].p!=null&&tail?tail:'');mqBind(L,r);}r();}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+/* ================= Energy in Reactions Lab (Grade 9) ================= */
+var T=0;
+function calcShow(){}
+function segHtml(id,labels,cur){return '<div class="seg" id="'+id+'">'+labels.map(function(l,i){return '<button data-k="'+i+'" class="'+(i===cur?'on':'')+'">'+l+'</button>';}).join('')+'</div>';}
+function segBind(id,fn){each('#'+id+' button',function(b){b.onclick=function(){each('#'+id+' button',function(x){x.classList.remove('on');});b.classList.add('on');fn(+b.getAttribute('data-k'));};});}
+var SUBS={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};
+function fm(f){return f.replace(/([A-Za-z)])(\d+)/g,function(m,a,n){return a+n.replace(/\d/g,function(d){return SUBS[d];});});}
+function beaker(x,y,w,h,liq,lv){if(liq){ctx.fillStyle=liq;ctx.fillRect(x+4,y+h-lv,w-8,lv-2);}ctx.strokeStyle='#5a6780';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+h);ctx.lineTo(x+w,y+h);ctx.lineTo(x+w,y);ctx.stroke();}
+function deg(v){return (Math.round(v)+'').replace('-','−')+' °C';}
+function hash(k){var x=Math.sin(k*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+var YEL='#e8b92a';
+/* thermometer from -10 °C to 50 °C */
+function thermo2(x,y,h,v){rr(x-9,y,18,h,9);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#5a6780';ctx.lineWidth=2;ctx.stroke();
+ for(var k=-10;k<=50;k+=10){var yy=y+h-12-(k+10)/60*(h-24);seg(x+9,yy,x+16,yy,'#5a6780',1.5);txt((k+'').replace('-','−'),x+30,yy,{s:11,c:MUTED,w:500});}
+ var lv=clamp((v+10)/60,0,1)*(h-24);ctx.fillStyle=RED;ctx.fillRect(x-5,y+h-12-lv,10,lv+8);dotc(x,y+h+6,14,RED);}
+
+/* an energy arrow drawn in the style of its form: heat = wavy, electrical = zigzag, light = straight, sound = arcs */
+var FORM={heat:{n:'Heat',c:RED},light:{n:'Light',c:'#d9a400'},elec:{n:'Electrical energy',c:BLUE},sound:{n:'Sound',c:PLUM}};
+function eArrow(x1,y1,x2,y2,k,al){var c=FORM[k].c,L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,px=-uy,py=ux,n=30;ctx.globalAlpha=al;ctx.strokeStyle=c;ctx.lineWidth=3.5;ctx.lineCap='round';ctx.beginPath();
+ for(var i=0;i<=n;i++){var t=i/n,d=t*(L-14),o=0;if(k==='heat')o=Math.sin(t*Math.PI*5)*5;else if(k==='elec'){var q=(t*6)%1;o=(q<.5?q*4-1:3-q*4)*7;}var X=x1+ux*d+px*o,Y=y1+uy*d+py*o;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);}ctx.stroke();
+ ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-ux*16+px*8,y2-uy*16+py*8);ctx.lineTo(x2-ux*16-px*8,y2-uy*16-py*8);ctx.closePath();ctx.fill();
+ if(k==='sound'){for(var a=1;a<=2;a++){ctx.beginPath();ctx.arc(x1+ux*L*.45,y1+uy*L*.45,6+a*6,Math.atan2(uy,ux)-.8,Math.atan2(uy,ux)+.8);ctx.stroke();}}ctx.globalAlpha=1;}
+/* energy flowing out of (or into) a reaction drawn at (cx,cy) */
+function flow(cx,cy,dir,forms,u){var n=8;for(var i=0;i<n;i++){var a=-Math.PI/2+i*2*Math.PI/n+.2,k=forms[i%forms.length],ph=((T*.55+i*.37)%1),r1=105,r2=200,s=dir==='out'?lerp(r1,r2-60,ph):lerp(r2-60,r1,ph);
+  var al=Math.min(1,u*2)*(1-Math.abs(ph-.5)*1.4);var e=dir==='out'?s+60:s-60;e=dir==='out'?Math.min(e,r2):Math.max(e,r1-10);
+  eArrow(cx+Math.cos(a)*s,cy+Math.sin(a)*s,cx+Math.cos(a)*e,cy+Math.sin(a)*e,k,clamp(al,0,1));}}
+function flame(x,y,h,w){var f=1+Math.sin(T*18)*.06;ctx.fillStyle='rgba(232,150,42,.9)';ctx.beginPath();ctx.moveTo(x-w,y);ctx.quadraticCurveTo(x-w*1.1,y-h*.5*f,x,y-h*f);ctx.quadraticCurveTo(x+w*1.1,y-h*.5*f,x+w,y);ctx.closePath();ctx.fill();
+ ctx.fillStyle='rgba(43,89,195,.85)';ctx.beginPath();ctx.moveTo(x-w*.5,y);ctx.quadraticCurveTo(x-w*.6,y-h*.3,x,y-h*.55*f);ctx.quadraticCurveTo(x+w*.6,y-h*.3,x+w*.5,y);ctx.closePath();ctx.fill();}
+function glow(x,y,r,c0,c1){var g=ctx.createRadialGradient(x,y,2,x,y,r);g.addColorStop(0,c0);g.addColorStop(.45,c1);g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();}
+
+/* ================= Tab 1: forms of energy, absorbed or released ================= */
+var RX=[{n:'Burning methane gas',s:'stove',d:'out',f:'heat',f2:'light',obs:'a hot blue flame: heat and light are given off'},
+ {n:'Burning magnesium ribbon',s:'mg',d:'out',f:'light',f2:'heat',obs:'a blinding white light, and it is very hot'},
+ {n:'Bending a glow stick',s:'glow',d:'out',f:'light',obs:'a green glow, but the stick stays cool'},
+ {n:'A battery lights a lamp',s:'battery',d:'out',f:'elec',obs:'a current flows and the lamp lights up'},
+ {n:'Hydrogen “pop” test',s:'pop',d:'out',f:'sound',f2:'heat',obs:'a loud pop and a small hot flash'},
+ {n:'Photosynthesis in a leaf',s:'leaf',d:'in',f:'light',obs:'the leaf takes in sunlight to make glucose'},
+ {n:'Splitting water with electricity',s:'electro',d:'in',f:'elec',obs:'gas forms only while the current flows'},
+ {n:'Heating limestone',s:'lime',d:'in',f:'heat',obs:'it breaks down only while it is heated'},
+ {n:'Baking soda + vinegar',s:'soda',d:'in',f:'heat',obs:'fizzing, and the beaker feels cold'}];
+var EF={i:0,t:0,run:false,form:{},dir:{},rd:0};
+function efScene(e,u){var cx=270,cy=265;
+ if(e.s==='stove'){rr(cx-60,cy+30,120,26,8);ctx.fillStyle='#8a93a3';ctx.fill();rr(cx-14,cy+10,28,22,4);ctx.fillStyle='#5a6780';ctx.fill();if(EF.run)flame(cx,cy+12,70,22);txt('gas burner',cx,cy+78,{s:13,c:MUTED,w:500});}
+ else if(e.s==='mg'){seg(cx-70,cy+40,cx+20,cy-10,'#9aa3ad',6);if(EF.run&&u<1)glow(cx+20,cy-10,95,'rgba(255,255,255,1)','rgba(255,250,210,.85)');txt('magnesium ribbon',cx,cy+78,{s:13,c:MUTED,w:500});}
+ else if(e.s==='glow'){ctx.save();ctx.translate(cx,cy);ctx.rotate(-.5);if(EF.run)glow(0,0,90,'rgba(150,255,150,.9)','rgba(120,230,120,.35)');rr(-14,-70,28,140,14);ctx.fillStyle=EF.run?'#8cf28c':'#d9f2d9';ctx.fill();ctx.strokeStyle='#4a7a4a';ctx.lineWidth=2;ctx.stroke();ctx.restore();txt('glow stick',cx,cy+90,{s:13,c:MUTED,w:500});}
+ else if(e.s==='battery'){rr(cx-75,cy-5,70,36,6);ctx.fillStyle='#3b3550';ctx.fill();rr(cx-5,cy+6,8,14,2);ctx.fill();txt('+',cx-20,cy+13,{s:16,c:'#fff'});txt('−',cx-60,cy+13,{s:16,c:'#fff'});
+  seg(cx-40,cy-5,cx-40,cy-50,INK,3);seg(cx-40,cy-50,cx+45,cy-50,INK,3);seg(cx+45,cy-50,cx+45,cy-30,INK,3);seg(cx,cy+13,cx+60,cy+13,INK,3);seg(cx+60,cy+13,cx+60,cy-30,INK,3);
+  if(EF.run)glow(cx+52,cy-38,60,'rgba(255,245,170,1)','rgba(255,230,120,.5)');ctx.strokeStyle=INK;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(cx+52,cy-38,16,0,7);ctx.stroke();txt('battery and lamp',cx,cy+78,{s:13,c:MUTED,w:500});}
+ else if(e.s==='pop'){ctx.save();ctx.translate(cx,cy);ctx.rotate(.5);rr(-16,-70,32,130,14);ctx.fillStyle='rgba(230,240,250,.8)';ctx.fill();ctx.strokeStyle='#5a6780';ctx.lineWidth=3;ctx.stroke();ctx.restore();
+  seg(cx-70,cy-80,cx-30,cy-50,'#c47a3a',5);if(EF.run&&u<.6){flame(cx-34,cy-56,30,12);txt('POP!',cx-90,cy-105,{s:30,c:PLUM});}txt('test tube of hydrogen + lit splint',cx,cy+88,{s:13,c:MUTED,w:500});}
+ else if(e.s==='leaf'){ctx.save();ctx.translate(cx,cy);ctx.rotate(-.6);ctx.fillStyle='#48a35a';ctx.beginPath();ctx.ellipse(0,0,75,36,0,0,7);ctx.fill();seg(-75,0,75,0,'#2d6e3a',3);for(var k=-2;k<=2;k++)seg(k*22,0,k*22+16,k%2?16:-16,'#2d6e3a',2);ctx.restore();
+  dotc(70,70,30,'#f2c230');txt('Sun',70,70,{s:13});txt('leaf',cx,cy+78,{s:13,c:MUTED,w:500});}
+ else if(e.s==='electro'){beaker(cx-70,cy-40,140,110,'rgba(205,228,250,.95)',90);seg(cx-30,cy-70,cx-30,cy+50,'#3b3550',6);seg(cx+30,cy-70,cx+30,cy+50,'#3b3550',6);
+  if(EF.run)for(var k=0;k<8;k++){var ph=(T*.8+hash(k))%1;ctx.strokeStyle='#5a6780';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx+(k%2?30:-30)+(hash(k+5)-.5)*12,cy+45-ph*80,3.5,0,7);ctx.stroke();}
+  txt('water + electric current',cx,cy+88,{s:13,c:MUTED,w:500});}
+ else if(e.s==='lime'){ctx.fillStyle='#d9dee6';ctx.beginPath();ctx.moveTo(cx-45,cy-20);ctx.lineTo(cx+45,cy-20);ctx.lineTo(cx+30,cy+20);ctx.lineTo(cx-30,cy+20);ctx.closePath();ctx.fill();ctx.strokeStyle='#5a6780';ctx.lineWidth=3;ctx.stroke();
+  for(var k=0;k<9;k++){dotc(cx-30+k*7.5,cy-24-(k%2)*4,5,'#f4f4f4');}seg(cx-55,cy+22,cx+55,cy+22,'#5a6780',4);if(EF.run)flame(cx,cy+70,45,16);rr(cx-12,cy+70,24,20,4);ctx.fillStyle='#5a6780';ctx.fill();txt('calcium carbonate over a flame',cx,cy+108,{s:13,c:MUTED,w:500});}
+ else if(e.s==='soda'){beaker(cx-60,cy-40,120,110,'rgba(230,236,220,.95)',80);if(EF.run)for(var k=0;k<10;k++){var ph=(T*.9+hash(k))%1;ctx.strokeStyle='#5a6780';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cx-45+hash(k+3)*90,cy+62-ph*75,4,0,7);ctx.stroke();}
+  thermo2(cx+95,cy-70,140,22-6*(EF.run?ease(u):0));txt('baking soda + vinegar',cx,cy+88,{s:13,c:MUTED,w:500});}}
+function efFrame(dt){clear();var e=RX[EF.i];if(EF.run)EF.t=Math.min(5,EF.t+dt);var u=EF.t/5;
+ panel(20,20,500,460);txt(e.n,270,46,{s:18});
+ if(EF.run&&EF.t>1.2){var fs=[e.f].concat(e.f2?[e.f2]:[]);flow(270,265,e.d,fs,(EF.t-1.2)/2);}
+ efScene(e,u);
+ if(EF.run&&EF.t>1.2){var fs2=[e.f].concat(e.f2?[e.f2]:[]);fs2.forEach(function(k,j){pill(FORM[k].n,270+(j-(fs2.length-1)/2)*150,452,FORM[k].c,'#fff',14);});}
+ if(!EF.run)txt('Press Run to start',270,452,{s:14,c:MUTED});
+ panel(540,20,240,460);txt('Your results',660,44,{s:16});
+ RX.forEach(function(x,j){var y=76+j*44,f=EF.form[j],d=EF.dir[j];txt((j+1)+'. '+(x.n.length>22?x.n.slice(0,21)+'…':x.n),552,y,{s:13.5,a:'left',c:j===EF.i?BLUE:INK});
+  if(d!=null){var ok=(f===x.f||f===x.f2)&&d===x.d;pill(ok?'✓':'✗',764,y,ok?GREEN:RED,'#fff',11);txt(FORM[f].n+' · '+(d==='out'?'released':'absorbed'),552,y+17,{s:12.5,a:'left',c:MUTED,w:500});}
+  else if(f!=null)txt(FORM[f].n,552,y+17,{s:12.5,a:'left',c:MUTED,w:500});});
+ var n=Object.keys(EF.dir).length,ok=RX.filter(function(x,j){return (EF.form[j]===x.f||EF.form[j]===x.f2)&&EF.dir[j]===x.d;}).length;
+ setReads([['Reaction',e.n,1],['Observation',EF.t>=1.5?e.obs:(EF.run?'watching…':'not started'),1],['Sorted',n+' of '+RX.length],['Both right',ok]]);
+ if(EF.run&&EF.t>=1.5&&!EF.rd){EF.rd=1;if(tabI===0&&stepI===0&&EF.form[EF.i]==null)efPanel();}
+ if(n===RX.length&&!EF.ruled){EF.ruled=1;efRule();good($('rule'));}}
+function efRule(){setRule(Object.keys(EF.dir).length===RX.length?['Chemical energy is stored in the <b>bonds</b> of substances','Reactions <b>release</b> energy (burning, glow stick, battery, “pop”) or <b>absorb</b> it (photosynthesis, splitting water, heating limestone)','Forms of energy: <b>heat</b>, <b>light</b>, <b>electrical</b>, <b>sound</b>','Energy is never created or destroyed: it only changes form']:['1. Run the reaction and watch the arrows','2. Which <b>form</b> of energy is involved?','3. Is it <b>released</b> (arrows out) or <b>absorbed</b> (arrows in)?']);}
+function efPanel(){var j=EF.i,e=RX[j],f=EF.form[j],d=EF.dir[j],ready=EF.t>=1.5||f!=null,ks=['heat','light','elec','sound'];
+ var fok=function(k){return k===e.f||k===e.f2;};
+ var h='<div class="qz"><div class="qzq"><b>Question 1:</b> Which <b>form of energy</b> do you see?</div><div class="opts">'+ks.map(function(k,m){var c=f==null?'':(fok(k)&&(k===f||k===e.f)?' right':(k===f?' wrong':''));return '<button class="qb'+c+'" data-ef="'+k+'"'+(f!=null||!ready?' disabled':'')+'><span class="L">'+'ABCD'.charAt(m)+'</span><span>'+FORM[k].n+'</span></button>';}).join('')+'</div>'+
+  (!ready?'<div class="note" style="color:#5a6780">Press <b>Run</b> and watch the reaction first.</div>':'')+
+  (f!=null?'<div class="note">'+(fok(f)?'<span class="good">Correct!</span> ':'<span class="bad">Not quite.</span> ')+'You can see '+e.obs+'.'+(e.f2?' This reaction involves <b>'+FORM[e.f].n.toLowerCase()+'</b> and <b>'+FORM[e.f2].n.toLowerCase()+'</b>.':'')+'</div>':'')+'</div>';
+ if(f!=null){h+='<div class="qz" style="margin-top:12px"><div class="qzq"><b>Question 2:</b> Is the energy <b>released</b> or <b>absorbed</b>?</div><div class="opts">'+
+  [['out','Released: energy goes OUT to the surroundings'],['in','Absorbed: energy comes IN from the surroundings']].map(function(o,m){var c=d==null?'':(o[0]===e.d?' right':(o[0]===d?' wrong':''));return '<button class="qb'+c+'" data-ed="'+o[0]+'"'+(d!=null?' disabled':'')+'><span class="L">'+'AB'.charAt(m)+'</span><span>'+o[1]+'</span></button>';}).join('')+'</div>'+
+  (d!=null?'<div class="note">'+(d===e.d?'<span class="good">Correct!</span> ':'<span class="bad">Not quite.</span> ')+(e.d==='out'?'The arrows point <b>outwards</b>: the reaction gives its stored chemical energy to the surroundings.':'The arrows point <b>inwards</b>: the reaction needs energy from outside to happen, and stores it in the products.')+(j<RX.length-1?' Press <b>Next ▶</b> for the next reaction.':'')+'</div>':'')+'</div>';}
+ $('panel').innerHTML=h;
+ each('[data-ef]',function(b){b.onclick=function(){EF.form[j]=b.getAttribute('data-ef');fok(EF.form[j])?SFX.good():SFX.bad();efPanel();};});
+ each('[data-ed]',function(b){b.onclick=function(){EF.dir[j]=b.getAttribute('data-ed');EF.dir[j]===e.d?SFX.good():SFX.bad();efPanel();};});}
+function efGo(i){EF.i=i;EF.run=false;EF.t=0;EF.rd=0;var s=$('efSel');if(s)s.value=i;efPanel();}
+function efControls(){$('controls').innerHTML='<select class="pick" id="efSel">'+RX.map(function(e,j){return '<option value="'+j+'"'+(j===EF.i?' selected':'')+'>'+(j+1)+'. '+e.n+'</option>';}).join('')+'</select><button class="btn fill" id="efRun">Run ▶</button><button class="btn" id="efNext">Next ▶</button>';
+ $('efSel').onchange=function(){efGo(+this.value);};$('efRun').onclick=function(){EF.run=true;EF.t=0;EF.rd=0;tone(440,0,.06);if(EF.form[EF.i]==null)efPanel();};$('efNext').onclick=function(){efGo((EF.i+1)%RX.length);};}
+var Q1=[{q:'Where is chemical energy stored?',o:['In the bonds between atoms','In the container','In the air around the substance','Only in the nucleus'],a:0,w:'Reactions break and make bonds, so energy is released or absorbed.'},
+ {q:'A glow stick gives off light but stays cool. Which form of energy does its reaction release?',o:['Light','Heat','Sound','Electrical energy'],a:0,w:'The glow stick changes chemical energy into light.'},
+ {q:'Which reaction ABSORBS energy?',o:['Photosynthesis in a leaf','Burning methane','A battery lighting a lamp','The hydrogen “pop” test'],a:0,w:'Plants take in light energy and store it in glucose.'},
+ {q:'Inside a battery, chemical energy is changed into…',o:['electrical energy','light energy only','sound','nuclear energy'],a:0,w:'A reaction in the battery pushes a current around the circuit.'},
+ {q:'Splitting water into hydrogen and oxygen needs an electric current. Energy is…',o:['absorbed as electrical energy','released as electrical energy','released as sound','not involved'],a:0,w:'The reaction only happens while the current supplies energy.'}];
+var T1={name:'Energy in, energy out',c:CORAL,steps:['Run the reactions','Quiz me'],
+ title:function(i){return ['Which form of energy? Released or absorbed?','Quiz: energy in reactions'][i];},
+ enter:function(i){if(i===0){efControls();efPanel();efRule();setQ('Choose a reaction and press <b>Run</b>.<br><b>Question 1:</b> Which form of energy?<br><b>Question 2:</b> Released (arrows out) or absorbed (arrows in)?');}
+  else{$('readcard').style.display='none';$('cv').style.display='none';seqPanel(Q1);setQ('Think about where the energy comes from and where it goes.','Explain');setRule(['Energy is stored in chemical bonds','Released: heat, light, electrical, sound go out','Absorbed: energy is taken in from outside']);}},
+ frame:function(dt){T+=dt;efFrame(dt);}};
+
+/* ================= Tab 2: hot or cold? exothermic and endothermic ================= */
+var MIX=[{n:'Calcium chloride + water (hot pack)',f:34,liq:'rgba(220,235,250,.95)'},
+ {n:'Ammonium nitrate + water (cold pack)',f:10,liq:'rgba(220,235,250,.95)'},
+ {n:'Magnesium + hydrochloric acid',f:36,liq:'rgba(225,240,225,.95)',bub:1},
+ {n:'Baking soda + vinegar',f:17,liq:'rgba(235,235,215,.95)',bub:1},
+ {n:'Hydrochloric acid + sodium hydroxide',f:29,liq:'rgba(220,235,250,.95)'},
+ {n:'Barium hydroxide + ammonium chloride',f:-8,liq:'rgba(240,240,240,.95)',frost:1}];
+var HC={i:0,t:0,run:false,ans:{},seen:{}},HCD=4;
+function hcFrame(dt){clear();var m=MIX[HC.i];if(HC.run)HC.t=Math.min(HCD,HC.t+dt);var u=HC.t/HCD,temp=22+(m.f-22)*ease(u),exo=m.f>22,done=HC.t>=HCD;
+ panel(20,20,500,460);fitTxt(m.n,270,46,18,INK,600,460);
+ txt('Surroundings: the beaker, the air, your hand',270,74,{s:13.5,c:MUTED,w:500});
+ var bx=150,by=170,bw=170,bh=200;
+ if(HC.run){var al=Math.min(1,u*3);for(var k=0;k<6;k++){var yy=by+30+k*28,ph=(T*.7+k*.23)%1,side=k%2?1:-1,x0=side>0?bx+bw+14:bx-14,x1=x0+side*70;
+   if(exo)eArrow(x0+side*ph*20,yy,x1+side*ph*20,yy,'heat',al*(1-ph*.6));else eArrow(x1-side*ph*20,yy,x0-side*ph*20,yy,'heat',al*(1-ph*.6));}}
+ beaker(bx,by,bw,bh,m.liq,150);
+ if(HC.run&&m.bub)for(var k=0;k<10;k++){var ph=(T*.9+hash(k))%1;ctx.strokeStyle='#5a6780';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(bx+18+hash(k+2)*(bw-36),by+bh-12-ph*130,4,0,7);ctx.stroke();}
+ if(m.frost&&u>.4){ctx.globalAlpha=clamp((u-.4)*2,0,1);for(var k=0;k<14;k++){var fx=bx+8+k*12,fy=by+bh+6;seg(fx-5,fy,fx+5,fy,'#9cc8e8',2);seg(fx,fy-5,fx,fy+5,'#9cc8e8',2);}txt('ice forms under the beaker!',bx+bw/2,by+bh+30,{s:13,c:'#3a7fb0'});ctx.globalAlpha=1;}
+ thermo2(bx+bw*.55,by-50,230,temp);
+ txt(deg(temp),bx+bw+60,by-30,{s:26,c:exo&&HC.run?RED:(HC.run?BLUE:INK)});
+ if(!HC.run)txt('Press Mix ▶ to start',270,452,{s:14,c:MUTED});
+ else if(done)pill(exo?'heat flows OUT: surroundings get warmer':'heat flows IN: surroundings get colder',270,452,exo?RED:BLUE,'#fff',14);
+ panel(540,20,240,460);txt('Your results',660,44,{s:16});
+ MIX.forEach(function(x,j){var y=80+j*66,a=HC.ans[j],ex=x.f>22;txt(x.n.length>24?x.n.slice(0,23)+'…':x.n,552,y,{s:13.5,a:'left',c:j===HC.i?BLUE:INK});
+  txt(HC.seen[j]?'22 °C → '+deg(x.f):'not tested',552,y+19,{s:12.5,a:'left',c:MUTED,w:500});
+  if(a!=null){pill(a===ex?'✓':'✗',764,y,a===ex?GREEN:RED,'#fff',11);txt(a?'exothermic':'endothermic',552,y+37,{s:12.5,a:'left',c:a?RED:BLUE});}});
+ if(done&&!HC.seen[HC.i]){HC.seen[HC.i]=1;if(tabI===1&&stepI===0)hcPanel();}
+ var n=Object.keys(HC.ans).length,ok=MIX.filter(function(x,j){return HC.ans[j]===(x.f>22);}).length;
+ setReads([['Start','22 °C'],['Now',deg(temp)],['Change',(HC.run?(temp>=22?'+':'−')+Math.abs(Math.round(temp-22)):'0')+' °C'],['Sorted',n+' of '+MIX.length+' ('+ok+' right)']]);
+ if(n===MIX.length&&!HC.ruled){HC.ruled=1;hcRule();good($('rule'));}}
+function hcRule(){setRule(Object.keys(HC.ans).length===MIX.length?['<b>Exothermic</b>: energy is <b>released</b> → the surroundings get <b>warmer</b> (temperature rises)','<b>Endothermic</b>: energy is <b>absorbed</b> → the surroundings get <b>colder</b> (temperature falls)','Hot packs are exothermic; cold packs are endothermic']:['Mix each pair and watch the thermometer.','Temperature up or down? Which way does heat flow?']);}
+function hcPanel(){var j=HC.i,m=MIX[j],a=HC.ans[j],ex=m.f>22,ready=!!HC.seen[j];
+ var h='<div class="qz"><div class="qzq">The temperature went from 22 °C to <b>'+(ready?deg(m.f):'?')+'</b>. Is this change <b>exothermic</b> or <b>endothermic</b>?</div><div class="opts">'+
+  [[true,'Exothermic: energy is released to the surroundings'],[false,'Endothermic: energy is absorbed from the surroundings']].map(function(o,k){var c=a==null?'':(o[0]===ex?' right':(o[0]===a?' wrong':''));return '<button class="qb'+c+'" data-hc="'+(o[0]?1:0)+'"'+(a!=null||!ready?' disabled':'')+'><span class="L">'+'AB'.charAt(k)+'</span><span>'+o[1]+'</span></button>';}).join('')+'</div>'+
+  (!ready?'<div class="note" style="color:#5a6780">Press <b>Mix ▶</b> and wait for the final temperature.</div>':'')+
+  (a!=null?'<div class="note">'+(a===ex?'<span class="good">Correct!</span> ':'<span class="bad">Not quite.</span> ')+(ex?'The temperature <b>rose</b>: the reaction gave out heat, so it is <b>exothermic</b>.':'The temperature <b>fell</b>: the reaction took heat from its surroundings, so it is <b>endothermic</b>.')+(j<MIX.length-1?' Choose the next pair.':'')+'</div>':'')+'</div>';
+ $('panel').innerHTML=h;each('[data-hc]',function(b){b.onclick=function(){HC.ans[j]=b.getAttribute('data-hc')==='1';HC.ans[j]===ex?SFX.good():SFX.bad();hcPanel();};});}
+function hcGo(k){HC.i=k;HC.run=false;HC.t=0;hcPanel();}
+/* ---- step 2: energy diagrams ---- */
+var ED=[{n:'Hand warmer',eq:'4Fe + 3O2 → 2Fe2O3',dh:-1625},{n:'Cold pack',eq:'NH4NO3 → NH4⁺ + NO3⁻',dh:27},{n:'Burning methane',eq:'CH4 + 2O2 → CO2 + 2H2O',dh:-891},{n:'Heating limestone',eq:'CaCO3 → CaO + CO2',dh:178}];
+var EDS={i:0,ans:{},u:{}};
+function edFrame(dt){clear();var e=ED[EDS.i],a=EDS.ans[EDS.i],exo=e.dh<0;if(a!=null)EDS.u[EDS.i]=Math.min(1,(EDS.u[EDS.i]||0)+dt*1.2);var u=ease(EDS.u[EDS.i]||0);
+ txt(e.n+':  '+fm(e.eq),400,36,{s:24});panel(20,60,760,410);
+ arrow(80,440,80,90,INK,3);txt('Energy',80,76,{s:15});seg(80,440,740,440,INK,3);
+ var ry=265,py=lerp(ry,exo?385:145,u);
+ seg(140,ry,330,ry,INK,6);txt('Reactants',235,ry-22,{s:18});
+ if(a==null){ctx.setLineDash([8,8]);seg(450,145,640,145,'#b6c2d6',4);seg(450,385,640,385,'#b6c2d6',4);ctx.setLineDash([]);txt('?',545,120,{s:28,c:AMBER});txt('?',545,360,{s:28,c:AMBER});txt('Where do the products go?',545,265,{s:18,c:MUTED});}
+ else{seg(330,ry,450,py,'#9aa3ad',3);seg(450,py,640,py,exo?RED:BLUE,6);txt('Products',545,py-22,{s:18});
+  ctx.setLineDash([6,8]);seg(450,ry,690,ry,'#9aa3ad',2);ctx.setLineDash([]);if(Math.abs(py-ry)>12)arrow(690,ry,690,py+(exo?-4:4),exo?RED:BLUE,4);
+  if(u>.9){txt('ΔH = '+(exo?'−':'+')+Math.abs(e.dh)+' kJ',700,(ry+py)/2,{s:17,a:'left',c:exo?RED:BLUE});pill(exo?'Exothermic: energy released, ΔH negative':'Endothermic: energy absorbed, ΔH positive',400,465,exo?RED:BLUE,'#fff',15);}}
+ var n=Object.keys(EDS.ans).length;setReads([['Reaction',e.n],['ΔH',a!=null?(exo?'−':'+')+Math.abs(e.dh)+' kJ':'?'],['Type',a!=null?(exo?'exothermic':'endothermic'):'?'],['Done',n+' of '+ED.length]]);
+ if(n===ED.length&&!EDS.ruled){EDS.ruled=1;edRule();good($('rule'));}}
+function edRule(){setRule(Object.keys(EDS.ans).length===ED.length?['<b>Exothermic</b>: products are <b>lower</b> than reactants → energy released → <b>ΔH negative</b>','<b>Endothermic</b>: products are <b>higher</b> than reactants → energy absorbed → <b>ΔH positive</b>','ΔH = energy of products − energy of reactants']:['Decide where the products go: above or below the reactants?']);}
+function edPanel(){var j=EDS.i,e=ED[j],a=EDS.ans[j],exo=e.dh<0;
+ var info=exo?'This reaction <b>releases</b> '+Math.abs(e.dh)+' kJ of energy.':'This reaction <b>absorbs</b> '+e.dh+' kJ of energy.';
+ var h='<div class="qz"><div class="qzq">'+info+' Where should the <b>products</b> go on the energy diagram?</div><div class="opts">'+
+  [[true,'Below the reactants: the products have less energy'],[false,'Above the reactants: the products have more energy']].map(function(o,k){var c=a==null?'':(o[0]===exo?' right':(o[0]===a?' wrong':''));return '<button class="qb'+c+'" data-ed2="'+(o[0]?1:0)+'"'+(a!=null?' disabled':'')+'><span class="L">'+'AB'.charAt(k)+'</span><span>'+o[1]+'</span></button>';}).join('')+'</div>'+
+  (a!=null?'<div class="note">'+(a===exo?'<span class="good">Correct!</span> ':'<span class="bad">Not quite.</span> ')+(exo?'Energy left the chemicals, so the products have <b>less</b> energy: ΔH is <b>negative</b>.':'Energy went into the chemicals, so the products have <b>more</b> energy: ΔH is <b>positive</b>.')+'</div>':'')+'</div>';
+ $('panel').innerHTML=h;each('[data-ed2]',function(b){b.onclick=function(){EDS.ans[j]=b.getAttribute('data-ed2')==='1';EDS.ans[j]===exo?SFX.good():SFX.bad();edPanel();};});}
+var Q2=[{q:'During a reaction the temperature of the beaker falls from 22 °C to 10 °C. The reaction is…',o:['endothermic','exothermic','neither','a change of state'],a:0,w:'It took heat from its surroundings.'},
+ {q:'A hot pack gets warm when it is squeezed. This is…',o:['exothermic: energy is released','endothermic: energy is absorbed','not a chemical change','a loss of mass'],a:0,w:'Heat goes out to your hands.'},
+ {q:'On an energy diagram the products are LOWER than the reactants. The reaction is…',o:['exothermic, ΔH negative','endothermic, ΔH positive','exothermic, ΔH positive','endothermic, ΔH negative'],a:0,w:'The difference in energy was released.'},
+ {q:'Which has a POSITIVE ΔH?',o:['A cold pack','Burning methane','A hand warmer','Burning magnesium'],a:0,w:'Endothermic: energy absorbed, ΔH > 0.'},
+ {q:'In an endothermic reaction, heat flows…',o:['from the surroundings into the reaction','from the reaction into the surroundings','nowhere','only into the thermometer'],a:0,w:'That is why the surroundings feel cold.'}];
+var T2={name:'Hot or cold?',c:BLUE,steps:['Measure the temperature','Energy diagrams','Quiz me'],
+ title:function(i){return ['Exothermic or endothermic? Watch the thermometer','Energy diagrams: where do the products go?','Quiz: exothermic and endothermic'][i];},
+ enter:function(i){if(i===0){$('controls').innerHTML='<select class="pick" id="hcSel">'+MIX.map(function(m,k){return '<option value="'+k+'"'+(k===HC.i?' selected':'')+'>'+(k+1)+'. '+m.n+'</option>';}).join('')+'</select><button class="btn fill" id="hcGo">Mix ▶</button><button class="btn" id="hcNx">Next ▶</button>';
+   $('hcSel').onchange=function(){hcGo(+this.value);};$('hcGo').onclick=function(){HC.run=true;HC.t=0;tone(440,0,.06);};$('hcNx').onclick=function(){var k=(HC.i+1)%MIX.length;$('hcSel').value=k;hcGo(k);};hcPanel();hcRule();
+   setQ('Mix each pair and watch the <b>thermometer</b>. Does the temperature go <b>up</b> or <b>down</b>? Which way does the heat flow?');}
+  else if(i===1){$('controls').innerHTML=segHtml('edSel',ED.map(function(e){return e.n;}),EDS.i);segBind('edSel',function(k){EDS.i=k;edPanel();});edPanel();edRule();
+   setQ('Read how much energy the reaction releases or absorbs. Then decide: do the products have <b>more</b> or <b>less</b> energy than the reactants?');}
+  else{$('readcard').style.display='none';$('cv').style.display='none';seqPanel(Q2);setQ('Temperature up = exothermic. Temperature down = endothermic.','Explain');setRule(['Exothermic: energy out, ΔH negative','Endothermic: energy in, ΔH positive']);}},
+ frame:function(dt){T+=dt;if(stepI===1)edFrame(dt);else hcFrame(dt);}};
+
+/* ================= Tab 3: energy in equations ================= */
+var EQL=[{d:'Burning methane releases 891 kJ of energy.',r:'CH4 + 2O2',p:'CO2 + 2H2O',e:891,out:1},
+ {d:'Breaking down limestone needs 178 kJ of heat.',r:'CaCO3',p:'CaO + CO2',e:178,out:0},
+ {d:'Hydrogen burns and releases 572 kJ.',r:'2H2 + O2',p:'2H2O',e:572,out:1},
+ {d:'Splitting water with electricity takes in 572 kJ.',r:'2H2O',p:'2H2 + O2',e:572,out:0},
+ {d:'A hand warmer (iron + oxygen) releases 1625 kJ.',r:'4Fe + 3O2',p:'2Fe2O3',e:1625,out:1},
+ {d:'Photosynthesis absorbs 2803 kJ of light energy.',r:'6CO2 + 6H2O',p:'C6H12O6 + 6O2',e:2803,out:0}];
+var EQS={i:0,side:{},sign:{},u:{}};
+function eqFrame(dt){clear();var q=EQL[EQS.i],s=EQS.side[EQS.i],g=EQS.sign[EQS.i];if(s!=null)EQS.u[EQS.i]=Math.min(1,(EQS.u[EQS.i]||0)+dt*1.4);var u=ease(EQS.u[EQS.i]||0);
+ panel(20,20,760,190);fitTxt(q.d,400,50,20,INK,600,720);
+ var en='+ '+q.e+' kJ',R=fm(q.r),P=fm(q.p),full;
+ if(s==null){full=R+'  →  '+P;fitTxt(full,400,120,32,INK,600,720);pill(q.e+' kJ',400,170,AMBER,'#fff',18);txt('Where does the energy go?',400,196,{s:14,c:MUTED,w:500});}
+ else{full=q.out?R+'  →  '+P+'  '+en:R+'  '+en+'  →  '+P;ctx.globalAlpha=u;fitTxt(full,400,120,32,s===q.out?GREEN:INK,600,720);ctx.globalAlpha=1;
+  if(g!=null)fitTxt(R+'  →  '+P+'     ΔH = '+(q.out?'−':'+')+q.e+' kJ',400,175,24,q.out?RED:BLUE,600,720);}
+ [[0,'Energy written with the REACTANTS (left)','energy is absorbed','ENDOTHERMIC · ΔH positive',BLUE],[1,'Energy written with the PRODUCTS (right)','energy is released','EXOTHERMIC · ΔH negative',RED]].forEach(function(b,k){
+  var x=30+k*380,on=s!=null&&q.out===b[0];rr(x,240,360,200,16);ctx.fillStyle=on?(b[0]?'#fdeeee':'#eef3fc'):'#fff';ctx.fill();ctx.strokeStyle=on?b[4]:LINE;ctx.lineWidth=on?3:2;ctx.stroke();
+  txt(b[1],x+180,272,{s:15});txt(b[2],x+180,320,{s:20,c:b[4]});txt(b[3],x+180,362,{s:18,c:b[4]});txt(b[0]?'reactants → products + energy':'reactants + energy → products',x+180,410,{s:15,c:MUTED,w:500});});
+ var n=Object.keys(EQS.sign).length;setReads([['Reaction',(EQS.i+1)+' of '+EQL.length],['Done',n+' of '+EQL.length]]);
+ if(n===EQL.length&&!EQS.ruled){EQS.ruled=1;eqRule();good($('rule'));}}
+function eqRule(){setRule(Object.keys(EQS.sign).length===EQL.length?['Energy <b>released</b> is written with the <b>products</b>: exothermic, <b>ΔH negative</b>','Energy <b>absorbed</b> is written with the <b>reactants</b>: endothermic, <b>ΔH positive</b>','Example: CH₄ + 2O₂ → CO₂ + 2H₂O + 891 kJ, or ΔH = −891 kJ']:['Put the energy on the correct side of each equation, then choose the sign of ΔH.']);}
+function eqPanel(){var j=EQS.i,q=EQL[j],s=EQS.side[j],g=EQS.sign[j];
+ var h='<div class="qz"><div class="qzq"><b>Question 1:</b> '+q.d+' Where do you write <b>'+q.e+' kJ</b> in the equation?</div><div class="opts">'+
+  [[0,'With the reactants (left of the arrow)'],[1,'With the products (right of the arrow)']].map(function(o,k){var c=s==null?'':(o[0]===q.out?' right':(o[0]===s?' wrong':''));return '<button class="qb'+c+'" data-sd="'+o[0]+'"'+(s!=null?' disabled':'')+'><span class="L">'+'AB'.charAt(k)+'</span><span>'+o[1]+'</span></button>';}).join('')+'</div>'+
+  (s!=null?'<div class="note">'+(s===q.out?'<span class="good">Correct!</span> ':'<span class="bad">Not quite.</span> ')+(q.out?'The energy is <b>released</b>, so it comes out with the products.':'The energy is <b>absorbed</b>, so it must be put in with the reactants.')+'</div>':'')+'</div>';
+ if(s!=null){h+='<div class="qz" style="margin-top:12px"><div class="qzq"><b>Question 2:</b> Written with ΔH instead, the sign is…</div><div class="opts">'+
+  [[0,'ΔH = +'+q.e+' kJ (positive)'],[1,'ΔH = −'+q.e+' kJ (negative)']].map(function(o,k){var c=g==null?'':(o[0]===q.out?' right':(o[0]===g?' wrong':''));return '<button class="qb'+c+'" data-sg="'+o[0]+'"'+(g!=null?' disabled':'')+'><span class="L">'+'AB'.charAt(k)+'</span><span>'+o[1]+'</span></button>';}).join('')+'</div>'+
+  (g!=null?'<div class="note">'+(g===q.out?'<span class="good">Correct!</span> ':'<span class="bad">Not quite.</span> ')+(q.out?'Exothermic: the products have less energy, so ΔH is <b>negative</b>.':'Endothermic: the products have more energy, so ΔH is <b>positive</b>.')+(j<EQL.length-1?' Try the next reaction.':'')+'</div>':'')+'</div>';}
+ $('panel').innerHTML=h;
+ each('[data-sd]',function(b){b.onclick=function(){EQS.side[j]=+b.getAttribute('data-sd');EQS.side[j]===q.out?SFX.good():SFX.bad();eqPanel();};});
+ each('[data-sg]',function(b){b.onclick=function(){EQS.sign[j]=+b.getAttribute('data-sg');EQS.sign[j]===q.out?SFX.good():SFX.bad();eqPanel();};});}
+var Q3=[{q:'Which equation shows an ENDOTHERMIC reaction?',o:['CaCO₃ + 178 kJ → CaO + CO₂','CH₄ + 2O₂ → CO₂ + 2H₂O + 891 kJ','2H₂ + O₂ → 2H₂O + 572 kJ','C + O₂ → CO₂ + 394 kJ'],a:0,w:'Energy on the reactant side is absorbed.'},
+ {q:'4Fe + 3O₂ → 2Fe₂O₃   ΔH = −1625 kJ. The negative sign shows the reaction…',o:['releases energy (exothermic)','absorbs energy (endothermic)','has no energy change','uses 1625 kJ of iron'],a:0,w:'ΔH negative = exothermic.'},
+ {q:'Hydrogen burns and releases 572 kJ. Which equation is correct?',o:['2H₂ + O₂ → 2H₂O + 572 kJ','2H₂ + O₂ + 572 kJ → 2H₂O','2H₂O + 572 kJ → 2H₂ + O₂','2H₂ + O₂ → 2H₂O   ΔH = +572 kJ'],a:0,w:'Released energy is a product.'},
+ {q:'NH₄NO₃ → NH₄⁺ + NO₃⁻   ΔH = +27 kJ. This process is…',o:['endothermic: it absorbs 27 kJ','exothermic: it releases 27 kJ','not a change','a mass of 27 kJ'],a:0,w:'ΔH positive = energy absorbed.'}];
+var T3={name:'Energy in equations',c:PLUM,steps:['Place the energy','Quiz me'],
+ title:function(i){return ['Write the energy into the equation','Quiz: energy in equations'][i];},
+ enter:function(i){if(i===0){$('controls').innerHTML=segHtml('eqSel',EQL.map(function(_,k){return 'Reaction '+(k+1);}),EQS.i);segBind('eqSel',function(k){EQS.i=k;eqPanel();});eqPanel();eqRule();
+   setQ('Is the energy <b>released</b> or <b>absorbed</b>? Put it on the correct side of the arrow, then choose the sign of <b>ΔH</b>.');}
+  else{$('readcard').style.display='none';$('cv').style.display='none';seqPanel(Q3);setQ('Energy out = with the products, ΔH negative. Energy in = with the reactants, ΔH positive.','Explain');setRule(['Exothermic: … → products + energy','Endothermic: reactants + energy → …']);}},
+ frame:function(dt){T+=dt;eqFrame(dt);}};
+
+
+function mkQ(L,exit){return {L:L,exit:!!exit,ord:null,player:null};}
+var SCORE_URL='https://script.google.com/macros/s/AKfycbxqxWcG4jS6gWBLKroZBscjhfJEBmSRwIjZ4OtamJe55XvdfLjX0Jj9j2xgfPAr0Mbu6g/exec';
+var CLASSES=['9-A','9-B','10-A','10-B','11-A','11-B','12-A','12-B'];
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+/* the right answer lands on a random letter, never the same letter twice in a row */
+function placeAns(q,prev){var n=q.o.length,pos;do{pos=Math.floor(Math.random()*n);}while(n>1&&pos===prev);var rest=shuffle(q.o.map(function(_,k){return k;}).filter(function(k){return k!==q.a;}));rest.splice(pos,0,q.a);return {ord:rest,pos:pos};}
+function mixL(L){var prev=-1;L.forEach(function(M){var r=placeAns(M,prev);prev=r.pos;M.o=r.ord.map(function(k){return M.o[k];});M.a=r.pos;});}
+function qzStart(Q){Q.i=0;Q.score=0;Q.pick=null;Q.hist=[];Q.done=false;Q.sent=false;Q.started=Date.now();var prev=-1;Q.ord=Q.L.map(function(q){var r=placeAns(q,prev);prev=r.pos;return r.ord;});}
+function qzDots(Q){return '<div class="qzdots">'+Q.L.map(function(_,k){var h=Q.hist[k];return '<i class="'+(h===true?'ok':(h===false?'no':(k===Q.i&&!Q.done?'cur':'')))+'"></i>';}).join('')+'</div>';}
+function exStartHtml(Q){var me={};try{me=JSON.parse(lsGet('msm-student')||'{}')||{};}catch(e){}var nm=Q.last?Q.last.name:(me.name||''),cl=Q.last?Q.last.cls:(me.cls||'');
+ return '<div class="qz"><div class="lbl">Exit ticket</div><div class="qzq" style="margin-top:4px">Show what you learned today: '+Q.L.length+' questions. One try per question. You have 15 minutes.</div><div class="namerow"><label for="exName">Your full name</label><input id="exName" autocomplete="name" maxlength="60" placeholder="e.g. Sara Ahmed" value="'+esc(nm)+'"></div><div class="namerow"><label for="exCls">Class</label><select id="exCls"><option value="">Choose…</option>'+CLASSES.map(function(c){return '<option'+(c===cl?' selected':'')+'>'+c+'</option>';}).join('')+'</select></div><div class="exerr" id="exErr" role="alert"></div><div class="stepbar"><button class="btn fill" id="exGo">Start the exit ticket ▶</button></div></div>';}
+function exResult(Q){var N=Q.L.length,now=new Date(),mins=Math.max(1,Math.round((Date.now()-Q.started)/60000)),when=now.toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),hh=(Q.player.name+'|'+Q.player.cls+'|'+Q.score*100+'|'+Q.score+'|'+now.toISOString().slice(0,16)).split('').reduce(function(a,c){return (a*31+c.charCodeAt(0))>>>0;},7),code='ER-'+('000000'+hh.toString(36).toUpperCase()).slice(-6);
+ Q.res={when:when,code:code,payload:{game:'Energy in Reactions Lab: Exit Ticket',chapter:14,name:Q.player.name,cls:Q.player.cls,score:Q.score*100,correct:Q.score,total:N,mins:mins,when:when,code:code,missed:Q.hist.map(function(h,k){return h?'':'Q'+(k+1);}).filter(Boolean).join(' ')}};}
+function exSend(Q){var st=$('exSt'),rt=$('exRetry');if(!st)return;st.className='sendst';st.textContent='Sending your result to your teacher…';if(rt)rt.style.display='none';
+ fetch(SCORE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Q.res.payload)}).then(function(){Q.sent=true;var s=$('exSt');if(s){s.className='sendst ok';s.textContent='✓ Your result was sent to your teacher.';}}).catch(function(){var s=$('exSt'),r=$('exRetry');if(s){s.className='sendst err';s.textContent='Could not send. Check your internet, then press Send again.';}if(r)r.style.display='';});}
+function qzHtml(Q){if(Q.exit&&!Q.player)return exStartHtml(Q);if(!Q.ord)qzStart(Q);var N=Q.L.length;
+ if(Q.done){var pct=Q.score/N,msg=pct>=.8?'Excellent work today!':(pct>=.6?'Good effort. Look at the ones you missed.':'Go back through this part, then try again.');
+  return '<div class="qz qzend">'+(Q.exit?'<div class="lbl">Exit ticket</div><div class="big">Congratulations, '+esc(Q.player.name.split(' ')[0])+'!</div><div class="small">'+esc(Q.player.name)+' · '+esc(Q.player.cls)+' · '+Q.res.when+' · check code '+Q.res.code+'</div>':'')+'<div class="qzbig">'+Q.score+' / '+N+'</div><div style="font-size:18px">'+msg+'</div>'+qzDots(Q)+(Q.exit?'<div class="stepbar"><span class="'+(Q.sent?'sendst ok':'sendst')+'" id="exSt">'+(Q.sent?'✓ Your result was sent to your teacher.':'Sending your result to your teacher…')+'</span><button class="btn" id="exRetry" style="display:none">Send again</button></div>':'')+
+   '<div class="qzrev">'+Q.L.map(function(q,k){return '<div class="'+(Q.hist[k]?'ok':'no')+'">'+(Q.hist[k]?'✓':'✗')+' <b>'+(k+1)+'.</b> '+q.q+' → <b>'+q.o[q.a]+'</b></div>';}).join('')+'</div><div class="stepbar"><button class="btn fill" id="qzR">'+(Q.exit?'Start again':'Try again')+'</button></div></div>';}
+ var q=Q.L[Q.i],ans=Q.pick!==null,h='<div class="qz">'+(Q.exit?'<div class="small" style="margin-bottom:6px">'+esc(Q.player.name)+' · '+esc(Q.player.cls)+'</div>':'')+'<div class="qzh"><b>Question '+(Q.i+1)+' of '+N+'</b>'+qzDots(Q)+'<span>Score: '+Q.score+'</span></div><div class="qzq">'+q.q+'</div><div class="opts">'+Q.ord[Q.i].map(function(k,j){var cls=ans?(k===q.a?' right':(k===Q.pick?' wrong':'')):'';return '<button class="qb qzb'+cls+'" data-k="'+k+'"'+(ans?' disabled':'')+'><span class="L">'+'ABCD'.charAt(j)+'</span><span>'+q.o[k]+'</span></button>';}).join('')+'</div>';
+ if(ans)h+='<div class="fb '+(Q.pick===q.a?'ok':'no')+'"><b>'+(Q.pick===q.a?'Correct!':'Not quite.')+'</b> '+(Q.pick===q.a?'':'The answer is <b>'+q.o[q.a]+'</b>. ')+q.w+'</div><div class="stepbar"><button class="btn fill" id="qzN">'+(Q.i<N-1?'Next question ▶':'See my score ▶')+'</button></div>';
+ return h+'</div>';}
+function qzShow(Q){$('panel').innerHTML=qzHtml(Q);
+ each('.qzb',function(b){b.onclick=function(){if(Q.pick!==null)return;var q=Q.L[Q.i];Q.pick=+b.getAttribute('data-k');var ok=Q.pick===q.a;if(ok){Q.score++;SFX.good();}else SFX.bad();Q.hist[Q.i]=ok;qzShow(Q);if(ok)burst($('qzN'),25);};});
+ var x;if((x=$('qzN')))x.onclick=function(){if(Q.i<Q.L.length-1){Q.i++;Q.pick=null;qzShow(Q);}else{Q.done=true;if(Q.exit)exResult(Q);renderSteps();qzShow(Q);if(Q.exit){exSend(Q);}var pc=Q.score/Q.L.length;if(pc>=.6){rain(Q.exit?260:120);SFX.fan();}}};
+ if((x=$('qzR')))x.onclick=function(){if(Q.exit){Q.last=Q.player;Q.player=null;Q.ord=null;Q.done=false;qzShow(Q);return;}qzStart(Q);renderSteps();qzShow(Q);};
+ if((x=$('exRetry')))x.onclick=function(){exSend(Q);};
+ if((x=$('exGo'))){var nm=$('exName'),cl=$('exCls'),start=function(){var v=nm.value.trim().replace(/\s+/g,' '),c=cl.value,er=$('exErr');nm.classList.remove('no');cl.classList.remove('no');if(v.length<3||v.indexOf(' ')<0){er.textContent='Please type your full name (first and last).';nm.classList.add('no');nm.focus();return;}if(!c){er.textContent='Please choose your class.';cl.classList.add('no');cl.focus();return;}Q.player={name:v,cls:c};qzStart(Q);renderSteps();qzShow(Q);};x.onclick=start;nm.onkeydown=function(e){if(e.key==='Enter')start();};}}
+var QZX=mkQ([{q:'Where is chemical energy stored in a substance?',o:['In the bonds between its atoms','In the air around it','In its container','Only in its temperature'],a:0,w:'Reactions break and make bonds.'},
+ {q:'A battery lights a lamp. The reaction in the battery releases energy as…',o:['electrical energy','sound','nuclear energy','cold'],a:0,w:'Chemical energy → electrical energy.'},
+ {q:'Which reaction ABSORBS energy?',o:['Photosynthesis','Burning wood','A glow stick shining','The hydrogen “pop” test'],a:0,w:'Plants take in light energy.'},
+ {q:'Magnesium burns with a blinding white flame. Energy is released as…',o:['light and heat','sound only','electrical energy','it is absorbed'],a:0,w:'Burning gives out light and heat.'},
+ {q:'The temperature of a reaction mixture rises from 20 °C to 35 °C. The reaction is…',o:['exothermic','endothermic','not a reaction','neither'],a:0,w:'Heat is released to the surroundings.'},
+ {q:'A cold pack feels cold because the process inside it…',o:['absorbs heat from your skin','releases cold','releases heat','has no energy change'],a:0,w:'Endothermic: heat flows in.'},
+ {q:'On an energy diagram, the products are HIGHER than the reactants. The reaction is…',o:['endothermic, ΔH positive','exothermic, ΔH negative','exothermic, ΔH positive','endothermic, ΔH negative'],a:0,w:'Energy was absorbed.'},
+ {q:'Which equation shows an EXOTHERMIC reaction?',o:['CH₄ + 2O₂ → CO₂ + 2H₂O + 891 kJ','CaCO₃ + 178 kJ → CaO + CO₂','2H₂O + 572 kJ → 2H₂ + O₂','6CO₂ + 6H₂O + 2803 kJ → C₆H₁₂O₆ + 6O₂'],a:0,w:'Energy with the products = released.'},
+ {q:'A reaction has ΔH = +178 kJ. This means energy is…',o:['absorbed: the reaction is endothermic','released: the reaction is exothermic','destroyed','created'],a:0,w:'ΔH positive = endothermic.'},
+ {q:'In an exothermic reaction, the energy term is written…',o:['with the products','with the reactants','as a subscript','in front of every formula'],a:0,w:'Reactants → products + energy.'}],true);
+var T5={name:'Exit ticket',c:GREEN,steps:['Exit ticket'],mark:function(){return QZX.done?'✓':1;},title:function(){return 'Exit ticket: Energy in Reactions';},enter:function(){$('readcard').style.display='none';$('cv').style.display='none';qzShow(QZX);setQ('Think about the forms of energy, exothermic and endothermic reactions, and energy in equations.','Exit ticket');setRule(['Exothermic: energy released, temperature rises, ΔH negative','Endothermic: energy absorbed, temperature falls, ΔH positive']);},frame:function(){}};
+function qzMark(t,i,Q){return t.steps.length-1===i&&Q.done?'✓':i+1;}
+/* ---- sound button ---- */
+function spk(on){return '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9 H7 L12 5 V19 L7 15 H3 Z" fill="#18233a"/>'+(on?'<path d="M15.5 9 C17.5 11 17.5 13 15.5 15 M18 6.5 C21.5 10 21.5 14 18 17.5" fill="none" stroke="#18233a" stroke-width="2" stroke-linecap="round"/>':'<path d="M15.5 9 L21.5 15 M21.5 9 L15.5 15" stroke="#d8434a" stroke-width="2.4" stroke-linecap="round"/>')+'</svg>';}
+(function(){var t=document.createElement('div');t.id='tools';t.innerHTML='<button class="tb" id="tMute" title="Sound on or off" aria-label="Sound on or off">'+spk(true)+'</button>';document.body.appendChild(t);$('tMute').onclick=function(){MUTE=!MUTE;this.innerHTML=spk(!MUTE);};})();
+
+[Q1,Q2,Q3].forEach(mixL);
+/* ---------- shell ---------- */
+var TAB=[T1,T2,T3,T5],tabI=0,stepI=0,HASH=['energy-forms','hot-or-cold','equations','exit-ticket'];
+function renderTabs(){$('tabs').innerHTML=TAB.map(function(t,i){return '<button class="tab'+(i===tabI?' on':'')+'" style="--c:'+t.c+'" data-i="'+i+'"><i></i>'+(i+1)+'. <span>'+t.name+'</span></button>';}).join('');Array.prototype.forEach.call($('tabs').children,function(b){b.onclick=function(){go(+b.dataset.i,0);};});}
+function renderSteps(){var t=TAB[tabI];$('steps').innerHTML=t.steps.map(function(l,i){var mk=t.mark?t.mark(i):i+1;return '<button class="step'+(i===stepI?' on':'')+(mk==='✓'?' done':'')+'" data-i="'+i+'"><b>'+mk+'</b><span>'+l+'</span></button>';}).join('');Array.prototype.forEach.call($('steps').children,function(b){b.onclick=function(){go(tabI,+b.dataset.i);};});}
+function go(t,s){tabI=t;stepI=s||0;document.documentElement.style.setProperty('--accent',TAB[t].c);$('cv').style.display='';$('readcard').style.display='';$('controls').innerHTML='';$('panel').innerHTML='';renderTabs();renderSteps();$('stitle').innerHTML=TAB[t].title(stepI);lastReads='';TAB[t].enter(stepI);calcShow(!!(TAB[t].calc&&TAB[t].calc(stepI)));try{history.replaceState(null,'','#'+HASH[t]);}catch(e){}}
+var hi=HASH.indexOf(location.hash.slice(1));go(hi>=0?hi:0,0);
+/* ---- exit ticket timer: 15 minutes from Start; a student who runs over can still finish ---- */
+var XT={secs:900,tick:-1,buzz:0};
+function xStart(){return QZX.player&&!QZX.done&&QZX.started?QZX.started:0;}
+(function(){var c=document.createElement('div');c.id='xChip';c.innerHTML='<div><span>Exit ticket</span><br><b id="xTime"></b></div><button class="btn" id="xBack">Back to the exit ticket</button>';document.body.appendChild(c);$('xBack').onclick=function(){go(TAB.indexOf(T5),0);window.scrollTo(0,0);};})();
+function xTick(){var c=$('xChip'),st=xStart();if(!st){c.style.display='none';return;}c.style.display='flex';$('xBack').style.display=tabI===TAB.indexOf(T5)?'none':'';
+ var left=XT.secs-(Date.now()-st)/1000;if(left>=0){var sec=Math.ceil(left);$('xTime').textContent=Math.floor(sec/60)+':'+('0'+sec%60).slice(-2)+' left';c.className=left<=60?'warn':'';if(sec<=10&&sec>0&&sec!==XT.tick){XT.tick=sec;tone(1100,0,.05,'square',.04);}}
+ else{var o=Math.round(-left);$('xTime').textContent='Time’s up +'+Math.floor(o/60)+':'+('0'+o%60).slice(-2);c.className='over';if(XT.buzz!==st){XT.buzz=st;tone(150,0,.7,'sawtooth',.07);}}}
+xTick();setInterval(xTick,250);
+var last=performance.now();
+function loop(now){var dt=Math.min(.05,(now-last)/1000);last=now;try{TAB[tabI].frame(dt);}catch(err){console.error(err);}requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+})();
+</script>
+<script src="student-visits.js"></script>
+<script src="live-results.js" data-game="Energy in Reactions Lab" data-chapter="14"></script>
+<!-- visit counter (GoatCounter) -->
+<script>window.goatcounter={allow_frame:true,path:function(p){return location.pathname.replace(/\/index\.html$/,"/");}};</script>
+<script data-goatcounter="https://studywithmsmirna.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
