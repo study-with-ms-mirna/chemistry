@@ -356,10 +356,10 @@ function quizStep(L,q,rule){$('cv').style.display='none';$('readcard').style.dis
 /* ================= Tab 1: the copper-coated nail ================= */
 var NL={t:0,run:false,pred:null};
 var NLP=['Nothing will happen','The nail will dissolve completely','A coat will form on the nail and the colour will change','The solution will boil'];
-var NLQ=[{q:'What do you observe after 15 minutes?',o:['A reddish-brown coat forms on the nail and the blue colour fades','Nothing happens','The nail turns silver and the solution turns darker blue','Bubbles of gas form on the nail'],a:0,w:'Copper metal forms on the nail, and the blue Cu²⁺ ions are used up.'},
- {q:'Where did the copper coat come from?',o:['Cu²⁺ ions in the solution gained electrons and became Cu atoms','The copper was inside the iron nail','Sulfate ions turned into copper','Water molecules turned into copper'],a:0,w:'Cu²⁺ + 2e⁻ → Cu'},
- {q:'What happened to the iron atoms on the surface of the nail?',o:['Each Fe atom lost 2 electrons and became an Fe²⁺ ion in the solution','Each Fe atom gained 2 electrons','The iron did not change','The iron atoms turned into copper atoms'],a:0,w:'Fe → Fe²⁺ + 2e⁻. Atoms never change into a different element in a chemical reaction.'},
- {q:'Why does the blue colour fade?',o:['The blue Cu²⁺ ions are used up','The nail absorbs the colour','The water evaporates','The sulfate ions are used up'],a:0,w:'SO₄²⁻ is a spectator ion: it stays in the solution unchanged.'}];
+var NLQ=[{q:'What do you observe after 15 minutes?',o:['A reddish-brown coat forms on the nail and the blue colour fades','Nothing happens: the nail and the blue solution stay the same','The nail turns silver and the solution turns darker blue','Bubbles of gas form on the nail and the solution turns green'],a:0,w:'Copper metal forms on the nail, and the blue Cu²⁺ ions are used up.'},
+ {q:'Where did the copper coat come from?',o:['Cu²⁺ ions in the solution gained electrons and became Cu atoms','The copper was already inside the iron nail and moved outward','Sulfate ions in the solution broke apart and turned into copper','Water molecules gained electrons and turned into copper atoms'],a:0,w:'Cu²⁺ + 2e⁻ → Cu'},
+ {q:'What happened to the iron atoms on the surface of the nail?',o:['Each Fe atom lost 2 electrons and became an Fe²⁺ ion in the solution','Each Fe atom gained 2 electrons and became an Fe²⁻ ion on the nail','The iron did not change; only the copper ions in the solution reacted','The iron atoms turned into copper atoms by swapping their protons'],a:0,w:'Fe → Fe²⁺ + 2e⁻. Atoms never change into a different element in a chemical reaction.'},
+ {q:'Why does the blue colour fade?',o:['The blue Cu²⁺ ions are used up','The nail absorbs the blue colour','The water slowly evaporates away','The sulfate ions are used up'],a:0,w:'SO₄²⁻ is a spectator ion: it stays in the solution unchanged.'}];
 NLQ[0].need=function(){return NL.t>=15;};NLQ[0].needMsg='Press <b>Run</b> and let the experiment go to <b>15 minutes</b>, then answer.';
 var NLRULE=['One substance <b>loses electrons</b> while another <b>gains</b> them, <b>at the same time</b>','Fe + Cu²⁺ → Fe²⁺ + Cu','This is an <b>oxidation–reduction (redox) reaction</b>: electrons are <b>transferred</b>'];
 function nlPanel(){gated(NLQ,{ready:function(){return NL.pred!=null;},
@@ -398,9 +398,9 @@ function zmReset(){ZM={t:0,k:0,play:false,one:false,cu:[],so:[],fe2:[],sites:[],
  for(var k=0;k<6;k++){ZM.sites.push({y:62+k*62,s:'Fe'});ZM.cu.push({bx:430+(k%3)*125,by:90+Math.floor(k/3)*190+(k%2)*45,ph:k*1.7});ZM.so.push({bx:380+(k%3)*140,by:175+Math.floor(k/3)*150,ph:k*2.3});}[[520,40],[700,250],[560,330]].forEach(function(p,j){ZM.cu.push({bx:p[0],by:p[1],ph:4+j});});}
 zmReset();
 var ZMQ=[{q:'How many electrons does each Fe atom lose?',o:['2','1','3','0'],a:0,w:'Fe → Fe²⁺ + 2e⁻: the charge goes from 0 to 2+.'},
- {q:'Compare the electrons LOST by iron with the electrons GAINED by Cu²⁺.',o:['They are always equal','Iron loses more','Cu²⁺ gains more','There is no pattern'],a:0,w:'Electrons are transferred: they are not made or destroyed.'},
- {q:'What do the SO₄²⁻ ions do?',o:['Nothing: they are spectator ions','They gain electrons','They lose electrons','They coat the nail'],a:0,w:'They are the same before and after, so they are left out of the half-equations.'},
- {q:'Could the iron lose electrons if there were no Cu²⁺ ions to take them?',o:['No: losing and gaining electrons always happen together','Yes: iron loses electrons on its own','Only in hot water','Only if the nail is sanded'],a:0,w:'Oxidation and reduction always happen together.'}];
+ {q:'Compare the electrons LOST by iron with the electrons GAINED by Cu²⁺.',o:['They are always equal','Iron loses more electrons','Cu²⁺ gains more electrons','There is no clear pattern'],a:0,w:'Electrons are transferred: they are not made or destroyed.'},
+ {q:'What do the SO₄²⁻ ions do?',o:['Nothing: they are spectator ions','They gain electrons from the iron','They lose electrons to the Cu²⁺','They coat the nail with a layer'],a:0,w:'They are the same before and after, so they are left out of the half-equations.'},
+ {q:'Could the iron lose electrons if there were no Cu²⁺ ions to take them?',o:['No: losing and gaining electrons always happen together','Yes: iron loses electrons on its own in any solution','Yes, but only if the water is hot enough to react','Yes, but only if the nail is sanded until it is shiny'],a:0,w:'Oxidation and reduction always happen together.'}];
 ZMQ[0].need=function(){return ZM.k>=1;};ZMQ[0].needMsg='Press <b>One transfer ▶</b> and watch the yellow electrons.';
 ZMQ[1].need=function(){return ZM.k>=3;};ZMQ[1].needMsg='Watch at least <b>3 transfers</b>. Compare the two counters in the Readings.';
 function zmBtn(){var b=$('zmP');if(b)b.textContent=ZM.play&&!ZM.one?'Pause':'Play ▶';}
@@ -433,10 +433,10 @@ function zmFrame(dt){T+=dt;var D=4;
  var lost=2*k+(act&&p>=2?1:0)+(act&&p>=2.4?1:0);
  setReads([['e⁻ lost by Fe',lost],['e⁻ gained by Cu²⁺',lost],['Fe → Fe²⁺',k+(act&&p>=2.4?1:0)],['Cu²⁺ → Cu',k+(act&&p>=2.4?1:0)]]);}
 function zmPanel(){gated(ZMQ,{done:function(){if(!ZM.ruled){ZM.ruled=1;setRule(['Iron <b>loses</b> 2 e⁻:  Fe → Fe²⁺ + 2e⁻','Copper(II) ions <b>gain</b> 2 e⁻:  Cu²⁺ + 2e⁻ → Cu','Electrons lost = electrons gained','SO₄²⁻ is a <b>spectator ion</b>']);good($('rule'));}}});}
-var NQ=[{q:'An iron nail is placed in blue CuSO₄ solution. Which net ionic equation shows the reaction?',o:['Fe + Cu²⁺ → Fe²⁺ + Cu','Fe²⁺ + Cu → Fe + Cu²⁺','Fe + SO₄²⁻ → FeSO₄','Cu + Fe → CuFe'],a:0,w:'SO₄²⁻ is a spectator ion, so it is left out.'},
- {q:'A reaction in which electrons are transferred from one substance to another is called…',o:['an oxidation–reduction (redox) reaction','a neutralization reaction','a decomposition reaction','a physical change'],a:0,w:'Redox = reduction + oxidation.'},
+var NQ=[{q:'An iron nail is placed in blue CuSO₄ solution. Which net ionic equation shows the reaction?',o:['Fe + Cu²⁺ → Fe²⁺ + Cu','Fe²⁺ + Cu → Fe + Cu²⁺','Fe + SO₄²⁻ → FeSO₄','Cu + Fe → CuFe(s)'],a:0,w:'SO₄²⁻ is a spectator ion, so it is left out.'},
+ {q:'A reaction in which electrons are transferred from one substance to another is called…',o:['an oxidation–reduction (redox) reaction','an acid–base (neutralization) reaction','a decomposition (breaking-down) reaction','a physical change of state'],a:0,w:'Redox = reduction + oxidation.'},
  {q:'Sodium reacts with chlorine to form NaCl (Na⁺ and Cl⁻ ions). Which statement is correct?',o:['Each Na atom loses 1 electron to chlorine','Each Na atom gains 1 electron from chlorine','The electrons are shared equally','No electrons move'],a:0,w:'Na → Na⁺ + e⁻ and Cl₂ + 2e⁻ → 2Cl⁻.'},
- {q:'Zinc is placed in CuSO₄ solution and a copper coat forms on the zinc. What happens to the zinc?',o:['Zn loses 2 electrons: Zn → Zn²⁺ + 2e⁻','Zn gains 2 electrons','Zn turns into copper','Nothing happens to the zinc'],a:0,w:'Like iron, zinc gives its electrons to Cu²⁺.'}];
+ {q:'Zinc is placed in CuSO₄ solution and a copper coat forms on the zinc. What happens to the zinc?',o:['Zn loses 2 electrons: Zn → Zn²⁺ + 2e⁻','Zn gains 2 electrons: Zn + 2e⁻ → Zn²⁻','Zn turns into copper: Zn → Cu','Nothing happens to the zinc at all'],a:0,w:'Like iron, zinc gives its electrons to Cu²⁺.'}];
 var T1={name:'The copper nail',c:CORAL,steps:['Do the experiment','Zoom in on the atoms','Quiz me'],
  mark:function(i){return i===0&&NL.ruled?'✓':i+1;},
  title:function(i){return ['Predict, observe, explain: an iron nail in copper(II) sulfate','Zoom in: where do the electrons go?','Quiz: electron transfer'][i];},
@@ -508,7 +508,7 @@ function soFrame(){clear();var done=SO.i>=SRT.length;rr(200,20,400,86,18);ctx.fi
  setReads([['Sorted',SO.i+' of '+SRT.length],['Right first time',SO.first]]);}
 var OQ=[{q:'Which half-equation shows OXIDATION?',o:['Mg → Mg²⁺ + 2e⁻','Cl₂ + 2e⁻ → 2Cl⁻','Cu²⁺ + 2e⁻ → Cu','Ag⁺ + e⁻ → Ag'],a:0,w:'Electrons on the right are lost.'},
  {q:'In  2Br⁻ + Cl₂ → Br₂ + 2Cl⁻,  which species is reduced?',o:['Cl₂','Br⁻','Br₂','Cl⁻'],a:0,w:'Cl₂ + 2e⁻ → 2Cl⁻'},
- {q:'OIL RIG stands for…',o:['Oxidation Is Loss, Reduction Is Gain (of electrons)','Oxygen Is Lost, Reduction Is Gain','Oxidation Is Light, Reduction Is Gas','Oxidation Increases Loss, Reduction Increases Gain'],a:0,w:'It is about electrons.'},
+ {q:'OIL RIG stands for…',o:['Oxidation Is Loss, Reduction Is Gain (of electrons)','Oxygen Is Lost, Reduction Is Gain (of oxygen)','Oxidation Is Light, Reduction Is Gas (given off)','Oxidation Increases Loss, Reduction Increases Gain'],a:0,w:'It is about electrons.'},
  {q:'Which half-equation is balanced for charge?',o:['Fe³⁺ + e⁻ → Fe²⁺','Fe³⁺ → Fe²⁺ + e⁻','Fe³⁺ + 2e⁻ → Fe²⁺','Fe³⁺ + e⁻ → Fe'],a:0,w:'Left: (3+) + (1−) = 2+. Right: 2+.'},
  {q:'In  2Al + 3Cu²⁺ → 2Al³⁺ + 3Cu,  how many electrons are transferred in total?',o:['6','3','2','5'],a:0,w:'2Al → 2Al³⁺ + 6e⁻  and  3Cu²⁺ + 6e⁻ → 3Cu.'}];
 var T2={name:'OIL RIG',c:BLUE,steps:['Build the half-equations','Sort them','Quiz me'],
@@ -521,12 +521,12 @@ var T2={name:'OIL RIG',c:BLUE,steps:['Build the half-equations','Sort them','Qui
 
 /* ================= Tab 3: oxidizing and reducing agents ================= */
 var AG={m:0,t:0,run:false,done:[false,false],parts:[]};
-var AGQ=[{q:'With the aluminum foil, what happens to the black tarnish (Ag₂S)?',o:['It disappears and the silver is shiny again','It gets darker','It moves onto the beaker','Nothing happens'],a:0,w:'The Ag⁺ ions in the tarnish are turned back into silver atoms.'},
- {q:'WITHOUT the foil, what happens to the tarnish?',o:['Nothing: the tarnish stays','It disappears faster','The silver dissolves','Bubbles of oxygen form'],a:0,w:'Something must give electrons to Ag⁺. Without aluminum, nothing does.'},
+var AGQ=[{q:'With the aluminum foil, what happens to the black tarnish (Ag₂S)?',o:['It disappears and the silver is shiny again','It gets darker and spreads over the silver','It moves off the silver onto the beaker','Nothing happens: the tarnish stays black'],a:0,w:'The Ag⁺ ions in the tarnish are turned back into silver atoms.'},
+ {q:'WITHOUT the foil, what happens to the tarnish?',o:['Nothing: the tarnish stays','It disappears even faster','The silver slowly dissolves','Bubbles of oxygen form'],a:0,w:'Something must give electrons to Ag⁺. Without aluminum, nothing does.'},
  {q:'Which metal GAVE the electrons?',o:['Aluminum: Al → Al³⁺ + 3e⁻','Silver: Ag → Ag⁺ + e⁻','Sodium from the salt','Neither: no electrons move'],a:0,w:'Aluminum is oxidized. The foil is slowly eaten away.'},
- {q:'Which ion TOOK the electrons?',o:['Ag⁺ in the tarnish: Ag⁺ + e⁻ → Ag','Al³⁺','Na⁺ from the salt','S²⁻ in the tarnish'],a:0,w:'Ag⁺ is reduced to shiny silver metal.'},
+ {q:'Which ion TOOK the electrons?',o:['Ag⁺ in the tarnish: Ag⁺ + e⁻ → Ag','Al³⁺ in the water: Al³⁺ + 3e⁻ → Al','Na⁺ from the salt: Na⁺ + e⁻ → Na','S²⁻ in the tarnish: S²⁻ + 2e⁻ → S'],a:0,w:'Ag⁺ is reduced to shiny silver metal.'},
  {q:'Aluminum CAUSES the Ag⁺ ions to be reduced. So aluminum is the…',o:['reducing agent','oxidizing agent','spectator','catalyst'],a:0,w:'The reducing agent gives electrons and is itself oxidized.'},
- {q:'Ag⁺ CAUSES aluminum to be oxidized. So Ag⁺ is the…',o:['oxidizing agent','reducing agent','spectator','product'],a:0,w:'The oxidizing agent takes electrons and is itself reduced.'}];
+ {q:'Ag⁺ CAUSES aluminum to be oxidized. So Ag⁺ is the…',o:['oxidizing agent','reducing agent','spectator ion','product only'],a:0,w:'The oxidizing agent takes electrons and is itself reduced.'}];
 AGQ[0].need=function(){return AG.done[0];};AGQ[0].needMsg='Choose <b>With aluminum foil</b> and press <b>Run ▶</b>. Watch for 15 minutes.';
 AGQ[1].need=function(){return AG.done[1];};AGQ[1].needMsg='Now choose <b>Without foil</b> and press <b>Run ▶</b>. Compare.';
 var AGRULE=['<b>Reducing agent</b> = gives electrons, <b>is oxidized</b> (here: Al)','<b>Oxidizing agent</b> = takes electrons, <b>is reduced</b> (here: Ag⁺)','3Ag₂S + 2Al → 6Ag + Al₂S₃','Never clean silver in an aluminum pan: the pan is eaten away'];
@@ -600,11 +600,11 @@ function anFrame(){T+=0;clear();var e=AGE[AN.i],s=AN.s[AN.i];fitTxt(e.eq,400,56,
  wrapTxt(s.ok&&e.note?e.note:'The agent is named for what it does to the OTHER substance.',400,432,16,700,s.ok&&e.note?PLUM:MUTED);
  setReads([['Reaction',(AN.i+1)+' of '+AGE.length],['Solved',anN()+' of '+AGE.length]]);}
 var AQ=[{q:'In  Zn + 2Ag⁺ → Zn²⁺ + 2Ag,  the oxidizing agent is…',o:['Ag⁺','Zn','Zn²⁺','Ag'],a:0,w:'Ag⁺ takes the electrons of Zn and is reduced.'},
- {q:'The reducing agent in a redox reaction…',o:['loses electrons and is oxidized','gains electrons and is reduced','loses electrons and is reduced','does not change'],a:0,w:'It reduces the other substance by giving it electrons.'},
+ {q:'The reducing agent in a redox reaction…',o:['loses electrons and is oxidized','gains electrons and is reduced','loses electrons and is reduced','gains electrons and is oxidized'],a:0,w:'It reduces the other substance by giving it electrons.'},
  {q:'Which is the strongest oxidizing agent?',o:['F₂','Na','Mg','Li'],a:0,w:'High electronegativity = strong oxidizing agent.'},
  {q:'Which is a strong reducing agent?',o:['K','F₂','O₂','Cl₂'],a:0,w:'Group 1 and 2 metals have low electronegativity and give electrons easily.'},
- {q:'In  N₂ + 3H₂ → 2NH₃  no ions form. Which element is treated as reduced?',o:['N, because it is more electronegative','H, because it is more electronegative','Neither','Both'],a:0,w:'The more electronegative atom pulls the shared electrons.'},
- {q:'Why should silver NOT be cleaned in an aluminum pan?',o:['Aluminum is oxidized, so the pan is eaten away','Silver is oxidized','The pan becomes silver-plated','Aluminum gains electrons'],a:0,w:'Al is the reducing agent: it loses electrons and dissolves as Al³⁺.'}];
+ {q:'In  N₂ + 3H₂ → 2NH₃  no ions form. Which element is treated as reduced?',o:['N, because it is more electronegative','H, because it is more electronegative','Neither, because no ions are formed','Both, because both atoms share electrons'],a:0,w:'The more electronegative atom pulls the shared electrons.'},
+ {q:'Why should silver NOT be cleaned in an aluminum pan?',o:['Aluminum is oxidized, so the pan is eaten away','Silver is oxidized, so it tarnishes even more','The pan becomes coated with a layer of silver','Aluminum gains electrons, so the pan swells up'],a:0,w:'Al is the reducing agent: it loses electrons and dissolves as Al³⁺.'}];
 var T3={name:'Oxidizing & reducing agents',c:PLUM,steps:['Clean the silver','Name the agents','Quiz me'],
  mark:function(i){return (i===0&&AG.ruled)||(i===1&&anN()===AGE.length)?'✓':i+1;},
  title:function(i){return ['Cleaning tarnished silver: who gives and who takes the electrons?','Name the oxidizing agent and the reducing agent','Quiz: oxidizing and reducing agents'][i];},
@@ -619,7 +619,7 @@ var PT=[{f:'NaCl',at:[['Na',1,1],['Cl',1,-1]],ch:0},{f:'MgO',at:[['Mg',1,2],['O'
 function ptTot(P){return P.at.reduce(function(a,x){return a+x[1]*x[2];},0);}
 function ptSum(P){return P.at.map(function(x){return (x[1]>1?x[1]:'')+'('+sg(x[2])+')';}).join(' + ');}
 var PA={i:0,ans:PT.map(function(){return null;}),msg:'',mc:''};
-var PAQ=[{q:'What is the pattern?',o:['In a compound the total is 0; in a polyatomic ion the total equals the ion\'s charge','The total is always 0','The total equals the number of atoms','The total is always positive'],a:0,w:'The charges cancel in a neutral compound; an ion keeps its charge.'}];
+var PAQ=[{q:'What is the pattern?',o:['In a compound the total is 0; in a polyatomic ion the total equals the ion\'s charge','The total is always 0, in a neutral compound and in a polyatomic ion alike','The total equals the number of atoms in the compound or polyatomic ion','The total is always positive, because metals always have positive numbers'],a:0,w:'The charges cancel in a neutral compound; an ion keeps its charge.'}];
 var PARULE=['Oxidation numbers add up to <b>0</b> in a neutral compound','In a <b>polyatomic ion</b> they add up to <b>the ion\'s charge</b>','Multiply each oxidation number by the <b>number of atoms</b>'];
 function paN(){return PA.ans.filter(function(a){return a!=null;}).length;}
 function paPanel(){var P=PT[PA.i],done=PA.ans[PA.i]!=null;
@@ -794,7 +794,7 @@ var QZX=mkQ([{q:'Oxidation is…',o:['the loss of electrons','the gain of electr
  {q:'In  2Ce + 3Cu²⁺ → 3Cu + 2Ce³⁺,  which species is oxidized?',o:['Ce','Cu²⁺','Cu','Ce³⁺'],a:0,w:'Ce → Ce³⁺ + 3e⁻'},
  {q:'Which half-equation shows OXIDATION?',o:['Fe²⁺ → Fe³⁺ + e⁻','I₂ + 2e⁻ → 2I⁻','Ag⁺ + e⁻ → Ag','Cl₂ + 2e⁻ → 2Cl⁻'],a:0,w:'The electron is on the right: it is lost.'},
  {q:'In  Zn + 2Ag⁺ → Zn²⁺ + 2Ag,  the oxidizing agent is…',o:['Ag⁺','Zn','Zn²⁺','Ag'],a:0,w:'Ag⁺ takes the electrons and is reduced.'},
- {q:'Tarnished silver is cleaned with aluminum foil. Aluminum is the…',o:['reducing agent: it gives electrons and is oxidized','oxidizing agent: it takes electrons','spectator','reducing agent: it gains electrons'],a:0,w:'Al → Al³⁺ + 3e⁻'},
+ {q:'Tarnished silver is cleaned with aluminum foil. Aluminum is the…',o:['reducing agent: it gives electrons and is oxidized','oxidizing agent: it takes electrons and is reduced','spectator: it does not gain or lose any electrons','reducing agent: it gains electrons and is reduced'],a:0,w:'Al → Al³⁺ + 3e⁻'},
  {q:'Which element is the strongest oxidizing agent?',o:['F₂','Na','Ca','Li'],a:0,w:'Highest electronegativity.'},
  {q:'What is the oxidation number of N in HNO₂?',o:['+3','+5','−3','+2'],a:0,w:'(+1) + n + 2(−2) = 0'},
  {q:'What is the oxidation number of P in PO₄³⁻?',o:['+5','+3','−3','+8'],a:0,w:'n + 4(−2) = −3'},

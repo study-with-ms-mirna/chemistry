@@ -394,9 +394,9 @@ function sgReady(){if(SG.run&&SG.t>=1.5&&!SG.rd){SG.rd=1;if(tabI===0&&stepI===0&
 function sgControls(){$('controls').innerHTML='<select class="pick" id="sgSel">'+EXP.map(function(e,j){return '<option value="'+j+'"'+(j===SG.i?' selected':'')+'>'+(j+1)+'. '+e.n+'</option>';}).join('')+'</select><button class="btn" id="sgRun">Run</button><button class="btn" id="sgNext">Next ▶</button>';
  $('sgSel').onchange=function(){SG.i=+this.value;SG.run=false;SG.t=0;SG.parts=[];sgPanel();};$('sgRun').onclick=sgRun;
  $('sgNext').onclick=function(){SG.i=(SG.i+1)%EXP.length;$('sgSel').value=SG.i;SG.run=false;SG.t=0;SG.parts=[];sgPanel();};}
-var SQ=[{q:'Which observation is evidence of a CHEMICAL reaction?',o:['A solid forms when two clear solutions are mixed','Ice melts in a warm room','Sugar dissolves in water','Water boils at 100 °C'],a:0,w:'A precipitate is a new substance.'},
- {q:'Water boils and bubbles form. Why is this NOT a chemical reaction?',o:['The bubbles are water vapour: the same substance','Bubbles never show a reaction','Heat was added','The water got hotter'],a:0,w:'No new substance forms.'},
- {q:'A hand warmer gets hot when it is opened. What does this temperature rise show?',o:['A chemical reaction releasing energy','A change of state','Nothing happened','Energy was absorbed'],a:0,w:'Temperature change is a sign of a reaction.'},
+var SQ=[{q:'Which observation is evidence of a CHEMICAL reaction?',o:['A solid forms when two clear solutions are mixed','Ice melts into water when left in a warm room','Sugar dissolves and disappears in warm water','Water boils and bubbles when heated to 100 °C'],a:0,w:'A precipitate is a new substance.'},
+ {q:'Water boils and bubbles form. Why is this NOT a chemical reaction?',o:['The bubbles are water vapour: the same substance','Bubbles never form in a chemical reaction at all','Heat was added, and heat only causes physical change','The water got hotter, but its colour did not change'],a:0,w:'No new substance forms.'},
+ {q:'A hand warmer gets hot when it is opened. What does this temperature rise show?',o:['A chemical reaction releasing energy','A change of state from solid to liquid','Nothing happened: it was already warm','Energy was absorbed from the surroundings'],a:0,w:'Temperature change is a sign of a reaction.'},
  {q:'Which change makes a NEW substance?',o:['Iron rusting','Ice melting','Salt dissolving','Glass breaking'],a:0,w:'Rust has new properties.'}];
 var SUM=[['gas','Gas bubbles','Baking soda + vinegar'],['ppt','Precipitate (a new solid)','Two clear solutions mixed'],['col','Colour change','Iron rusting: grey → brown'],
  ['light','Light given off','Burning magnesium'],['hot','Temperature change','Hand warmer gets hot'],['smell','New smell (odour)','Food going bad']];
@@ -415,9 +415,9 @@ function sumFrame(){clear();txt('Six signs that a new substance has formed',400,
  txt('Boiling water makes bubbles and melting ice changes state, but no new substance forms.',400,449,{s:14.5,w:500});
  txt('The real test: is a NEW substance with NEW properties made?',400,473,{s:14.5,c:GREEN});}
 var SQ=[{q:'Two clear solutions are mixed and a yellow solid appears. Which evidence of a chemical reaction is this?',o:['A precipitate forms','Gas is given off','Light is given off','The temperature rises'],a:0,w:'A solid that forms when two solutions mix is a precipitate.'},
- {q:'Which observation is evidence of a CHEMICAL reaction?',o:['A solid forms when two clear solutions are mixed','Ice melts in a warm room','Sugar dissolves in water','Water boils at 100 °C'],a:0,w:'A precipitate is a new substance.'},
- {q:'Water boils and bubbles form. Why is this NOT a chemical reaction?',o:['The bubbles are water vapour: the same substance','Bubbles never show a reaction','Heat was added','The water got hotter'],a:0,w:'No new substance forms.'},
- {q:'A hand warmer gets hot when it is opened. What does this temperature rise show?',o:['A chemical reaction releasing energy','A change of state','Nothing happened','Energy was absorbed'],a:0,w:'Temperature change is a sign of a reaction.'},
+ {q:'Which observation is evidence of a CHEMICAL reaction?',o:['A solid forms when two clear solutions are mixed','Ice melts into water when left in a warm room','Sugar dissolves and disappears in warm water','Water boils and bubbles when heated to 100 °C'],a:0,w:'A precipitate is a new substance.'},
+ {q:'Water boils and bubbles form. Why is this NOT a chemical reaction?',o:['The bubbles are water vapour: the same substance','Bubbles never form in a chemical reaction at all','Heat was added, and heat only causes physical change','The water got hotter, but its colour did not change'],a:0,w:'No new substance forms.'},
+ {q:'A hand warmer gets hot when it is opened. What does this temperature rise show?',o:['A chemical reaction releasing energy','A change of state from solid to liquid','Nothing happened: it was already warm','Energy was absorbed from the surroundings'],a:0,w:'Temperature change is a sign of a reaction.'},
  {q:'An iron nail turns from grey to reddish-brown. Which evidence is this?',o:['Colour change','Precipitate','Light given off','Change of state'],a:0,w:'Rust is a new substance with a new colour.'},
  {q:'Which change makes a NEW substance?',o:['Iron rusting','Ice melting','Salt dissolving','Glass breaking'],a:0,w:'Rust has new properties.'}];
 var T1={name:'Signs of a reaction',c:CORAL,steps:['Do the experiments','Evidence summary','Quiz me'],
@@ -455,9 +455,9 @@ function bbFrame(dt){clear();var b=BA[BB.i];txt(fm(b.eq),400,50,{s:28});
  txt('The product is a NEW substance: its colour, state and behaviour are all different.',400,390,{s:15,c:GREEN});
  txt('The atoms are the same, but they are joined in a new way.',400,425,{s:15,c:MUTED});
  setReads([['Reaction',fm(b.eq),1],['Reactants',b.r.length],['Products',b.p.length]]);}
-var MQ=[{q:'Pieces of zinc fizz in acid, but copper shows no change. What can you conclude?',o:['Zinc reacts with the acid; copper does not','Both metals react','Neither metal reacts','Copper reacts more slowly than zinc'],a:0,w:'No evidence → no reaction.'},
- {q:'Sodium (a metal) and chlorine (a poisonous gas) form sodium chloride, which is safe to eat. This shows that…',o:['the product has new properties','the product is a mixture','no reaction took place','properties never change'],a:0,w:'A new substance forms.'},
- {q:'Which metal reacted fastest with the acid?',o:['Magnesium (many bubbles)','Copper (no change)','Iron (a few bubbles)','Zinc (some bubbles)'],a:0,w:'More bubbles = faster reaction.'}];
+var MQ=[{q:'Pieces of zinc fizz in acid, but copper shows no change. What can you conclude?',o:['Zinc reacts with the acid; copper does not','Both metals react, but only zinc shows it','Neither metal reacts; the fizzing is the acid','Copper reacts more slowly than zinc does'],a:0,w:'No evidence → no reaction.'},
+ {q:'Sodium (a metal) and chlorine (a poisonous gas) form sodium chloride, which is safe to eat. This shows that…',o:['the product has new properties','the product is a mixture of both','no reaction took place at all','properties of elements never change'],a:0,w:'A new substance forms.'},
+ {q:'Which metal reacted fastest with the acid?',o:['Magnesium (many bubbles)','Copper (no bubbles at all)','Iron (a few small bubbles)','Zinc (a steady stream)'],a:0,w:'More bubbles = faster reaction.'}];
 var T2={name:'Will it react?',c:TEAL,steps:['Metals in acid','Before and after','Quiz me'],
  title:function(i){return ['Which metals react with acid?','Properties before and after a reaction','Quiz: will it react?'][i];},
  enter:function(i){if(i===0){$('controls').innerHTML=segHtml('maSel',METALS.map(function(m){return m.n;}),MA.i);segBind('maSel',function(k){MA.i=k;MA.t=0;MA.bub=[];});$('panel').innerHTML='';maRule();
@@ -494,8 +494,8 @@ function wbPanel(){var e=WE[WB.i],p=WB.pick[WB.i]||(WB.pick[WB.i]=[]);
   else{SFX.bad();var bad=e.a.map(function(f,k){return p[k]===f?null:e.w[k];}).filter(Boolean);$('wbFb').innerHTML='<b style="color:#d8434a">Check:</b> '+bad.join(', ');}};}
 var WQ=[{q:'Which symbol equation matches:  hydrogen + oxygen → water?',o:['H₂ + O₂ → H₂O','H + O → H₂O','H₂O → H₂ + O₂','H₂ + O → HO'],a:0,w:'Hydrogen and oxygen are diatomic: H₂ and O₂.'},
  {q:'In an equation, the substances on the RIGHT of the arrow are the…',o:['products','reactants','catalysts','coefficients'],a:0,w:'Products are formed.'},
- {q:'What does the arrow (→) mean in a chemical equation?',o:['react to form','is equal to','is mixed with','is heated'],a:0,w:'Reactants react to form products.'},
- {q:'Which is the word equation for  CaCO₃ → CaO + CO₂?',o:['calcium carbonate → calcium oxide + carbon dioxide','calcium + carbon → calcium oxide','calcium oxide + carbon dioxide → calcium carbonate','calcium carbonate + oxygen → calcium oxide'],a:0,w:'Read left to right.'}];
+ {q:'What does the arrow (→) mean in a chemical equation?',o:['react to form','is equal to','is mixed with','is heated to'],a:0,w:'Reactants react to form products.'},
+ {q:'Which is the word equation for  CaCO₃ → CaO + CO₂?',o:['calcium carbonate → calcium oxide + carbon dioxide','calcium + carbon + oxygen → calcium oxide + carbon','calcium oxide + carbon dioxide → calcium carbonate','calcium carbonate + oxygen → calcium oxide + carbon'],a:0,w:'Read left to right.'}];
 var T3={name:'Word to symbol',c:BLUE,steps:['Build the equation','Quiz me'],
  title:function(i){return ['Turn a word equation into a symbol equation','Quiz: word and symbol equations'][i];},
  enter:function(i){if(i===0){$('controls').innerHTML=segHtml('wbSel',WE.map(function(e,k){return 'Reaction '+(k+1);}),WB.i);segBind('wbSel',function(k){WB.i=k;wbPanel();});wbPanel();wbRule();
@@ -685,11 +685,11 @@ function mcFrame(n){clear();var P=MC[n],S=MCS[n];txt('Problem '+(n+1)+': '+P.nam
 
 var BQ=[{q:'Which coefficients balance  __Na + __Cl₂ → __NaCl?',o:['2, 1, 2','1, 1, 1','1, 2, 1','2, 2, 1'],a:0,w:'2 Na and 2 Cl on each side.'},
  {q:'To balance an equation, you may change…',o:['only the coefficients','only the subscripts','both coefficients and subscripts','the arrow'],a:0,w:'Changing a subscript changes the substance.'},
- {q:'What is the first step in balancing an equation?',o:['List every atom on both sides','Change the subscripts','Add coefficients at random','Count only the oxygen atoms'],a:0,w:'List, count, then balance by trial and error.'},
+ {q:'What is the first step in balancing an equation?',o:['List every atom on both sides','Change the subscripts to match','Add coefficients at random','Count only the oxygen atoms'],a:0,w:'List, count, then balance by trial and error.'},
  {q:'10.0 g of hydrogen reacts with 80.0 g of oxygen. What mass of water forms?',o:['90.0 g','70.0 g','80.0 g','800.0 g'],a:0,w:'Mass of products = mass of reactants: 10.0 g + 80.0 g = 90.0 g.'},
- {q:'Baking soda and vinegar react in a sealed flask with a balloon on top. The balloon inflates. What happens to the mass?',o:['It stays the same: the gas is trapped in the balloon','It increases: the balloon gets bigger','It decreases: gas is made','It becomes zero'],a:0,w:'Nothing leaves a closed system.'},
+ {q:'Baking soda and vinegar react in a sealed flask with a balloon on top. The balloon inflates. What happens to the mass?',o:['It stays the same: the gas is trapped in the balloon','It increases: the balloon gets bigger, so it is heavier','It decreases: gas is made, and gas has no mass at all','It doubles: two reactants combine to form more products'],a:0,w:'Nothing leaves a closed system.'},
  {q:'In an OPEN flask, how does the carbon dioxide leave?',o:['Through the opening at the top','Through the glass walls','It does not leave','Through the bottom of the flask'],a:0,w:'Gas can only escape through the opening; glass does not let it through.'},
- {q:'Two solutions are mixed in open beakers and a yellow solid forms. The mass…',o:['stays the same','increases','decreases','becomes zero'],a:0,w:'No gas is made, so nothing escapes.'}];
+ {q:'Two solutions are mixed in open beakers and a yellow solid forms. The mass…',o:['stays the same','increases a lot','decreases a little','becomes zero'],a:0,w:'No gas is made, so nothing escapes.'}];
 var T4={name:'Balance it',c:AMBER,steps:['Balance in 3 steps','Mass is conserved','Mass calculations','Quiz me'],
  mark:function(i){return i===2&&MCS.every(function(s){return s.done;})?'✓':i+1;},
  title:function(i){return ['Balancing in three steps: list, count, balance','Conservation of mass: closed, open and no gas','Calculate a mass with the law of conservation of mass','Quiz: balancing and mass'][i];},
@@ -730,11 +730,11 @@ function qzShow(Q){$('panel').innerHTML=qzHtml(Q);
  if((x=$('qzR')))x.onclick=function(){if(Q.exit){Q.last=Q.player;Q.player=null;Q.ord=null;Q.done=false;qzShow(Q);return;}qzStart(Q);renderSteps();qzShow(Q);};
  if((x=$('exRetry')))x.onclick=function(){exSend(Q);};
  if((x=$('exGo'))){var nm=$('exName'),cl=$('exCls'),start=function(){var v=nm.value.trim().replace(/\s+/g,' '),c=cl.value,er=$('exErr');nm.classList.remove('no');cl.classList.remove('no');if(v.length<3||v.indexOf(' ')<0){er.textContent='Please type your full name (first and last).';nm.classList.add('no');nm.focus();return;}if(!c){er.textContent='Please choose your class.';cl.classList.add('no');cl.focus();return;}Q.player={name:v,cls:c};qzStart(Q);renderSteps();qzShow(Q);};x.onclick=start;nm.onkeydown=function(e){if(e.key==='Enter')start();};}}
-var QZX=mkQ([{q:'Which observation is evidence of a chemical reaction?',o:['Bubbles of gas form when two substances are mixed','Ice melts','Salt dissolves in water','Water boils'],a:0,w:'A gas is a new substance.'},
+var QZX=mkQ([{q:'Which observation is evidence of a chemical reaction?',o:['Bubbles of gas form when two substances are mixed','Ice melts into a puddle of water on the table','Salt dissolves completely when stirred into water','Water boils and turns into steam in a kettle'],a:0,w:'A gas is a new substance.'},
  {q:'Which is a PHYSICAL change?',o:['Melting butter','Burning wood','Iron rusting','Baking a cake'],a:0,w:'No new substance.'},
- {q:'Two clear solutions are mixed and a yellow solid forms. The solid is called a…',o:['precipitate','solvent','catalyst','reactant'],a:0,w:'A solid that forms from solutions.'},
- {q:'Zinc fizzes in acid; copper shows no change. Which statement is correct?',o:['Zinc reacts but copper does not','Both react','Neither reacts','Copper reacts faster'],a:0,w:'No evidence → no reaction.'},
- {q:'The products of a reaction have…',o:['different properties from the reactants','the same properties as the reactants','no mass','the same formula as the reactants'],a:0,w:'New substances, new properties.'},
+ {q:'Two clear solutions are mixed and a yellow solid forms. The solid is called a…',o:['precipitate','solvent','catalyst','solution'],a:0,w:'A solid that forms from solutions.'},
+ {q:'Zinc fizzes in acid; copper shows no change. Which statement is correct?',o:['Zinc reacts but copper does not','Both metals react with the acid','Neither metal reacts with the acid','Copper reacts faster than zinc does'],a:0,w:'No evidence → no reaction.'},
+ {q:'The products of a reaction have…',o:['different properties from the reactants','the same properties as the reactants','less mass than the reactants had','the same formula as the reactants'],a:0,w:'New substances, new properties.'},
  {q:'Which symbol equation matches:  sodium + chlorine → sodium chloride?',o:['Na + Cl₂ → NaCl','NaCl → Na + Cl₂','Na + Cl → NaCl₂','Na₂ + Cl → NaCl'],a:0,w:'Chlorine is diatomic: Cl₂.'},
  {q:'Which equation is balanced?',o:['2H₂ + O₂ → 2H₂O','H₂ + O₂ → H₂O','H₂ + O₂ → 2H₂O','2H₂ + 2O₂ → H₂O'],a:0,w:'4 H and 2 O on each side.'},
  {q:'In  2Mg + O₂ → 2MgO, what does the 2 in front of Mg mean?',o:['2 atoms of magnesium','Magnesium has 2 electrons','2 grams of magnesium','Magnesium has a 2+ charge'],a:0,w:'A coefficient counts particles.'},

@@ -521,7 +521,7 @@ var cmpA=compareScene({title:'Conductivity test: 0.10 M HCl and 0.10 M HC₂H₃
   fields:[{t:'c',lab:'Which bulb is brighter?',opts:['HCl','HC₂H₃O₂','they are the same'],ok:0,keep:true,why:'Close the switch and look.'},
    {t:'c',lab:'The brighter solution has…',opts:['more ions','more molecules','more water'],ok:0,why:'Count the ions in each beaker.'},
    {t:'c',lab:'HCl molecules in water…',opts:['ionize completely','stay together','ionize only partially'],ok:0,why:'Are any HCl molecules left in the beaker?'},
-   {t:'c',lab:'HC₂H₃O₂ molecules in water…',opts:['ionize only partially','ionize completely','do not dissolve'],ok:0,why:'Most HC₂H₃O₂ molecules stay whole; only a few form ions.'}],
+   {t:'c',lab:'HC₂H₃O₂ molecules in water…',opts:['ionize only partially','ionize completely','do not dissolve at all'],ok:0,why:'Most HC₂H₃O₂ molecules stay whole; only a few form ions.'}],
   show:[['Same concentration','Both beakers hold 0.10 M acid: the same number of acid particles.'],['HCl','Every HCl molecule ionizes: HCl + H₂O <b>→</b> H₃O⁺ + Cl⁻. Many ions → bright bulb.'],['HC₂H₃O₂','Only a few molecules ionize: HC₂H₃O₂ + H₂O <b>⇌</b> H₃O⁺ + C₂H₃O₂⁻. Few ions → dim bulb.'],['Our rule','<b>Strong acid</b>: ionizes completely. <b>Weak acid</b>: ionizes only partially.']],
   ans:'HCl ionizes completely (strong); HC₂H₃O₂ ionizes partially (weak).',sense:'The drawing exaggerates acetic acid so you can see an ion pair: really only about 1 molecule in 75 is ionized.'},
  rule:['Acids and bases are <b>electrolytes</b>: their ions conduct electricity','<b>Strong acid</b>: ionizes <b>completely</b> → many ions → bright bulb','<b>Weak acid</b>: ionizes <b>partially</b> → few ions → dim bulb','Same concentration, different <b>strength</b>']});
@@ -580,8 +580,8 @@ var sortA={chip:'Strong or weak?',name:'Strong or weak acid?',src:'Sort it',mode
  fields:[['HCl',0],['HF',1],['HNO₃',0],['HC₂H₃O₂',1],['HBr',0],['H₂CO₃',1],['HClO₄',0],['H₂S',1]].map(function(r){return {t:'c',lab:r[0],opts:['strong acid: ionizes completely','weak acid: ionizes partially'],ok:r[1],keep:true,why:r[1]?'Not on the list of strong acids: it ionizes only partially.':'One of the six strong acids.'};}),
  show:[['The six strong acids','HCl, HBr, HI, HNO₃, HClO₄, H₂SO₄ ionize completely.'],['Everything else is weak','HF, HC₂H₃O₂, H₂CO₃, H₂S, HClO… ionize only partially.'],['Answers','Strong: HCl, HNO₃, HBr, HClO₄ · weak: HF, HC₂H₃O₂, H₂CO₃, H₂S']],ans:'Strong: HCl, HNO₃, HBr, HClO₄ · weak: HF, HC₂H₃O₂, H₂CO₃, H₂S.'};
 var conjA={chip:'Conjugate bases',name:'Strength of conjugate bases',src:'Practice',mode:'try',q:'Use the tug of war idea: the stronger the acid, the weaker its conjugate base.',
- fields:[{t:'c',lab:'The conjugate base of the strong acid HNO₃ (NO₃⁻) is…',opts:['a very weak base','a strong base'],ok:0,why:'Strong acid → weak conjugate base.'},
-  {t:'c',lab:'The conjugate base of a weak acid is…',opts:['strong (it pulls H⁺ back)','weak'],ok:0,why:'It wins the tug of war against water.'},
+ fields:[{t:'c',lab:'The conjugate base of the strong acid HNO₃ (NO₃⁻) is…',opts:['a very weak base','a very strong base'],ok:0,why:'Strong acid → weak conjugate base.'},
+  {t:'c',lab:'The conjugate base of a weak acid is…',opts:['strong (it pulls H⁺ back)','weak (it lets H⁺ go)'],ok:0,why:'It wins the tug of war against water.'},
   {t:'c',lab:'Sulfuric acid is a strong acid. Its conjugate base HSO₄⁻ is…',opts:['weak','strong','amphoteric only'],ok:0,why:'Strong acid → weak conjugate base.'},
   {t:'c',lab:'For a weak acid, the ionization equilibrium lies…',opts:['far to the left (mostly molecules)','far to the right (mostly ions)'],ok:0,why:'The conjugate base captures the H⁺, so molecules are favored.'},
   {t:'c',lab:'A single arrow (→) in an ionization equation means the acid is…',opts:['strong','weak','half ionized'],ok:0,why:'→ means the reaction goes to completion.'}],
@@ -731,7 +731,7 @@ var rankA={chip:'Rank by Ka',name:'Which acid is the strongest?',src:'Practice',
  fields:[{t:'c',lab:'The strongest acid is…',opts:['lutidinic acid','cyanoacetic acid','formic acid','barbituric acid'],ok:0,why:'Largest Ka → strongest acid.'},
   {t:'c',lab:'The weakest acid is…',opts:['barbituric acid','formic acid','cyanoacetic acid','lutidinic acid'],ok:0,why:'Smallest Ka → weakest acid.'},
   {t:'c',lab:'At the same concentration, which solution has more H₃O⁺ ions?',opts:['formic acid','barbituric acid'],ok:0,keep:true,why:'Formic acid has the larger Ka, so it ionizes more.'},
-  {t:'c',lab:'Ka values of weak acids are all small because…',opts:['the solutions contain mostly un-ionized acid molecules','the solutions contain mostly ions','water is left out'],ok:0,why:'The bottom of the fraction ([HA]) is large compared with the top.'}],
+  {t:'c',lab:'Ka values of weak acids are all small because…',opts:['the solutions contain mostly un-ionized acid molecules','the solutions contain mostly ions and very few molecules','water is left out of the expression, so it gets smaller'],ok:0,why:'The bottom of the fraction ([HA]) is large compared with the top.'}],
  show:[['Compare the exponents','10⁻³ is bigger than 10⁻⁴, which is bigger than 10⁻⁵.'],['Order','lutidinic (7.08 × 10⁻³) > cyanoacetic (3.55 × 10⁻³) > formic (1.78 × 10⁻⁴) > barbituric (9.77 × 10⁻⁵)'],['Our rule','Larger Ka → more ionization → stronger acid.']],ans:'Strongest: lutidinic · weakest: barbituric.'};
 
 /* ================= TAB 3: BASES ================= */
@@ -740,10 +740,10 @@ var cmpB=compareScene({title:'Strong and weak bases: 0.10 M NaOH and a weak base
  left:{label:'0.10 M NaOH',short:'NaOH',eq:'NaOH(s) → Na⁺(aq) + OH⁻(aq)',mol:'NaOH',c:'Na⁺',a:'OH⁻',strong:true,n:10},
  right:function(){return WBC[WB.k];},picker:[['me','Weak base: CH₃NH₂'],['nh3','Weak base: NH₃']],sel:function(){return WB.k;},pick:function(k){WB.k=k;},
  prob:{src:"Let's Discover!",mode:'try',q:'Close the switch. Compare NaOH with each weak base.',
-  fields:[{t:'c',lab:'NaOH in water…',opts:['dissociates completely into Na⁺ and OH⁻','stays as NaOH units','ionizes only partially'],ok:0,why:'No NaOH units are left in the beaker.'},
+  fields:[{t:'c',lab:'NaOH in water…',opts:['dissociates completely into Na⁺ and OH⁻','stays together as neutral NaOH units','ionizes only partially, like a weak base'],ok:0,why:'No NaOH units are left in the beaker.'},
    {t:'c',lab:'Methylamine (CH₃NH₂) in water…',opts:['ionizes only partially','dissociates completely'],ok:0,keep:true,why:'Most CH₃NH₂ molecules stay whole.'},
-   {t:'c',lab:'The conductivity of a base depends on how many…',opts:['OH⁻ ions (and other ions) it produces','molecules it has','water molecules there are'],ok:0,why:'Ions carry the current.'},
-   {t:'c',lab:'For methylamine, the equilibrium lies…',opts:['far to the left: OH⁻ is a strong base that takes H⁺ back','far to the right'],ok:0,why:'OH⁻ attracts H⁺ more strongly than CH₃NH₂ does.'}],
+   {t:'c',lab:'The conductivity of a base depends on how many…',opts:['OH⁻ ions (and other ions) it produces','molecules it has dissolved in the water','water molecules surround each particle'],ok:0,why:'Ions carry the current.'},
+   {t:'c',lab:'For methylamine, the equilibrium lies…',opts:['far to the left: OH⁻ is a strong base that takes H⁺ back','far to the right: CH₃NH₂ gives up all of its H⁺ ions'],ok:0,why:'OH⁻ attracts H⁺ more strongly than CH₃NH₂ does.'}],
   show:[['Strong base','Metal hydroxides like NaOH <b>dissociate completely</b>: NaOH → Na⁺ + OH⁻ (bright bulb).'],['Weak base','CH₃NH₂ + H₂O ⇌ CH₃NH₃⁺ + OH⁻: only a few molecules react (dim bulb).'],['Why to the left?','OH⁻ has a greater attraction for H⁺ than CH₃NH₂ does, so the reverse reaction wins.']],
   ans:'NaOH dissociates completely (strong); CH₃NH₂ and NH₃ ionize partially (weak).'},
  rule:['<b>Strong base</b>: dissociates <b>completely</b> into metal ions and OH⁻','Metal hydroxides (NaOH, KOH, Ca(OH)₂) are strong bases','<b>Weak base</b>: ionizes <b>partially</b> (NH₃, CH₃NH₂)','More OH⁻ ions → better conductor']});
@@ -763,39 +763,39 @@ var sortB={chip:'Strong or weak base?',name:'Strong or weak base?',src:'Sort it'
 var rankB={chip:'Rank by Kb',name:'Which base is the strongest?',src:'Practice',mode:'try',q:'Kb values at 25 °C: ethylamine 5.0 × 10⁻⁴ · methylamine 4.3 × 10⁻⁴ · ammonia 2.5 × 10⁻⁵ · aniline 4.3 × 10⁻¹⁰.',
  fields:[{t:'c',lab:'The strongest of these weak bases is…',opts:['ethylamine','methylamine','ammonia','aniline'],ok:0,why:'Largest Kb.'},
   {t:'c',lab:'The weakest base is…',opts:['aniline','ammonia','methylamine','ethylamine'],ok:0,why:'Smallest Kb.'},
-  {t:'c',lab:'Which produces more OH⁻ at the same concentration: methylamine or ammonia?',opts:['methylamine','ammonia'],ok:0,keep:true,why:'4.3 × 10⁻⁴ is larger than 2.5 × 10⁻⁵.'}],
+  {t:'c',lab:'Which produces more OH⁻ at the same concentration: methylamine or ammonia?',opts:['methylamine','ammonia NH₃'],ok:0,keep:true,why:'4.3 × 10⁻⁴ is larger than 2.5 × 10⁻⁵.'}],
  show:[['Compare the exponents','10⁻⁴ > 10⁻⁵ > 10⁻¹⁰. For the same exponent, compare the numbers: 5.0 > 4.3.'],['Order','ethylamine > methylamine > ammonia > aniline']],ans:'Strongest: ethylamine · weakest: aniline.'};
 
 /* ================= QUIZZES ================= */
 var Q1=[{q:'Acid A and acid B have the same concentration. In acid A the bulb glows dimly; in acid B it glows brightly. Which is true?',o:['Acid B is stronger than acid A','Acid A is stronger than acid B','They have equal strength','No comparison can be made'],a:0,w:'More ions → brighter bulb → stronger acid.'},
  {q:'An ionization equation uses a single arrow (→). The acid is…',o:['strong','weak','half ionized','not an acid'],a:0,w:'→ means the ionization goes to completion.'},
  {q:'Sulfuric acid is a strong acid. Its conjugate base is…',o:['weak','strong','amphoteric','impossible to tell'],a:0,w:'Strong acid → weak conjugate base.'},
- {q:'In solution, a weak acid produces…',o:['a mixture of molecules and ions','all ions','all molecules','anions but no hydronium ions'],a:0,w:'It ionizes only partially.'},
+ {q:'In solution, a weak acid produces…',o:['a mixture of molecules and ions','only ions and no molecules','only molecules and no ions','anions but no hydronium ions'],a:0,w:'It ionizes only partially.'},
  {q:'The conjugate base of a weak acid is…',o:['strong','weak','neutral','an acid'],a:0,w:'It wins the H⁺ back from water.'},
  {q:'Which of these is a strong acid?',o:['HNO₃','HF','HC₂H₃O₂','H₂CO₃'],a:0,w:'HNO₃ is one of the six strong acids.'},
  {q:'For a weak acid HY, the ionization equilibrium lies…',o:['far to the left','far to the right','exactly in the middle','nowhere: it does not react'],a:0,w:'Most HY stays un-ionized.'}];
-var Q2=[{q:'Why are Ka values of weak acids all small numbers?',o:['The solutions contain mostly un-ionized acid molecules','The solutions contain mostly ions','The equilibrium is not stable','Water does not affect ionization'],a:0,w:'[HA] on the bottom is much bigger than the ions on top.'},
+var Q2=[{q:'Why are Ka values of weak acids all small numbers?',o:['The solutions contain mostly un-ionized acid molecules','The solutions contain mostly ions from the acid','The equilibrium is not stable at room temperature','Water does not take part in the ionization'],a:0,w:'[HA] on the bottom is much bigger than the ions on top.'},
  {q:'Which is the correct Ka expression for HF + H₂O ⇌ H₃O⁺ + F⁻?',o:['Ka = [H₃O⁺][F⁻] / [HF]','Ka = [HF] / [H₃O⁺][F⁻]','Ka = [H₃O⁺][F⁻] / [HF][H₂O]','Ka = [H₃O⁺] / [F⁻]'],a:0,w:'Products over un-ionized acid; water is left out.'},
- {q:'Why is [H₂O] left out of the Ka expression?',o:['Its concentration is almost constant in dilute solutions','Water does not react','Water is a strong acid','It cancels with H₃O⁺'],a:0,w:'It is combined into the constant Ka.'},
+ {q:'Why is [H₂O] left out of the Ka expression?',o:['Its concentration is almost constant in dilute solutions','Water does not react with the acid molecules','Water is a strong acid, so it ionizes fully','It cancels with the H₃O⁺ on the product side'],a:0,w:'It is combined into the constant Ka.'},
  {q:'Ka values: lutidinic 7.08 × 10⁻³, formic 1.78 × 10⁻⁴, barbituric 9.77 × 10⁻⁵, cyanoacetic 3.55 × 10⁻³. Which acid is the strongest?',o:['lutidinic acid','cyanoacetic acid','formic acid','barbituric acid'],a:0,w:'Largest Ka.'},
  {q:'HF has Ka = 6.3 × 10⁻⁴ and HClO has Ka = 4.0 × 10⁻⁸. Which is true?',o:['HF is the stronger acid','HClO is the stronger acid','They are equally strong','Both are strong acids'],a:0,w:'Larger Ka → stronger acid.'},
  {q:'A weaker acid has…',o:['a smaller Ka','a larger Ka','a Ka of exactly 1','no Ka'],a:0,w:'Weaker acids ionize less, so Ka is smaller.'}];
 var Q3=[{q:'Which dissociates entirely into metal ions and hydroxide ions in solution?',o:['a strong base','a strong acid','a weak acid','a weak base'],a:0,w:'Metal hydroxides are strong bases.'},
  {q:'What is the base ionization constant expression for ammonia, NH₃ + H₂O ⇌ NH₄⁺ + OH⁻?',o:['Kb = [NH₄⁺][OH⁻] / [NH₃]','Kb = [NH₃] / [NH₄⁺][OH⁻]','Kb = [NH₄⁺][OH⁻] / [NH₃][H₂O]','Kb = [NH₄⁺] / [OH⁻]'],a:0,w:'Products over the un-ionized base; no water.'},
  {q:'The smaller the value of Kb…',o:['the weaker the base','the stronger the base','the more OH⁻ it makes','the more it conducts'],a:0,w:'Small Kb → little ionization.'},
- {q:'Which is a weak base?',o:['CH₃NH₂ (methylamine)','NaOH','KOH','Ba(OH)₂'],a:0,w:'Amines ionize only partially.'},
+ {q:'Which is a weak base?',o:['CH₃NH₂ (methylamine)','NaOH (sodium hydroxide)','KOH (potassium hydroxide)','Ba(OH)₂ (barium hydroxide)'],a:0,w:'Amines ionize only partially.'},
  {q:'Kb: ethylamine 5.0 × 10⁻⁴, ammonia 2.5 × 10⁻⁵, aniline 4.3 × 10⁻¹⁰. Which is the weakest base?',o:['aniline','ammonia','ethylamine','they are equal'],a:0,w:'Smallest Kb.'},
- {q:'In CH₃NH₂ + H₂O ⇌ CH₃NH₃⁺ + OH⁻, the equilibrium lies to the left because…',o:['OH⁻ attracts H⁺ more strongly than CH₃NH₂ does','CH₃NH₂ is a strong base','water does not react','OH⁻ is a weak base'],a:0,w:'The stronger base (OH⁻) wins the H⁺.'}];
+ {q:'In CH₃NH₂ + H₂O ⇌ CH₃NH₃⁺ + OH⁻, the equilibrium lies to the left because…',o:['OH⁻ attracts H⁺ more strongly than CH₃NH₂ does','CH₃NH₂ is a strong base that ionizes fully','water does not react with CH₃NH₂ molecules','OH⁻ is a weak base, so it cannot hold H⁺'],a:0,w:'The stronger base (OH⁻) wins the H⁺.'}];
 var QX=[{q:'Strong acids and strong bases in dilute solution are…',o:['completely ionized','partially ionized','not ionized','only ionized when heated'],a:0,w:'Strong = complete ionization.'},
- {q:'0.10 M HCl lights a bulb brightly; 0.10 M HC₂H₃O₂ lights it dimly. This shows that HC₂H₃O₂…',o:['ionizes only partially','is more concentrated','is a strong acid','has no ions at all'],a:0,w:'Fewer ions → dimmer bulb.'},
+ {q:'0.10 M HCl lights a bulb brightly; 0.10 M HC₂H₃O₂ lights it dimly. This shows that HC₂H₃O₂…',o:['ionizes only partially','is more concentrated','is a strong acid','has no ions in solution'],a:0,w:'Fewer ions → dimmer bulb.'},
  {q:'Which arrow belongs in the ionization equation of a weak acid?',o:['⇌','→','←','no arrow'],a:0,w:'Weak acids reach an equilibrium.'},
- {q:'The conjugate base of HCl (a strong acid), Cl⁻, is…',o:['a very weak base','a strong base','a strong acid','amphoteric'],a:0,w:'Strong acid → weak conjugate base.'},
+ {q:'The conjugate base of HCl (a strong acid), Cl⁻, is…',o:['a very weak base','a very strong base','a strong acid','amphoteric'],a:0,w:'Strong acid → weak conjugate base.'},
  {q:'Ka for HC₂H₃O₂ + H₂O ⇌ H₃O⁺ + C₂H₃O₂⁻ is…',o:['[H₃O⁺][C₂H₃O₂⁻] / [HC₂H₃O₂]','[HC₂H₃O₂] / [H₃O⁺][C₂H₃O₂⁻]','[H₃O⁺][C₂H₃O₂⁻] / [HC₂H₃O₂][H₂O]','[H₃O⁺] + [C₂H₃O₂⁻]'],a:0,w:'Products over the un-ionized acid, without water.'},
  {q:'Acid X has Ka = 1.8 × 10⁻⁵ and acid Z has Ka = 6.3 × 10⁻⁴. Which acid is stronger?',o:['acid Z','acid X','both are the same','neither: both are strong'],a:0,w:'10⁻⁴ is larger than 10⁻⁵.'},
  {q:'Which of the following is a strong base?',o:['KOH','NH₃','CH₃NH₂','C₆H₅NH₂'],a:0,w:'A metal hydroxide.'},
  {q:'The base ionization constant expression for CO₃²⁻ + H₂O ⇌ HCO₃⁻ + OH⁻ is…',o:['Kb = [HCO₃⁻][OH⁻] / [CO₃²⁻]','Kb = [CO₃²⁻] / [HCO₃⁻][OH⁻]','Kb = [HCO₃⁻][OH⁻] / [CO₃²⁻][H₂O]','Kb = [OH⁻] / [CO₃²⁻]'],a:0,w:'Products over the base, no water.'},
  {q:'Methylamine (Kb = 4.3 × 10⁻⁴) and ammonia (Kb = 2.5 × 10⁻⁵): which is the stronger base?',o:['methylamine','ammonia','they are equal','both are strong bases'],a:0,w:'Larger Kb.'},
- {q:'Why are all Ka and Kb values of weak acids and bases small?',o:['mostly un-ionized molecules are present','mostly ions are present','water is a strong acid','they are measured in grams'],a:0,w:'The un-ionized form is far more common.'}];
+ {q:'Why are all Ka and Kb values of weak acids and bases small?',o:['mostly un-ionized molecules are present','mostly ions are present in the solution','water is a strong acid and limits them','they are measured in grams, not moles'],a:0,w:'The un-ionized form is far more common.'}];
 var QZ1=mkQuiz(Q1),QZ2=mkQuiz(Q2),QZ3=mkQuiz(Q3),QZX=mkQuiz(QX,true);
 
 /* ================= navigation ================= */

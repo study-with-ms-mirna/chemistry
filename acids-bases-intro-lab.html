@@ -539,7 +539,7 @@ function inFrame(dt){if(IN.k)IN.t+=dt;clear();var X0=58,DX=106,W=50,Y=110,H=230,
   IN_LIST.forEach(function(k){var X=bx+(SOLN[k].pH-1)/12*bw;ctx.fillStyle=INK;ctx.beginPath();ctx.moveTo(X,by-2);ctx.lineTo(X-6,by-11);ctx.lineTo(X+6,by-11);ctx.closePath();ctx.fill();});}}
 var inP={src:"Let's Discover!",mode:'try',q:'Add each indicator and compare the colors of the acids (left) and the bases (right).',
  fields:[{t:'c',lab:'With red cabbage juice, the <b>acids</b> turn…',opts:['red / pink','green / yellow','stay purple'],ok:0,why:'Add red cabbage juice and look at the three tubes on the left.'},
-  {t:'c',lab:'With red cabbage juice, the <b>bases</b> turn…',opts:['blue, green or yellow','red / pink'],ok:0,why:'Look at the three tubes on the right.'},
+  {t:'c',lab:'With red cabbage juice, the <b>bases</b> turn…',opts:['blue, green or yellow','red, pink or purple'],ok:0,why:'Look at the three tubes on the right.'},
   {t:'c',lab:'Phenolphthalein turns pink in…',opts:['bases','acids','pure water'],ok:0,why:'Add phenolphthalein: which tubes turn pink?'},
   {t:'c',lab:'Universal indicator in pure water is…',opts:['green','red','purple'],ok:0,why:'Look at the middle tube.'}],
  show:[['Indicators','An <b>indicator</b> is a dye whose color depends on how acidic or basic a solution is.'],['Red cabbage juice','Acids → <b>red/pink</b> · neutral → <b>purple</b> · bases → <b>blue, green, yellow</b>.'],['Phenolphthalein','Acids and water → <b>colorless</b> · bases → <b>pink</b>.'],['Universal indicator','Strong acid → <b>red</b> · neutral → <b>green</b> · strong base → <b>purple</b>.']],
@@ -577,7 +577,7 @@ function mtFrame(dt){var top=MB.y+MB.h*(1-MB.l),bot=MB.y+MB.h-14,eq=MT.on&&MT.t>
 var mtP={src:"Let's Discover!",mode:'try',q:'Drop magnesium into the three beakers. Watch, then do the pop test.',
  fields:[{t:'c',lab:'Which beaker bubbled?',opts:['only the acid (HCl)','all three','only the base (NaOH)'],ok:0,why:'Look where the bubbles form.'},
   {t:'c',lab:'The burning splint made a "pop". The gas is…',opts:['hydrogen, H₂','carbon dioxide, CO₂','oxygen, O₂'],ok:0,why:'Hydrogen burns with a squeaky pop.'},
-  {t:'c',lab:'What happened to the magnesium in the acid?',opts:['it was used up: it reacted','it did not change'],ok:0,why:'Watch the length of the ribbon.'}],
+  {t:'c',lab:'What happened to the magnesium in the acid?',opts:['it was used up: it reacted','it stayed the same size'],ok:0,why:'Watch the length of the ribbon.'}],
  show:[['Observe','Only the <b>acid</b> bubbles. Water and the base do nothing.'],['Test the gas','A burning splint makes a <b>pop</b> → the gas is <b>hydrogen, H₂</b>.'],['The equation','Mg(s) + 2HCl(aq) → MgCl₂(aq) + H₂(g)'],['Our rule','Acids react with active metals such as <b>Mg</b> and <b>Zn</b> to produce <b>hydrogen gas</b>.']],
  ans:'Acids react with active metals (Mg, Zn) to produce hydrogen gas.'};
 var SC_L3={title:'Acids react with metals',q:'Which beaker will bubble when you add magnesium: the acid, the water or the base? What is the gas?',canvas:true,prob:mtP,vids:['mg','h2test'],
@@ -601,8 +601,8 @@ function cbFrame(dt){var top=CBB.y+CBB.h*(1-CBB.l),bot=CBB.y+CBB.h-16,eq=CB.on&&
   txt(S.n,cx,CBB.y+CBB.h+24,{s:17});txt(S.f.split(',')[0],cx,CBB.y+CBB.h+46,{s:13,c:MUTED,w:500});});
  card(40,440,720,48,'#fff');txt(eq?'CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g)':'Drop a marble chip (calcium carbonate, CaCO₃) into each beaker',400,465,{s:eq?21:18,c:eq?INK:MUTED});}
 var cbP={src:"Let's Discover!",mode:'try',q:'Drop a marble chip (CaCO₃) into each beaker, then do the limewater test.',
- fields:[{t:'c',lab:'Which beakers fizzed?',opts:['HCl and vinegar (the acids)','all four','only NaOH'],ok:0,why:'Look where the bubbles form.'},
-  {t:'c',lab:'The gas turns limewater milky. It is…',opts:['carbon dioxide, CO₂','hydrogen, H₂','oxygen, O₂'],ok:0,why:'Milky limewater is the test for CO₂.'},
+ fields:[{t:'c',lab:'Which beakers fizzed?',opts:['HCl and vinegar (the acids)','all four (acids and bases)','only NaOH (the base)'],ok:0,why:'Look where the bubbles form.'},
+  {t:'c',lab:'The gas turns limewater milky. It is…',opts:['carbon dioxide, CO₂','hydrogen gas, H₂','sulfur dioxide, SO₂'],ok:0,why:'Milky limewater is the test for CO₂.'},
   {t:'c',lab:'What happens when a base (NaOH) meets a carbonate?',opts:['no reaction','it fizzes more than an acid'],ok:0,why:'Look at the NaOH beaker.'}],
  show:[['Observe','The <b>acids</b> fizz (HCl faster than vinegar). Water and NaOH do nothing.'],['Test the gas','The gas turns limewater <b>milky</b> → it is <b>carbon dioxide, CO₂</b>.'],['The equation','CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g)'],['Our rule','Acids react with <b>carbonates</b> (marble, limestone, baking soda) to produce <b>CO₂ gas</b>.']],
  ans:'Acids react with carbonates to produce carbon dioxide gas.'};
@@ -645,10 +645,10 @@ function cdFrame(dt){var ions=cdIons(),bt=ions/36;CD.b=lerp(CD.b,bt,Math.min(1,d
  txt('Molecules (no charge)',701,306,{s:13,c:MUTED,w:500});txt(String(CD.P.length-ions),701,330,{s:22,c:MUTED});
  ionPill(660,372,'+ ion',1,1,13);ionPill(742,372,'− ion',-1,1,13);ionPill(701,408,'molecule',0,1,12);txt('ions move → current flows',701,446,{s:12,c:MUTED,w:500});}
 var cdP={src:"Let's Discover!",mode:'try',q:'Test every solution. Then change the amount dissolved and watch the ions and the bulb.',
- fields:[{t:'c',lab:'Same amount (3 scoops): which made the bulb the <b>brightest</b>?',opts:['HCl, NaOH and salt water','vinegar and ammonia','sugar water'],ok:0,why:'Compare the bulb for each solution at 3 scoops.'},
-  {t:'c',lab:'Pure water and sugar water…',opts:['do not light the bulb: no ions','light the bulb brightly'],ok:0,why:'Count the ions in each one.'},
-  {t:'c',lab:'More HCl (1 → 3 scoops) makes the bulb…',opts:['brighter: more ions','dimmer','stay the same'],ok:0,why:'Change the amount and count the ions.'},
-  {t:'c',lab:'Vinegar is an acid but the bulb is dim. Why?',opts:['only a few CH₃COOH molecules form ions','it has no H atoms','vinegar is a base'],ok:0,why:'Count the molecules and the ions in vinegar.'}],
+ fields:[{t:'c',lab:'Same amount (3 scoops): which made the bulb the <b>brightest</b>?',opts:['HCl, NaOH and salt water','vinegar and ammonia','sugar water and pure water'],ok:0,why:'Compare the bulb for each solution at 3 scoops.'},
+  {t:'c',lab:'Pure water and sugar water…',opts:['do not light the bulb: no ions','light the bulb: they have ions'],ok:0,why:'Count the ions in each one.'},
+  {t:'c',lab:'More HCl (1 → 3 scoops) makes the bulb…',opts:['brighter: more ions','dimmer: ions crowd together','the same: no new ions'],ok:0,why:'Change the amount and count the ions.'},
+  {t:'c',lab:'Vinegar is an acid but the bulb is dim. Why?',opts:['only a few CH₃COOH molecules form ions','its molecules have no H atoms to lose','vinegar is a base, so it has no H₃O⁺'],ok:0,why:'Count the molecules and the ions in vinegar.'}],
  show:[['What lights the bulb?','The bulb lights only when <b>ions</b> (charged particles) can move between the two metal plates.'],['No ions','Pure water and sugar water have almost no ions → <b>no light</b>.'],['Many ions','HCl and NaOH break apart <b>completely</b> into ions → <b>bright</b>. Salt water also has many ions.'],['Few ions','In vinegar and ammonia only a <b>few</b> molecules form ions → <b>dim</b>.'],['Our rule','<b>More ions → more conduction → brighter bulb.</b> Acids and bases conduct because they form ions in water.']],
  ans:'More ions → more conduction → brighter bulb.',sense:'HCl breaks apart completely; acetic acid only a little. You will learn why in Section 2 (strong and weak acids).'};
 var SC_L5={title:'Conductivity: more ions, more light',q:'Why does the bulb light up in some solutions and not in others? What is moving through the liquid?',canvas:true,prob:cdP,vids:['cond1','cond2'],
@@ -726,7 +726,7 @@ var hoP={src:"Let's Discover!",mode:'try',q:'Add acid and base. Watch both bars,
  fields:[{t:'c',lab:'More H₃O⁺ than OH⁻ → the solution is…',opts:['acidic','basic','neutral'],ok:0,why:'Add acid: which ion has the taller bar?'},
   {t:'c',lab:'More OH⁻ than H₃O⁺ → the solution is…',opts:['acidic','basic','neutral'],ok:1,why:'Add base and compare the bars.'},
   {t:'c',lab:'Equal H₃O⁺ and OH⁻ → the solution is…',opts:['acidic','basic','neutral'],ok:2,why:'Like pure water.'},
-  {t:'c',lab:'Does an acidic solution contain any OH⁻ ions?',opts:['Yes, but fewer than H₃O⁺','No, none at all'],ok:0,why:'Look at the OH⁻ bar when you add acid: it is small, not zero.'}],
+  {t:'c',lab:'Does an acidic solution contain any OH⁻ ions?',opts:['Yes, but fewer than H₃O⁺','No, the H₃O⁺ removes it all'],ok:0,why:'Look at the OH⁻ bar when you add acid: it is small, not zero.'}],
  show:[['Pure water','Equal numbers: <b>[H₃O⁺] = [OH⁻]</b> → <b>neutral</b>.'],['Add an acid','H₃O⁺ goes <b>up</b>, OH⁻ goes <b>down</b> → <b>[H₃O⁺] > [OH⁻]</b> → <b>acidic</b>.'],['Add a base','OH⁻ goes <b>up</b>, H₃O⁺ goes <b>down</b> → <b>[OH⁻] > [H₃O⁺]</b> → <b>basic</b>.'],['Both are always there','Every water solution has <b>both</b> ions. What decides is which one there is <b>more</b> of.']],
  ans:'Acidic: [H₃O⁺] > [OH⁻] · basic: [OH⁻] > [H₃O⁺] · neutral: equal.',sense:'Square brackets [ ] mean "concentration of".'};
 var SC_W2={title:'H₃O⁺ vs OH⁻: who has more?',q:'You add HCl to pure water. Which ion increases? What happens to the other one?',canvas:true,prob:hoP,
@@ -951,24 +951,24 @@ function beakerSvg(h,o){var s='<svg width="200" height="150" viewBox="0 0 200 15
  for(var i=0;i<h;i++)put(1);for(var j=0;j<o;j++)put(-1);return s+'</svg>';}
 var KEY=' <span class="small">(+ = H₃O⁺, − = OH⁻)</span>';
 var Q1=[{q:'A solution turns <b>blue litmus red</b>. The solution is…',o:['an acid','a base','neutral','impossible to tell'],a:0,w:'Acids turn blue litmus red.'},
- {q:'Which properties belong to <b>bases</b>?',o:['bitter taste and slippery feel','sour taste','react with Mg to make H₂','turn blue litmus red'],a:0,w:'Bases taste bitter and feel slippery (like soap). The others are properties of acids.'},
+ {q:'Which properties belong to <b>bases</b>?',o:['bitter taste and slippery feel','sour taste and a sharp smell','react with Mg to make H₂','turn blue litmus red'],a:0,w:'Bases taste bitter and feel slippery (like soap). The others are properties of acids.'},
  {q:'Magnesium ribbon is dropped into HCl(aq). The bubbles are…',o:['hydrogen gas, H₂','carbon dioxide, CO₂','oxygen gas, O₂','chlorine gas, Cl₂'],a:0,w:'Acids react with active metals to make H₂ gas (it pops with a burning splint).'},
- {q:'A marble chip (CaCO₃) fizzes in an acid. The gas…',o:['is CO₂ and turns limewater milky','is H₂ and pops','is O₂ and relights a splint','is water vapor'],a:0,w:'Acids + carbonates → CO₂. CO₂ turns limewater milky.'},
+ {q:'A marble chip (CaCO₃) fizzes in an acid. The gas…',o:['is CO₂ and turns limewater milky','is H₂ and pops a lit splint','is O₂ and relights a splint','is water vapor from the heat'],a:0,w:'Acids + carbonates → CO₂. CO₂ turns limewater milky.'},
  {q:'Red cabbage juice turns <b>green</b> in a cleaner. The cleaner is…',o:['basic','acidic','neutral','a metal'],a:0,w:'Red cabbage indicator turns blue, green or yellow in bases.'},
  {q:'Same amount dissolved in water. Which makes the bulb glow the <b>brightest</b>?',o:['HCl(aq)','vinegar, CH₃COOH(aq)','sugar water','distilled water'],a:0,w:'HCl breaks apart completely into ions. More ions → more conduction.'},
- {q:'You dissolve <b>more</b> NaOH in the same water. The bulb…',o:['gets brighter: more ions','gets dimmer','stays the same','turns off'],a:0,w:'More dissolved NaOH → more Na⁺ and OH⁻ ions → more conduction.'},
- {q:'Salt water (NaCl) lights the bulb brightly. This shows that salt water…',o:['contains many ions that can move','is an acid','is a base','contains H₃O⁺ only'],a:0,w:'Conduction shows ions. Salt water is neutral, so conductivity alone cannot tell an acid from a base.'}];
+ {q:'You dissolve <b>more</b> NaOH in the same water. The bulb…',o:['gets brighter: more ions','gets dimmer: ions crowd','stays the same: same water','turns off: NaOH is a base'],a:0,w:'More dissolved NaOH → more Na⁺ and OH⁻ ions → more conduction.'},
+ {q:'Salt water (NaCl) lights the bulb brightly. This shows that salt water…',o:['contains many ions that can move','is an acid, so it has H₃O⁺ ions','is a base, so it has OH⁻ ions','contains only H₃O⁺ and OH⁻ ions'],a:0,w:'Conduction shows ions. Salt water is neutral, so conductivity alone cannot tell an acid from a base.'}];
 var Q2=[{q:'Is this solution acidic, basic or neutral?'+KEY,pic:beakerSvg(6,2),o:['acidic','basic','neutral'],a:0,w:'More H₃O⁺ (6) than OH⁻ (2) → acidic.'},
  {q:'Is this solution acidic, basic or neutral?'+KEY,pic:beakerSvg(2,7),o:['acidic','basic','neutral'],a:1,w:'More OH⁻ (7) than H₃O⁺ (2) → basic.'},
  {q:'Is this solution acidic, basic or neutral?'+KEY,pic:beakerSvg(4,4),o:['acidic','basic','neutral'],a:2,w:'Equal numbers of H₃O⁺ and OH⁻ → neutral.'},
  {q:'What is the <b>hydronium ion</b>, H₃O⁺?',o:['a water molecule that has gained an H⁺','a water molecule that has lost an H⁺','the hydroxide ion','a molecule of hydrogen gas'],a:0,w:'H₂O + H⁺ → H₃O⁺.'},
- {q:'Pure water contains…',o:['equal amounts of H₃O⁺ and OH⁻','no ions at all','only H₃O⁺ ions','more OH⁻ than H₃O⁺'],a:0,w:'Self-ionization always makes one H₃O⁺ for every OH⁻.'},
- {q:'NaOH is added to pure water. What happens?',o:['[OH⁻] increases and the solution becomes basic','[H₃O⁺] increases and it becomes acidic','nothing changes','both ions disappear'],a:0,w:'NaOH releases OH⁻, so [OH⁻] > [H₃O⁺].'},
- {q:'A solution has <b>[H₃O⁺] > [OH⁻]</b>. Which statement is true?',o:['It is acidic, and it still contains some OH⁻','It is acidic and contains no OH⁻','It is basic','It is neutral'],a:0,w:'Both ions are always present. More H₃O⁺ → acidic.'}];
+ {q:'Pure water contains…',o:['equal amounts of H₃O⁺ and OH⁻','only H₂O molecules, no ions','more H₃O⁺ ions than OH⁻ ions','more OH⁻ ions than H₃O⁺ ions'],a:0,w:'Self-ionization always makes one H₃O⁺ for every OH⁻.'},
+ {q:'NaOH is added to pure water. What happens?',o:['[OH⁻] increases and the solution becomes basic','[H₃O⁺] increases and the solution becomes acidic','both ions increase and the solution stays neutral','both ions decrease and the solution stays neutral'],a:0,w:'NaOH releases OH⁻, so [OH⁻] > [H₃O⁺].'},
+ {q:'A solution has <b>[H₃O⁺] > [OH⁻]</b>. Which statement is true?',o:['It is acidic, and it still contains some OH⁻','It is acidic, and it contains no OH⁻ at all','It is basic, because OH⁻ is still present','It is neutral, because both ions are present'],a:0,w:'Both ions are always present. More H₃O⁺ → acidic.'}];
 var Q3=[{q:'A <b>Brønsted–Lowry acid</b> is…',o:['an H⁺ donor','an H⁺ acceptor','an electron-pair donor','a substance that produces OH⁻'],a:0,w:'Brønsted–Lowry: acid donates H⁺, base accepts H⁺.'},
  {q:'A <b>Lewis base</b> is…',o:['an electron-pair donor','an electron-pair acceptor','an H⁺ donor','a substance that produces H⁺'],a:0,w:'Lewis: base donates an electron pair; acid accepts it.'},
  {q:'NH₃ + H₂O ⇌ NH₄⁺ + OH⁻. The <b>conjugate acid</b> of NH₃ is…',o:['NH₄⁺','OH⁻','H₂O','NH₂⁻'],a:0,w:'NH₃ (base) + H⁺ → NH₄⁺, its conjugate acid.'},
- {q:'Why can the Arrhenius model <b>not</b> explain NH₃ as a base?',o:['NH₃ contains no OH to release as OH⁻','NH₃ does not dissolve in water','NH₃ has no hydrogen atoms','NH₃ does not change litmus'],a:0,w:'An Arrhenius base must contain OH. NH₃ does not, yet its solution is basic.'},
+ {q:'Why can the Arrhenius model <b>not</b> explain NH₃ as a base?',o:['NH₃ contains no OH to release as OH⁻','NH₃ does not dissolve well in water','NH₃ has no hydrogen atoms','NH₃ does not change litmus'],a:0,w:'An Arrhenius base must contain OH. NH₃ does not, yet its solution is basic.'},
  {q:'Water acts as an acid in one reaction and as a base in another. Water is…',o:['amphoteric','polyprotic','an anhydride','a conjugate base'],a:0,w:'Amphoteric = can act as an acid or a base.'},
  {q:'Phosphoric acid, H₃PO₄, is…',o:['triprotic','monoprotic','diprotic','not an acid'],a:0,w:'It has three ionizable H atoms (all bonded to O).'},
  {q:'How many ionizable H atoms does acetic acid, CH₃COOH, have?',o:['1','2','3','4'],a:0,w:'Only the H bonded to O (a very polar bond) can ionize.'},

@@ -357,7 +357,7 @@ function w2Frame(dt){clear();var p=W1.p,hh=Math.pow(10,-p),oh=Math.pow(10,p-14);
 var QZ1=mkQ([{q:'What is the value of K<sub>w</sub> at 298 K?',o:['1.0 × 10⁻¹⁴','1.0 × 10⁻⁷','14','7.0'],a:0,w:'K<sub>w</sub> = (1.0 × 10⁻⁷)(1.0 × 10⁻⁷) = 1.0 × 10⁻¹⁴.'},
  {q:'Acid is added to water. What happens to [OH⁻]?',o:['It decreases','It increases','It stays the same','It becomes zero'],a:0,w:'The product [H⁺][OH⁻] must stay 1.0 × 10⁻¹⁴.'},
  {q:'[H⁺] = 1.0 × 10⁻³ mol/L. What is [OH⁻]?',o:['1.0 × 10⁻¹¹ mol/L','1.0 × 10⁻³ mol/L','1.0 × 10⁻⁷ mol/L','1.0 × 10⁻¹⁴ mol/L'],a:0,w:'[OH⁻] = K<sub>w</sub> ÷ [H⁺] = 10⁻¹⁴ ÷ 10⁻³.'},
- {q:'In a basic solution…',o:['[OH⁻] is greater than [H⁺]','[H⁺] is greater than [OH⁻]','[H⁺] equals [OH⁻]','there are no H⁺ ions'],a:0,w:'Every water solution has both ions; basic means more OH⁻.'}]);
+ {q:'In a basic solution…',o:['[OH⁻] is greater than [H⁺]','[H⁺] is greater than [OH⁻]','[H⁺] equals [OH⁻]','there are no H⁺ ions at all'],a:0,w:'Every water solution has both ions; basic means more OH⁻.'}]);
 var T1={name:'Water and K<sub>w</sub>',c:TEAL,steps:['Water ionizes itself','The K<sub>w</sub> seesaw','Quiz me'],
  title:function(i){return ['Even pure water has ions','Add acid or base: what happens to the ions?','Quiz: water and K<sub>w</sub>'][i];},
  enter:function(i){if(i===0){setQ('Watch the water molecules. When an H⁺ jumps, which <b>two</b> ions form? Are there ever more of one than the other?');setRule(['Water <b>self-ionizes</b>: H₂O ⇌ H⁺ + OH⁻','Pure water: [H⁺] = [OH⁻] = 1.0 × 10⁻⁷ mol/L']);}
@@ -482,7 +482,7 @@ function c3Frame(){clear();var q=C3.q,r=q?q.route:[],on={};for(var k=0;k<r.lengt
 var QZ3=mkQ([{q:'[H⁺] = 1.0 × 10⁻⁵ mol/L. What is the pH?',o:['5.00','–5.00','9.00','1.00'],a:0,w:'pH = –log (1.0 × 10⁻⁵) = 5.00.'},
  {q:'[OH⁻] = 1.0 × 10⁻² mol/L. What is the pH?',o:['12.00','2.00','7.00','14.00'],a:0,w:'pOH = 2.00, so pH = 14.00 – 2.00.'},
  {q:'pH = 3.00. What is [H⁺]?',o:['1.0 × 10⁻³ mol/L','3.0 mol/L','1.0 × 10³ mol/L','1.0 × 10⁻¹¹ mol/L'],a:0,w:'[H⁺] = 10⁻³·⁰⁰.'},
- {q:'Which calculator key undoes the log?',o:['10ˣ (2nd/SHIFT + log)','ln','x²','1/x'],a:0,w:'The antilog is 10 to the power.'}]);
+ {q:'Which calculator key undoes the log?',o:['10ˣ (2nd/SHIFT + log)','ln (natural log key)','x² (square key)','1/x (reciprocal key)'],a:0,w:'The antilog is 10 to the power.'}]);
 var T3={name:'Calculate',c:BLUE,calc:function(i){return i<4;},steps:['pH from [H⁺]','pOH and pH from [OH⁻]','[H⁺] and [OH⁻] from pH','K<sub>a</sub> from pH','Quiz me'],
  title:function(i){return ['My turn: pH from [H⁺]','My turn: pOH and pH from [OH⁻]','My turn: [H⁺] and [OH⁻] from pH','My turn: K<sub>a</sub> from pH','Quiz: calculations'][i];},
  enter:function(i){if(i<4){c3New();c3Reads();setQ('Solve it one step at a time. The first problems need no calculator; then use the calculator. Stuck? Press <b>Hint</b>.','My turn');
@@ -547,7 +547,7 @@ function m5Frame(dt){clear();var q=M4.q;if(!q)return;if(M4.t>0)M4.t+=dt;var done
  if(done)phScale(80,720,440,q.ph);}
 var QZ4=mkQ([{q:'Which gives the more accurate pH reading?',o:['A pH meter','pH paper','Both are the same'],a:0,w:'A meter reads to 2 decimal places.'},
  {q:'What is [OH⁻] in a 0.010 M Ca(OH)₂ solution?',o:['0.020 mol/L','0.010 mol/L','0.0050 mol/L','1.0 × 10⁻¹² mol/L'],a:0,w:'Two OH⁻ per formula unit.'},
- {q:'0.10 M HCl has pH 1.00 but 0.10 M acetic acid has pH 2.87. Why?',o:['Acetic acid is weak: it ionizes only partly','Acetic acid is more concentrated','HCl is a base','Acetic acid has no hydrogen'],a:0,w:'Fewer H⁺ ions → higher pH.'}]);
+ {q:'0.10 M HCl has pH 1.00 but 0.10 M acetic acid has pH 2.87. Why?',o:['Acetic acid is weak: it ionizes only partly','Acetic acid is more concentrated than HCl','HCl is a base, so it raises the pH','Acetic acid has no hydrogen to give away'],a:0,w:'Fewer H⁺ ions → higher pH.'}]);
 var T4={name:'Measure pH',c:PLUM,calc:function(i){return i===1;},steps:['Paper or meter?','Strong acids and bases','Quiz me'],
  title:function(i){return ['pH paper or pH meter?','Predict, then measure: strong acids and bases','Quiz: measuring pH'][i];},
  enter:function(i){if(i===0){M4.t=0;m4Controls();m4Panel();m4Rule();setQ('Test each solution with <b>pH paper</b> and with the <b>pH meter</b>. Which is more accurate? All the acids and bases are <b>0.10 M</b>: compare the strong acid with the weak acid, and the strong base with the weak base.');}
