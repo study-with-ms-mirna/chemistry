@@ -335,6 +335,9 @@ var RX={
  cog:{eq:'CO(g) + H₂O(g) ⇌ CO₂(g) + H₂(g)',scale:6,heat:null,sp:[sp('CO',1,0,RED,.7),sp('H₂O',1,0,BLUE,.7),sp('CO₂',1,1,GREYM,1.0),sp('H₂',1,1,TEAL,1.0)]},
  caco3:{eq:'CaCO₃(s) ⇌ CaO(s) + CO₂(g)',scale:6,heat:null,sp:[sp('CaCO₃',1,0,'#b9c2cf',1.5,'s'),sp('CaO',1,1,'#e6dcc3',1.0,'s'),sp('CO₂',1,1,GREYM,.9)]},
  c2h2:{eq:'C₂H₂(g) + H₂O(g) ⇌ CH₃CHO(g) + heat',scale:6,heat:'p',sp:[sp('C₂H₂',1,0,AMBER,.8),sp('H₂O',1,0,BLUE,.8),sp('CH₃CHO',1,1,GREEN,1.0)]},
+ hcl_h:{eq:'H₂(g) + Cl₂(g) ⇌ 2HCl(g) + heat',scale:6,heat:'p',sp:[sp('H₂',1,0,GREYM,.5),sp('Cl₂',1,0,GREEN,.5),sp('HCl',2,1,TEAL,1.5)]},
+ fe3o4:{eq:'CO(g) + Fe₃O₄(s) ⇌ CO₂(g) + 3FeO(s)',scale:6,heat:null,sp:[sp('CO',1,0,RED,.8),sp('Fe₃O₄',1,0,'#b4bac4',1.2,'s'),sp('CO₂',1,1,GREYM,1.0),sp('FeO',3,1,'#d8c8b2',1.2,'s')]},
+ no:{eq:'2NO(g) + H₂(g) ⇌ N₂O(g) + H₂O(g) + heat',scale:6,heat:'p',sp:[sp('NO',2,0,TEAL,.8),sp('H₂',1,0,GREYM,.6),sp('N₂O',1,1,AMBER,.7),sp('H₂O',1,1,BLUE,.7)]},
  soda:{eq:'CO₂(g) ⇌ CO₂(aq)',scale:7,heat:null,sp:[sp('CO₂(g)',1,0,GREYM,2.0),sp('CO₂(aq)',1,1,TEAL,1.8,'aq')]}};
 function nu(s){return (s.s?1:-1)*s.n;}
 function counts(s){return s.ph!=='s'&&s.ph!=='l';}
@@ -446,9 +449,9 @@ function w0Frame(dt){var S=W0.S;clear();
  var msg=null;if(W0.open&&S.phase!=='eq'&&S.phase!=='new')msg={msg:'Gas keeps escaping: the gas pan stays light, so CO₂(aq) keeps turning back into gas (bubbles!)',c:AMBER};
  if(W0.open&&S.m[1]<=.125&&S.phase!=='shift')msg={msg:'Flat soda: the balance is level again, but almost all the CO₂ has gone',c:MUTED};
  banner(S,478,msg);}
-var WQ=[{q:'Opening the bottle lets CO₂ gas escape. Which way does CO₂(g) ⇌ CO₂(aq) shift?',o:['To the left: dissolved CO₂ turns back into gas','To the right: more CO₂ dissolves','It does not shift','It stops completely'],a:0,w:'Gas (the reactant) is removed, so the system makes more gas: bubbles.'},
- {q:'In the balance, what made the left pan (CO₂ gas) rise when the cap was opened?',o:['Gas particles left the pan: that side got lighter','Heat was added to the pan','A catalyst was added','The liquid got heavier by itself'],a:0,w:'Removing a substance makes its pan lighter.'},
- {q:'Why does a soda left open go flat?',o:['Gas keeps escaping, so the equilibrium keeps shifting left until little CO₂ is dissolved','The bottle gets colder','CO₂ turns into water','The equilibrium shifts right'],a:0,w:'An open bottle is not a closed system: the stress never stops.'}];
+var WQ=[{q:'Opening the bottle lets CO₂ gas escape. Which way does CO₂(g) ⇌ CO₂(aq) shift?',o:['To the left','To the right','No shift','It depends on K<sub>eq</sub>'],a:0,w:'Gas (the reactant) is removed, so the system makes more gas: bubbles.'},
+ {q:'In the balance, what made the left pan (CO₂ gas) rise when the cap was opened?',o:['Gas particles left that pan','Heat was added to that pan','A catalyst was added','The liquid pan gained particles'],a:0,w:'Removing a substance makes its pan lighter.'},
+ {q:'Why does a soda left open go flat?',o:['Gas keeps escaping','The drink cools down','CO₂(aq) turns into water','The equilibrium shifts right'],a:0,w:'An open bottle is not a closed system: the stress never stops.'}];
 var T0={name:'Warm-up',c:PLUM,steps:['Open the bottle','Quiz me'],
  title:function(i){return ['Warm-up: why does soda fizz?','Quiz: the soda bottle'][i];},
  enter:function(i){if(!W0.S)w0Reset();
@@ -466,13 +469,13 @@ function c1Controls(){var S=C1.S;if(S.key==='nh3'){$('controls').innerHTML='<but
  else{$('controls').innerHTML='<button class="btn fill" id="c1CO">Add CO (to 1.00000 M)</button><button class="btn" id="c1R">Start again</button>';$('c1CO').onclick=function(){if(C1.S.m[0]<.5){C1.S.m[0]=1.0;sysStress(C1.S,1.6);tone(660,0,.08);seqPanel(CQ);}};}
  each('#controls [data-a]',function(b){b.onclick=function(){var a=b.getAttribute('data-a').split(',');sysAdd(C1.S,+a[0],+a[1]);tone(660,0,.08);};});
  $('c1R').onclick=function(){c1Reset(C1.S.key);if(C1.S.key==='co')$('panel').innerHTML='';};}
-var CQ=[{q:'After CO was added, which way did the equilibrium shift?',o:['To the right: more CH₄ and H₂O formed','To the left: more CO formed','It did not shift','Both pans emptied'],a:0,w:'Adding a reactant shifts the equilibrium to the right.'},
- {q:'The textbook gives K<sub>eq</sub> = 3.933 before and after. What does this tell you?',o:['A change in concentration does not change K<sub>eq</sub>','K<sub>eq</sub> changes every time CO is added','The reaction stopped','The data must be wrong'],a:0,w:'Only temperature changes K<sub>eq</sub>.'}];
-var KQ1=[{q:'N₂ is added to N₂ + 3H₂ ⇌ 2NH₃ at equilibrium. Which pan drops first?',o:['The reactants pan','The products pan','Neither: it stays level','Both drop'],a:0,w:'More reactant particles: the reactants side is now too heavy.'},
- {q:'How is the stress relieved after N₂ is added?',o:['N₂ and H₂ react to make more NH₃ (shift right)','NH₃ breaks down to N₂ and H₂ (shift left)','Nothing happens','The N₂ escapes'],a:0,w:'The added reactant is used up.'},
- {q:'NH₃ is removed. Which way does the equilibrium shift?',o:['To the right: more NH₃ forms','To the left','No shift','It stops'],a:0,w:'Removing a product: the system makes more of it.'},
- {q:'NH₃ is added. Which way does the equilibrium shift?',o:['To the left: some NH₃ breaks down','To the right','No shift','Both directions stop'],a:0,w:'The added product is used up.'},
- {q:'At the new equilibrium after adding N₂, what happened to K<sub>eq</sub>?',o:['It stayed the same','It increased','It decreased','It became zero'],a:0,w:'Concentration changes move the position, not K<sub>eq</sub>.'}];
+var CQ=[{q:'After CO was added, which way did the equilibrium shift?',o:['To the right','To the left','No shift','It depends on K<sub>eq</sub>'],a:0,w:'Adding a reactant shifts the equilibrium to the right.'},
+ {q:'The textbook gives K<sub>eq</sub> = 3.933 before and after. What does this tell you?',o:['K<sub>eq</sub> does not depend on concentration','Adding CO makes K<sub>eq</sub> larger each time','The reaction stopped after CO was added','The textbook data must be wrong'],a:0,w:'Only temperature changes K<sub>eq</sub>.'}];
+var KQ1=[{q:'N₂ is added to N₂ + 3H₂ ⇌ 2NH₃ at equilibrium. Which pan drops first?',o:['The reactants pan','The products pan','Neither pan moves','Both pans at once'],a:0,w:'More reactant particles: the reactants side is now too heavy.'},
+ {q:'How is the stress relieved after N₂ is added?',o:['N₂ and H₂ react to make more NH₃','NH₃ breaks down into more N₂ and H₂','The extra N₂ escapes from the flask','Nothing: the pans stay tilted forever'],a:0,w:'The added reactant is used up.'},
+ {q:'NH₃ is removed. Which way does the equilibrium shift?',o:['To the right','To the left','No shift','It depends on K<sub>eq</sub>'],a:0,w:'Removing a product: the system makes more of it.'},
+ {q:'NH₃ is added. Which way does the equilibrium shift?',o:['To the left','To the right','No shift','It depends on K<sub>eq</sub>'],a:0,w:'The added product is used up.'},
+ {q:'At the new equilibrium after adding N₂, what happened to K<sub>eq</sub>?',o:['It stayed the same','It became larger','It became smaller','It dropped to zero'],a:0,w:'Concentration changes move the position, not K<sub>eq</sub>.'}];
 var QC=mkQ(KQ1);
 var T1={name:'Concentration',c:BLUE,steps:['Add and remove','The textbook data','Quiz me'],
  title:function(i){return ['Add or remove a substance: watch the balance','Textbook data: CO(g) + 3H₂(g) ⇌ CH₄(g) + H₂O(g)','Quiz: changes in concentration'][i];},
@@ -503,11 +506,11 @@ function syringe(S,y,h){var V=S.V,x0=60,len=150+260*V/2,x1=x0+len;panel(30,y-14,
  while(P2.mol.length<all.length)P2.mol.push({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.9});
  all.forEach(function(c,k){var m=P2.mol[k];m.x+=m.vx*.016*600/len;m.y+=m.vy*.016;if(m.x<0||m.x>1){m.vx*=-1;m.x=clamp(m.x,0,1);}if(m.y<0||m.y>1){m.vy*=-1;m.y=clamp(m.y,0,1);}dotc(x0+10+m.x*(len-20),y+10+m.y*(h-20),5.5,c);});
  txt('V = '+fmt(V)+' L',x0+len/2,y+h+6,{s:13,c:MUTED});}
-var PQ1=[{q:'The volume of N₂ + 3H₂ ⇌ 2NH₃ is decreased. Which pan drops?',o:['The reactants pan (4 mol of gas)','The products pan (2 mol of gas)','Neither','Both'],a:0,w:'The side with more moles of gas feels the squeeze more.'},
- {q:'Which way does N₂ + 3H₂ ⇌ 2NH₃ shift when it is squeezed?',o:['Right, to fewer moles of gas','Left, to more moles of gas','No shift','It stops'],a:0,w:'Fewer gas particles lower the pressure.'},
- {q:'Why did the balance stay level for H₂ + I₂ ⇌ 2HI?',o:['2 mol of gas on each side: no shift','HI is a solid','The volume did not change','The reaction stopped'],a:0,w:'Equal moles of gas: volume changes have no effect.'},
- {q:'N₂O₄ ⇌ 2NO₂: the volume is increased. Which way does it shift?',o:['Right, to more moles of gas','Left','No shift','It stops'],a:0,w:'Bigger volume: shift to the side with more moles of gas.'},
- {q:'CaCO₃(s) ⇌ CaO(s) + CO₂(g): the volume is decreased. Which way?',o:['Left: 0 mol gas vs 1 mol gas','Right','No shift','It depends on the solid'],a:0,w:'Only gases count.'}];
+var PQ1=[{q:'The volume of N₂ + 3H₂ ⇌ 2NH₃ is decreased. Which pan drops?',o:['The reactants pan','The products pan','Neither pan','Both pans equally'],a:0,w:'The side with more moles of gas feels the squeeze more.'},
+ {q:'Which way does N₂ + 3H₂ ⇌ 2NH₃ shift when it is squeezed?',o:['To the right','To the left','No shift','It depends on K<sub>eq</sub>'],a:0,w:'Fewer gas particles lower the pressure.'},
+ {q:'Why did the balance stay level for H₂ + I₂ ⇌ 2HI?',o:['2 mol of gas on each side','HI is a solid, so not counted','The volume did not change','The reaction stopped'],a:0,w:'Equal moles of gas: volume changes have no effect.'},
+ {q:'N₂O₄ ⇌ 2NO₂: the volume is increased. Which way does it shift?',o:['To the right','To the left','No shift','It depends on K<sub>eq</sub>'],a:0,w:'Bigger volume: shift to the side with more moles of gas.'},
+ {q:'CaCO₃(s) ⇌ CaO(s) + CO₂(g): the volume is decreased. Which way?',o:['To the left','To the right','No shift','It depends on the solid'],a:0,w:'Only gases count.'}];
 var QP=mkQ(PQ1);
 var T2={name:'Volume & pressure',c:GREEN,steps:['Squeeze it','Quiz me'],
  title:function(i){return ['Change the volume: which pan feels the squeeze?','Quiz: volume and pressure'][i];},
@@ -532,11 +535,11 @@ function h3Controls(cat){var S=H3.S,keys=['nh3','n2o4'];
  $('h3R').onclick=function(){var c=H3.S.cat;h3Reset(H3.S.key);H3.S.cat=c&&cat;h3Controls(cat);};}
 function thermo(S,x,y){var f=(S.lvl+1)/3;rr(x-9,y,18,96,9);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.stroke();
  ctx.fillStyle=RED;ctx.fillRect(x-4,y+86-74*f,8,74*f+4);dotc(x,y+98,13,RED);txt(['cold','room temp.','warm','hot'][S.lvl+1],x,y-10,{s:13,c:S.lvl>0?RED:(S.lvl<0?BLUE:MUTED)});}
-var HQ1=[{q:'N₂ + 3H₂ ⇌ 2NH₃ + heat is heated. Which pan gets the extra heat?',o:['The products pan (heat is a product)','The reactants pan','Neither','Both'],a:0,w:'In an exothermic reaction heat is written with the products.'},
- {q:'Which way does an exothermic equilibrium shift when it is heated?',o:['Left: the reverse reaction uses up the heat','Right','No shift','It stops'],a:0,w:'Added heat is used up by the endothermic (reverse) direction.'},
- {q:'heat + N₂O₄ ⇌ 2NO₂ is cooled. Which way does it shift?',o:['Left: the system makes heat','Right','No shift','It stops'],a:0,w:'Removing heat (a reactant) shifts toward it.'},
+var HQ1=[{q:'N₂ + 3H₂ ⇌ 2NH₃ + heat is heated. Which pan gets the extra heat?',o:['The products pan','The reactants pan','Neither pan','Both pans equally'],a:0,w:'In an exothermic reaction heat is written with the products.'},
+ {q:'Which way does an exothermic equilibrium shift when it is heated?',o:['To the left','To the right','No shift','It depends on K<sub>eq</sub>'],a:0,w:'Added heat is used up by the endothermic (reverse) direction.'},
+ {q:'heat + N₂O₄ ⇌ 2NO₂ is cooled. Which way does it shift?',o:['To the left','To the right','No shift','It depends on K<sub>eq</sub>'],a:0,w:'Removing heat (a reactant) shifts toward it.'},
  {q:'What happens to K<sub>eq</sub> when an endothermic equilibrium is heated?',o:['K<sub>eq</sub> increases','K<sub>eq</sub> decreases','K<sub>eq</sub> stays the same','K<sub>eq</sub> becomes zero'],a:0,w:'Shift right → more products → bigger K<sub>eq</sub>.'},
- {q:'A catalyst is added to a system at equilibrium. What happens?',o:['No shift; equilibrium is reached faster after a change','Shift to the right','Shift to the left','K<sub>eq</sub> increases'],a:0,w:'A catalyst speeds up both directions equally.'}];
+ {q:'A catalyst is added to a system at equilibrium. What happens?',o:['There is no shift','Shift to the right','Shift to the left','K<sub>eq</sub> increases'],a:0,w:'A catalyst speeds up both directions equally.'}];
 var QH=mkQ(HQ1);
 var T3={name:'Temperature & catalysts',c:CORAL,steps:['Heat and cool','Add a catalyst','Quiz me'],
  title:function(i){return ['Heat it or cool it: heat is on one of the pans','Does a catalyst tip the balance?','Quiz: temperature and catalysts'][i];},
@@ -624,17 +627,62 @@ function qzShow(Q){$('panel').innerHTML=qzHtml(Q);
  if((x=$('qzR')))x.onclick=function(){if(Q.exit){Q.last=Q.player;Q.player=null;Q.ord=null;Q.done=false;qzShow(Q);return;}qzStart(Q);renderSteps();qzShow(Q);};
  if((x=$('exRetry')))x.onclick=function(){exSend(Q);};
  if((x=$('exGo'))){var nm=$('exName'),cl=$('exCls'),start=function(){var v=nm.value.trim().replace(/\s+/g,' '),c=cl.value,er=$('exErr');nm.classList.remove('no');cl.classList.remove('no');if(v.length<3||v.indexOf(' ')<0){er.textContent='Please type your full name (first and last).';nm.classList.add('no');nm.focus();return;}if(!c){er.textContent='Please choose your class.';cl.classList.add('no');cl.focus();return;}Q.player={name:v,cls:c};qzStart(Q);renderSteps();qzShow(Q);};x.onclick=start;nm.onkeydown=function(e){if(e.key==='Enter')start();};}}
-var QZX=mkQ([{q:'Le Châtelier\'s principle says that a system at equilibrium under stress…',o:['shifts in the direction that relieves the stress','stops reacting','always shifts to the right','keeps the same equilibrium position'],a:0,w:'It shifts to relieve the stress.'},
- {q:'More reactant is added to a system at equilibrium. Which way does it shift?',o:['To the right','To the left','No shift','It stops'],a:0,w:'The added reactant is used up.'},
- {q:'A product is removed from a system at equilibrium. Which way does it shift?',o:['To the right','To the left','No shift','It stops'],a:0,w:'The system makes more of what was removed.'},
- {q:'2SO₂(g) + O₂(g) ⇌ 2SO₃(g): the volume is decreased. Which way does it shift?',o:['To the right (fewer moles of gas)','To the left','No shift','It stops'],a:0,w:'3 mol of gas → 2 mol of gas.'},
- {q:'H₂(g) + I₂(g) ⇌ 2HI(g): the pressure is increased. Which way does it shift?',o:['No shift','To the right','To the left','It stops'],a:0,w:'2 mol of gas on each side.'},
- {q:'An exothermic equilibrium is heated. Which way does it shift?',o:['To the left','To the right','No shift','It stops'],a:0,w:'Heat is a product: shift away from it.'},
+var QZX=mkQ([{q:'Le Châtelier\'s principle says that a system at equilibrium under stress…',o:['shifts in the direction that relieves the stress','shifts in the direction that adds to the stress','always shifts to the right to make products','stays at exactly the same equilibrium position'],a:0,w:'It shifts to relieve the stress.'},
+ {q:'More reactant is added to a system at equilibrium. Which way does it shift?',o:['To the right','To the left','No shift','It depends on K<sub>eq</sub>'],a:0,w:'The added reactant is used up.'},
+ {q:'A product is removed from a system at equilibrium. Which way does it shift?',o:['To the right','To the left','No shift','It depends on K<sub>eq</sub>'],a:0,w:'The system makes more of what was removed.'},
+ {q:'2SO₂(g) + O₂(g) ⇌ 2SO₃(g): the volume is decreased. Which way does it shift?',o:['To the right','To the left','No shift','It depends on K<sub>eq</sub>'],a:0,w:'3 mol of gas → 2 mol of gas.'},
+ {q:'H₂(g) + I₂(g) ⇌ 2HI(g): the pressure is increased. Which way does it shift?',o:['No shift','To the right','To the left','It depends on K<sub>eq</sub>'],a:0,w:'2 mol of gas on each side.'},
+ {q:'An exothermic equilibrium is heated. Which way does it shift?',o:['To the left','To the right','No shift','It depends on K<sub>eq</sub>'],a:0,w:'Heat is a product: shift away from it.'},
  {q:'An endothermic equilibrium is heated. What happens to K<sub>eq</sub>?',o:['It increases','It decreases','It stays the same','It becomes zero'],a:0,w:'Shift right → bigger K<sub>eq</sub>.'},
- {q:'A catalyst is added to a system at equilibrium. What happens?',o:['No shift; equilibrium is reached faster','Shift to the right','Shift to the left','K<sub>eq</sub> increases'],a:0,w:'Both directions speed up equally.'},
- {q:'Which stress changes the value of K<sub>eq</sub>?',o:['A change in temperature','Adding a reactant','Decreasing the volume','Adding a catalyst'],a:0,w:'Only temperature changes K<sub>eq</sub>.'},
- {q:'On the two-pan balance, how do you know the stress has been relieved?',o:['The balance is level again: a new equilibrium','Both pans hold the same number of particles','One pan is empty','The balance stays tilted'],a:0,w:'Level = equilibrium again (the amounts are usually not equal).'}],true);
+ {q:'A catalyst is added to a system at equilibrium. What happens?',o:['There is no shift','Shift to the right','Shift to the left','K<sub>eq</sub> increases'],a:0,w:'Both directions speed up equally.'},
+ {q:'Which stress changes the value of K<sub>eq</sub>?',o:['Raising the temperature','Adding more reactant','Decreasing the volume','Adding a solid catalyst'],a:0,w:'Only temperature changes K<sub>eq</sub>.'},
+ {q:'On the two-pan balance, how do you know the stress has been relieved?',o:['The balance is level again','Both pans hold the same number of particles','The reactants pan becomes empty','The balance stays tilted the other way'],a:0,w:'Level = equilibrium again (the amounts are usually not equal).'}],true);
 var X5=null;
+/* ================= Tab 5: performance task (R, L or NC) ================= */
+var PT=[
+ {key:'pcl5',st:'temperature increase',heat:1,a:1,act:function(S){sysTemp(S,1,1e9);},w:'Heat is a product. Adding heat → shift away from the heat: <b>L</b>.'},
+ {key:'fe3o4',st:'volume increase',a:2,act:function(S){sysVol(S,2,1e9);},w:'Only gases count: 1 mol of gas on each side (Fe₃O₄ and FeO are solids): <b>NC</b>.'},
+ {key:'c2h2',st:'temperature decrease',heat:1,a:0,act:function(S){sysTemp(S,-1,1e9);},w:'Heat is a product. Removing heat → shift toward the heat: <b>R</b>.'},
+ {key:'no',st:'volume decrease',a:0,act:function(S){sysVol(S,.5,1e9);},w:'3 mol of gas on the left, 2 mol on the right. Squeeze → fewer moles of gas: <b>R</b>.'},
+ {key:'hi_h',st:'temperature decrease',heat:1,a:1,act:function(S){sysTemp(S,-1,1e9);},w:'Heat is a reactant. Removing heat → shift toward the heat: <b>L</b>.'},
+ {key:'hcl_h',st:'volume decrease',a:2,act:function(S){sysVol(S,.5,1e9);},w:'2 mol of gas on each side, so squeezing favours neither side: <b>NC</b>.'},
+ {key:'nh3',st:'NH₃ added',a:1,act:function(S){sysAdd(S,2,.6,1e9);},w:'A product is added. The system uses it up: <b>L</b>.'},
+ {key:'hi',st:'H₂ added',a:0,act:function(S){sysAdd(S,0,.6,1e9);},w:'A reactant is added. The system uses it up: <b>R</b>.'},
+ {key:'cog',st:'H₂O removed',a:1,act:function(S){sysAdd(S,1,-.5,1e9);},w:'A reactant is removed. The system makes more of it: <b>L</b>.'},
+ {key:'so3',st:'SO₃ removed',a:0,act:function(S){sysAdd(S,2,-.7,1e9);},w:'A product is removed. The system makes more of it: <b>R</b>.'}];
+var PTL=['R','L','NC'],PTN=['Shifts right','Shifts left','No change'];
+var P6={i:0,S:null,pick:[],applied:false};
+function p6Load(i){P6.i=i;var m=PT[i];P6.S=Sys(m.key);P6.S.showHeat=!!m.heat;P6.applied=false;
+ if(P6.pick[i]!=null){P6.applied=true;m.act(P6.S);P6.S.hold=0;for(var n=0;n<300;n++)sysStep(P6.S,.05);}p6Show();}
+function p6Apply(){if(P6.applied)return;P6.applied=true;PT[P6.i].act(P6.S);tone(520,0,.08);p6Show();}
+function p6Show(){var i=P6.i,m=PT[i],p=P6.pick[i],last=i===PT.length-1;
+ $('controls').innerHTML='<button class="btn" id="p6B"'+(i?'':' disabled')+'>◀ Back</button><button class="btn fill" id="p6A"'+(P6.applied?' disabled':'')+'>Apply the stress</button><button class="btn'+(p!=null?' fill':'')+'" id="p6N"'+(p==null?' disabled':'')+'>'+(last?'See my results ▶':'Next ▶')+'</button>';
+ $('p6B').onclick=function(){p6Load(i-1);};$('p6A').onclick=p6Apply;$('p6N').onclick=function(){if(last)go(tabI,1);else p6Load(i+1);};
+ $('panel').innerHTML='<div class="qz"><div class="qzh"><b>Reaction '+(i+1)+' of '+PT.length+'</b><span>Answered: '+P6.pick.filter(function(x){return x!=null;}).length+' / '+PT.length+'</span></div>'+
+  '<div class="qzq">'+RX[m.key].eq+'<br>Stress: <b>'+m.st+'</b></div><div class="small" style="margin:4px 0 2px">Press <b>Apply the stress</b> and look at which pan drops. Then choose:</div>'+
+  '<div class="opts" style="grid-template-columns:repeat(3,1fr)">'+PTL.map(function(l,j){var c=p==null?'':(j===m.a?' right':(j===p?' wrong':''));return '<button class="qb'+c+'" data-j="'+j+'"'+(p==null?'':' disabled')+'><span class="L">'+l+'</span><span>'+PTN[j]+'</span></button>';}).join('')+'</div>'+
+  (p==null?'':'<div class="fb '+(p===m.a?'ok':'no')+'"><b>'+(p===m.a?'Correct!':'Not quite.')+'</b> '+m.w+'</div>')+'</div>';
+ each('#panel [data-j]',function(b){b.onclick=function(){var j=+b.getAttribute('data-j');P6.pick[i]=j;var ok=j===m.a;if(ok)SFX.good();else SFX.bad();
+  if(!P6.applied){P6.applied=true;m.act(P6.S);P6.S.hold=.9;}else P6.S.hold=Math.min(P6.S.hold,.5);p6Show();renderSteps();if(ok)burst(b,25);};});}
+function p6Results(){var sc=0;PT.forEach(function(m,i){if(P6.pick[i]===m.a)sc++;});var n=P6.pick.filter(function(x){return x!=null;}).length;
+ $('controls').innerHTML='<button class="btn" id="p6Bk">◀ Back to the reactions</button><button class="btn" id="p6Rs">Start again</button>';
+ $('p6Bk').onclick=function(){go(tabI,0);};$('p6Rs').onclick=function(){P6.pick=[];go(tabI,0);};
+ $('panel').innerHTML='<div class="qz"><div class="qzh"><b>My results</b><span>Score: '+sc+' / '+PT.length+(n<PT.length?' ('+(PT.length-n)+' not answered)':'')+'</span></div>'+
+  dataTable(['','Reaction','Stress','My answer','Answer'],PT.map(function(m,i){var p=P6.pick[i];return [i+1,RX[m.key].eq,m.st,p==null?'–':'<b style="color:'+(p===m.a?GREEN:RED)+'">'+PTL[p]+(p===m.a?' ✓':' ✗')+'</b>','<b>'+PTL[m.a]+'</b>'];}))+'</div>';
+ setReads([['Score',sc+' / '+PT.length],['Answered',n+' / '+PT.length]]);
+ if(n===PT.length&&sc>=8){rain(140);SFX.fan();}}
+var T6={name:'Performance task',c:CORAL,steps:['Reactions 1–10','My results'],mark:function(i){return i===1&&PT.every(function(_,k){return P6.pick[k]!=null;})?'✓':i+1;},
+ title:function(i){return i?'Performance task: my results':'Performance task: which way does the equilibrium shift?';},
+ enter:function(i){setQ('For each reaction, apply the stress and watch the balance. Write <b>R</b> if it shifts to the right, <b>L</b> if it shifts to the left, or <b>NC</b> if there is no change.','Performance task');
+  setRule(['Reactants pan drops → <b>R</b>','Products pan drops → <b>L</b>','Balance stays level → <b>NC</b>']);
+  if(i){$('cv').style.display='none';p6Results();}else p6Load(Math.min(P6.i,PT.length-1));},
+ frame:function(dt){if(stepI)return;var S=P6.S,m=PT[P6.i];sysStep(S,dt);clear();drawBalance(S,400,72,215,{});panel(30,350,740,92);
+  fitTxt(RX[m.key].eq,400,380,24,INK,600,700);fitTxt('Stress: '+m.st,400,418,19,RED,600,700);
+  var msg=null;if(!P6.applied)msg={msg:'Press “Apply the stress” to see which pan drops',c:MUTED};
+  else if(S.phase==='eq')msg=P6.pick[P6.i]==null?{msg:'The balance stays level. Choose R, L or NC',c:TEAL}:{msg:'The balance stays level: neither side is favoured, so no change (NC)',c:TEAL};
+  else if(S.phase==='stress'&&P6.pick[P6.i]==null)msg={msg:(S.dir>0?'Stress! The reactants pan drops.':'Stress! The products pan drops.')+' Choose R, L or NC',c:RED};
+  banner(S,478,msg);sysReads(S);}};
+
 var T5={name:'Exit ticket',c:TEAL,steps:['Exit ticket'],mark:function(){return QZX.done?'✓':1;},title:function(){return 'Exit ticket: Factors Affecting Chemical Equilibrium';},enter:function(){$('readcard').style.display='none';qzShow(QZX);setQ('Think about which pan drops, which way the particles cross, and what changes K<sub>eq</sub>.','Exit ticket');setRule(['Stress → shift to relieve it → level again','Only temperature changes K<sub>eq</sub>']);},
  frame:function(dt){if(!X5)X5=Sys('nh3');sysStep(X5,dt);clear();drawBalance(X5,400,72,215,{});banner(X5,478,{msg:'Disturb an equilibrium and it shifts until the balance is level again',c:TEAL});}};
 function qzMark(t,i,Q){return t.steps.length-1===i&&Q.done?'✓':i+1;}
@@ -645,7 +693,7 @@ function spk(on){return '<svg width="18" height="18" viewBox="0 0 24 24" aria-hi
 
 [WQ,CQ].forEach(mixL);
 /* ---------- shell ---------- */
-var TAB=[T0,T1,T2,T3,T4,T5],tabI=0,stepI=0,HASH=['warm-up','concentration','pressure','temperature','examples','exit-ticket'];
+var TAB=[T0,T1,T2,T3,T4,T6,T5],tabI=0,stepI=0,HASH=['warm-up','concentration','pressure','temperature','examples','performance-task','exit-ticket'];
 function renderTabs(){$('tabs').innerHTML=TAB.map(function(t,i){return '<button class="tab'+(i===tabI?' on':'')+'" style="--c:'+t.c+'" data-i="'+i+'"><i></i>'+(i+1)+'. <span>'+t.name+'</span></button>';}).join('');Array.prototype.forEach.call($('tabs').children,function(b){b.onclick=function(){go(+b.dataset.i,0);};});}
 function renderSteps(){var t=TAB[tabI];$('steps').innerHTML=t.steps.map(function(l,i){var mk=t.mark?t.mark(i):i+1;return '<button class="step'+(i===stepI?' on':'')+(mk==='✓'?' done':'')+'" data-i="'+i+'"><b>'+mk+'</b><span>'+l+'</span></button>';}).join('');Array.prototype.forEach.call($('steps').children,function(b){b.onclick=function(){go(tabI,+b.dataset.i);};});}
 function go(t,s){tabI=t;stepI=s||0;document.documentElement.style.setProperty('--accent',TAB[t].c);$('cv').style.display='';$('readcard').style.display='';$('controls').innerHTML='';$('panel').innerHTML='';renderTabs();renderSteps();$('stitle').innerHTML=TAB[t].title(stepI);lastReads='';TAB[t].enter(stepI);calcShow(!!(TAB[t].calc&&TAB[t].calc(stepI)));try{history.replaceState(null,'','#'+HASH[t]);}catch(e){}}
